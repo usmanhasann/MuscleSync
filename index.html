@@ -2455,6 +2455,7 @@
       noMachines: false
     };
     let mergeOpen = false;
+    let pickMuscleMode = false;
     const todayStr = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -3712,20 +3713,22 @@
       const g = state.exploreGroup && getGroupObj(state.exploreGroup);
 
       if (!g) {
-        if (state.view === "muscles") setBar("Muscles", "Tap a muscle to set it for today or explore parts");
-        root.innerHTML = `<p class="muted" style="font-size:13.5px;margin:4px 2px 12px;">Tap <b>Set today</b> to start training a muscle right away, or tap the card to inspect its parts.</p>
+        if (state.view === "muscles") setBar("Muscles", pickMuscleMode ? "Tap any muscle to set it for today" : "Tap a muscle to set it for today or explore parts");
+        root.innerHTML = `${pickMuscleMode
+          ? `<div class="gap-alert ok" style="margin:4px 0 12px;align-items:center;">${icon("today")}<div><strong>Picking today's muscle</strong> — tap any muscle card below to load its workout right away.</div></div>`
+          : `<p class="muted" style="font-size:13.5px;margin:4px 2px 12px;">Tap <b>Set today</b> to start training a muscle right away, or tap the card to inspect its parts.</p>`}
           <div class="mgrid">${db.muscleGroups.map((m) => {
             const ids = m.heads.map((h) => h.id);
             const n = db.exercises.filter((e) => e.group === m.id || (e.groups || []).includes(m.id)).length;
             const sel = state.selectedGroups.includes(m.id);
             const done = ids.filter((h) => pri.has(h) || sec.has(h)).length;
-            return `<div class="mtile" style="${gStyle(m.id)}" data-act="explore" data-id="${m.id}" role="button" tabindex="0">
+            return `<div class="mtile" style="${gStyle(m.id)}" data-act="${pickMuscleMode ? "train-group" : "explore"}" data-id="${m.id}" role="button" tabindex="0">
                 ${sel ? `<span class="today">TODAY ${done}/${ids.length}</span>` : ""}
                 <div class="mtile-map">${miniMapHtml(ids, { aspect: 1.15, half: false })}</div>
                 <div><h3>${escapeHtml(m.name)}</h3>${urduHtml(groupUrdu(m.id))}<p>${m.heads.length} parts · ${n} exercises</p></div>
-                <div class="mtile-actions">
+                ${pickMuscleMode ? "" : `<div class="mtile-actions">
                   <button type="button" class="mtile-set" data-act="train-group" data-id="${m.id}">${sel ? "Selected ✓" : "Set today"}</button>
-                </div>
+                </div>`}
               </div>`;
           }).join("")}</div>`;
         return;
@@ -4383,6 +4386,7 @@
       }
       // Muscles tab always opens on the all-muscles grid
       if (viewName === "muscles" && !fromPage && (changed || state.exploreGroup)) { state.exploreGroup = null; state.exploreHead = null; }
+      if (viewName !== "muscles") pickMuscleMode = false;
       state.view = viewName;
       document.body.classList.toggle("on-today", viewName === "today");
       const tab = PAGE_VIEWS.has(viewName) ? (pageStack[0] ? pageStack[0].view : "today") : viewName;
@@ -4548,6 +4552,7 @@
           state.exploreHead = state.exploreHead === id ? null : id; renderMuscles(); break;
         case "goto-muscles":
           mergeOpen = false;
+          pickMuscleMode = true;
           switchView("muscles");
           break;
         case "toggle-merge":
@@ -4576,6 +4581,7 @@
           }
           break;
         case "train-group":
+          pickMuscleMode = false;
           state.selectedGroups = [id];
           state.orderMode = "smart";
           mergeOpen = false;
@@ -5010,7 +5016,7 @@
         if (!document.hidden && checkNewDayReset()) renderAll();
       });
 
-      document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
+      document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => { pickMuscleMode = false; switchView(btn.dataset.view); }));
 
       document.getElementById("countDec").addEventListener("click", () => {
         if (state.targetCount > 1) { state.targetCount--; computeSyncedWorkout(); renderBuilder(); }
