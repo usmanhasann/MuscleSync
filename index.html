@@ -122,6 +122,28 @@
     .setup-tog .toggle.on::after { transform: translateX(14px); }
     body:not(.on-today) .setup-tog { display: none; }
     body.setup-off .setup-only { display: none !important; }
+    /* Focus cards (Setup off): no edit actions, big Start/End photos, roomier text */
+    .xc-end, .xc-tag, .xc-tempo { display: none; }
+    body.setup-off #workoutList .xc-actions { display: none; }
+    body.setup-off #workoutList .xc { border-radius: 20px; }
+    body.setup-off #workoutList .xc-main { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+    body.setup-off #workoutList .xc-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+    body.setup-off #workoutList .xc-thumb.two { aspect-ratio: 3 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+    body.setup-off #workoutList .xc-thumb.two .xc-end { display: block; }
+    body.setup-off #workoutList .xc-thumb img { min-height: 0; }
+    body.setup-off #workoutList .xc-tag { display: block; position: absolute; top: 8px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.62); padding: 3px 7px; border-radius: 6px; }
+    body.setup-off #workoutList .xc-tag.s { left: 8px; }
+    body.setup-off #workoutList .xc-tag.e { left: calc(50% + 9px); }
+    body.setup-off #workoutList .xc-thumb .mini-ov { left: auto; right: 8px; bottom: 8px; width: 40px; height: 48px; border-radius: 8px; }
+    body.setup-off #workoutList .xc-body { padding: 14px 18px 4px; }
+    body.setup-off #workoutList .xc-eyebrow { font-size: 12px; }
+    body.setup-off #workoutList .xc-name { font-size: 21px; margin-top: 4px; }
+    body.setup-off #workoutList .xc-specs { gap: 6px; margin-top: 10px; font-size: 13.5px; }
+    body.setup-off #workoutList .xc-specs span { display: inline-flex; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+    body.setup-off #workoutList .xc-chev { position: absolute; top: 14px; right: 12px; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; }
+    body.setup-off #workoutList .xc-parts { padding: 10px 18px 18px; gap: 8px; }
+    body.setup-off #workoutList .xc-alt { width: calc(100% - 36px); margin: -6px 18px 18px; padding: 10px 12px; }
+    body.setup-off #workoutList { gap: 16px; }
     body.setup-off #coverageCard { padding-top: 10px; }
     body.setup-off #mainBodyMap { margin-top: 0; }
     .appbar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 10px; min-height: 40px; }
@@ -610,6 +632,9 @@
       .today-grid { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
       .today-side { position: sticky; top: 80px; }
       .today-main .section-title:first-child { margin-top: 0; }
+      body.setup-off .today-grid { grid-template-columns: 1fr; }
+      body.setup-off .today-side { display: none; }
+      body.setup-off #workoutList { grid-template-columns: 1fr 1fr; gap: 20px; }
       .mgrid { grid-template-columns: repeat(5, 1fr); }
       .xlist.grid2 { grid-template-columns: 1fr 1fr; }
       .sheet { left: 50%; width: min(780px, 100vw); transform: translate(-50%, 105%); top: 30px; border-radius: 22px 22px 0 0; }
@@ -854,7 +879,7 @@
             </div>
           </div>
 
-          <div class="card" id="coverageCard">
+          <div class="card setup-only" id="coverageCard">
             <div class="cov-top setup-only">
               <div class="ring" id="covRing"></div>
               <div style="flex:1;min-width:0;">
@@ -878,14 +903,14 @@
         <div class="today-main">
           <div class="section-title">
             <h2 id="workoutTitle">Workout</h2>
-            <div class="title-btns no-print">
+            <div class="title-btns no-print setup-only">
               <button class="btn sm ur-cta" data-act="open-glossary"><span class="ur-ab">Aa</span>Urdu names</button>
               <button class="btn sm" id="btnSyncNow"><svg class="i sm"><use href="#i-sync"/></svg>Re-sync</button>
             </div>
           </div>
           <div class="today-bar no-print" id="todayMuscleBar"></div>
           <div id="mergePicker" class="merge-picker no-print" style="display:none;"></div>
-          <div class="parts-legend no-print">
+          <div class="parts-legend no-print setup-only">
             <span class="part pri"><span class="part-ico">●</span>Main</span>
             <span class="part sec"><span class="part-ico">◐</span>Assists</span>
             <span class="part miss"><span class="part-ico">○</span><s>Not hit</s></span>
@@ -1708,6 +1733,198 @@
           tags: ["tricep", "arms", "long head", "skull crusher", "barbell"]
         },
         {
+          id: "db-overhead-tricep-ext",
+          name: "Two-Hand Dumbbell Overhead Extension",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["tricep_long"],
+          secondaryHeads: ["tricep_lateral", "tricep_medial"],
+          gluteLoad: 0,
+          angle: "Arms Overhead • Elbows Pointing Forward",
+          rom: "Dumbbell lowered deep behind the head to full lockout",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Hold one dumbbell with both hands under the top plate.",
+            "Lower it behind your head until you feel a deep stretch in the back of the arm.",
+            "Keep elbows narrow and pointing up—press to a full lockout so all three heads finish the rep."
+          ],
+          avoid: "Flaring elbows wide and arching the lower back.",
+          anim: { type: "overhead_ext", angleLabel: "Overhead • Deep Stretch", romLabel: "40° → 180°" },
+          tags: ["tricep", "arms", "long head", "overhead", "dumbbell", "stretch"]
+        },
+        {
+          id: "db-skull-crusher",
+          name: "Lying Dumbbell Skull Crusher",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["tricep_long"],
+          secondaryHeads: ["tricep_lateral", "tricep_medial"],
+          gluteLoad: 0,
+          angle: "Flat Bench • Neutral Grip • Upper Arms Angled Slightly Back",
+          rom: "Dumbbells beside the head to full lockout",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-0-1-1",
+          cues: [
+            "Neutral grip (palms facing in) is easier on the elbows than a bar.",
+            "Let the upper arms tilt slightly back toward your head to keep the long head stretched.",
+            "Only the elbows bend—lock out hard at the top."
+          ],
+          avoid: "Letting the elbows drift forward over the chest, which turns it into a press.",
+          anim: { type: "overhead_ext", angleLabel: "Lying • Neutral Grip", romLabel: "45° → 180°" },
+          tags: ["tricep", "arms", "long head", "skull crusher", "dumbbell"]
+        },
+        {
+          id: "tricep-dips",
+          name: "Parallel-Bar Dips (Triceps Version)",
+          group: "triceps",
+          groups: ["triceps", "chest"],
+          equipment: "Bodyweight",
+          tier: 1,
+          primaryHeads: ["tricep_lateral", "tricep_medial"],
+          secondaryHeads: ["tricep_long", "lower_chest", "front_delt"],
+          gluteLoad: 0,
+          angle: "Upright Torso • Elbows Tucked Back",
+          rom: "Upper arms parallel to the floor to full lockout",
+          setsReps: "3 × 8–12",
+          rest: "90s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Stay as upright as possible to keep the work on the triceps, not the chest.",
+            "Keep elbows pointing back, not out.",
+            "Lock out fully at the top; add a dip belt once 12 reps is easy."
+          ],
+          avoid: "Dropping far below parallel with shoulders rolling forward.",
+          anim: { type: "pushdown", angleLabel: "Upright Dip", romLabel: "90° → 180°" },
+          tags: ["tricep", "arms", "bodyweight", "compound", "dip station", "mass"]
+        },
+        {
+          id: "diamond-push-up",
+          name: "Close-Grip / Diamond Push-Up",
+          group: "triceps",
+          groups: ["triceps", "chest"],
+          equipment: "Bodyweight",
+          tier: 2,
+          primaryHeads: ["tricep_medial", "tricep_lateral"],
+          secondaryHeads: ["tricep_long", "mid_chest"],
+          gluteLoad: 0,
+          angle: "Hands Under Chest, Close Together • Elbows Along Ribs",
+          rom: "Chest to hands to full lockout",
+          setsReps: "3 × 10–20",
+          rest: "60s",
+          tempo: "2-0-1-1",
+          cues: [
+            "Hands close together under the chest (thumbs and index fingers can form a diamond).",
+            "Keep elbows brushing the ribs on the way down.",
+            "Squeeze the triceps hard at lockout; raise feet on a bench to make it harder."
+          ],
+          avoid: "Letting hips sag or flaring the elbows out wide.",
+          anim: { type: "bench_press", angleLabel: "Close Hands", romLabel: "Chest → Lockout" },
+          tags: ["tricep", "arms", "bodyweight", "push-up", "no equipment"]
+        },
+        {
+          id: "jm-press",
+          name: "JM Press",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["tricep_lateral", "tricep_medial"],
+          secondaryHeads: ["tricep_long"],
+          gluteLoad: 0,
+          angle: "Flat Bench • Close Grip • Bar Lowered Toward Chin",
+          rom: "Bar to just above the chin/throat to full lockout",
+          setsReps: "3 × 6–10",
+          rest: "90s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Grip just inside shoulder width and lower the bar toward your chin, letting the elbows travel forward.",
+            "It's a hybrid of a close-grip bench and a skull crusher—heavy load for all three heads.",
+            "Press back up and lock out over the upper chest."
+          ],
+          avoid: "Going too heavy too soon—build up slowly to protect the elbows.",
+          anim: { type: "bench_press", angleLabel: "Close Grip • To Chin", romLabel: "Chin → Lockout" },
+          tags: ["tricep", "arms", "barbell", "compound", "strength", "mass"]
+        },
+        {
+          id: "tate-press",
+          name: "Dumbbell Tate Press",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["tricep_medial"],
+          secondaryHeads: ["tricep_lateral", "tricep_long"],
+          gluteLoad: 0,
+          angle: "Flat Bench • Palms Facing Feet • Elbows Out",
+          rom: "Dumbbells touching the chest to full lockout",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Hold dumbbells over the chest with palms facing your feet.",
+            "Bend the elbows outward so the dumbbell heads touch your chest.",
+            "Press back up by straightening the elbows only—great for the medial head."
+          ],
+          avoid: "Using heavy weight and bouncing the dumbbells off the chest.",
+          anim: { type: "overhead_ext", angleLabel: "Elbows Out", romLabel: "Chest → Lockout" },
+          tags: ["tricep", "arms", "medial head", "dumbbell", "isolation"]
+        },
+        {
+          id: "db-kickback",
+          name: "Dumbbell Tricep Kickback",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Dumbbell",
+          tier: 4,
+          primaryHeads: ["tricep_lateral"],
+          secondaryHeads: ["tricep_medial", "tricep_long"],
+          gluteLoad: 0,
+          angle: "Torso Hinged ~45° • Upper Arm Parallel to Floor",
+          rom: "Forearm hanging at 90° to arm fully straight behind you",
+          setsReps: "3 × 12–15 each arm",
+          rest: "60s",
+          tempo: "2-1-1-2",
+          cues: [
+            "Pin the upper arm against your side, parallel to the floor.",
+            "Straighten the arm fully and hold 1–2 seconds—the long head is fully shortened here.",
+            "Use a light weight; the squeeze matters more than the load."
+          ],
+          avoid: "Swinging the dumbbell and letting the upper arm drop.",
+          anim: { type: "pushdown", angleLabel: "Hinged • Arm Back", romLabel: "90° → 180°" },
+          tags: ["tricep", "arms", "dumbbell", "finisher", "squeeze"]
+        },
+        {
+          id: "bench-dips",
+          name: "Bench Dips",
+          group: "triceps",
+          groups: ["triceps"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["tricep_medial", "tricep_lateral"],
+          secondaryHeads: ["tricep_long", "front_delt"],
+          gluteLoad: 0,
+          angle: "Hands on Bench Behind You • Elbows Pointing Back",
+          rom: "Elbows bent to ~90° to full lockout",
+          setsReps: "3 × 12–20",
+          rest: "60s",
+          tempo: "2-0-1-1",
+          cues: [
+            "Keep your back close to the bench and elbows pointing straight back.",
+            "Lower until the elbows are at about 90°—no deeper.",
+            "Straighten the legs or put a plate on your lap to make it harder."
+          ],
+          avoid: "Dropping too low, which strains the front of the shoulders.",
+          anim: { type: "pushdown", angleLabel: "Bench Behind", romLabel: "90° → 180°" },
+          tags: ["tricep", "arms", "bodyweight", "bench", "no equipment", "finisher"]
+        },
+        {
           id: "single-arm-reverse-pushdown",
           name: "Single-Arm Reverse Cable Pushdown",
           group: "triceps",
@@ -1876,6 +2093,174 @@
           tags: ["chest", "upper chest", "cable", "fly"]
         },
         {
+          id: "flat-db-press",
+          name: "Flat Dumbbell Bench Press",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["mid_chest"],
+          secondaryHeads: ["upper_chest", "lower_chest", "front_delt", "tricep_medial"],
+          gluteLoad: 0,
+          angle: "Flat Bench • Shoulder Blades Pinned • 45° Elbows",
+          rom: "Dumbbells at chest level (deep stretch) to lockout over the chest",
+          setsReps: "4 × 8–10",
+          rest: "120s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Squeeze shoulder blades together and keep them pinned to the bench.",
+            "Lower until the dumbbells are level with the chest for a full pec stretch.",
+            "Press up and slightly in—dumbbells nearly touch at the top."
+          ],
+          avoid: "Flaring elbows to 90°, which shifts stress onto the shoulders.",
+          anim: { type: "bench_press", angleLabel: "Flat • 45° Elbows", romLabel: "Deep → Lockout" },
+          tags: ["chest", "press", "dumbbell", "compound", "mass"]
+        },
+        {
+          id: "incline-bb-press",
+          name: "Incline Barbell Bench Press",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["upper_chest"],
+          secondaryHeads: ["mid_chest", "front_delt", "tricep_lateral"],
+          gluteLoad: 0,
+          angle: "30° Incline • Grip Slightly Wider Than Shoulders",
+          rom: "Bar to upper chest to full lockout",
+          setsReps: "4 × 6–10",
+          rest: "120s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Set the bench at about 30°—higher turns it into a shoulder press.",
+            "Touch the bar to the upper chest just below the collarbones.",
+            "Drive the bar up and slightly back over the shoulders."
+          ],
+          avoid: "Bouncing the bar off the chest or lifting the hips off the bench.",
+          anim: { type: "incline_press", angleLabel: "30° Incline", romLabel: "Chest → Lockout" },
+          tags: ["chest", "upper chest", "barbell", "compound"]
+        },
+        {
+          id: "push-up",
+          name: "Push-Up",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Bodyweight",
+          tier: 2,
+          primaryHeads: ["mid_chest"],
+          secondaryHeads: ["upper_chest", "lower_chest", "front_delt", "tricep_medial"],
+          gluteLoad: 0,
+          angle: "Hands Slightly Wider Than Shoulders • Body in One Line",
+          rom: "Chest to floor to full lockout",
+          setsReps: "3 × 12–25",
+          rest: "60s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Brace abs and glutes so the body stays one straight line.",
+            "Lower until the chest is a fist away from the floor.",
+            "Add a plate on the back or a deficit when 25 reps is easy."
+          ],
+          avoid: "Sagging hips or half reps that stop short of the floor.",
+          anim: { type: "bench_press", angleLabel: "Floor Press-Up", romLabel: "Floor → Lockout" },
+          tags: ["chest", "bodyweight", "push-up", "no equipment"]
+        },
+        {
+          id: "db-fly",
+          name: "Flat Dumbbell Fly",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["mid_chest"],
+          secondaryHeads: ["upper_chest", "lower_chest"],
+          gluteLoad: 0,
+          angle: "Flat Bench • Slight Fixed Bend in Elbows",
+          rom: "Arms open wide (deep stretch) to dumbbells over the chest",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-1-1-1",
+          cues: [
+            "Keep a small, fixed bend in the elbows the whole set.",
+            "Open the arms wide until you feel a deep stretch across the chest.",
+            "Bring the dumbbells together by squeezing the pecs, like hugging a tree."
+          ],
+          avoid: "Bending the elbows more as you lower, which turns it into a press.",
+          anim: { type: "chest_fly", angleLabel: "Flat Fly", romLabel: "Wide → Together" },
+          tags: ["chest", "fly", "dumbbell", "stretch", "isolation"]
+        },
+        {
+          id: "incline-db-fly",
+          name: "Incline Dumbbell Fly",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["upper_chest"],
+          secondaryHeads: ["mid_chest", "front_delt"],
+          gluteLoad: 0,
+          angle: "30° Incline • Slight Elbow Bend",
+          rom: "Arms open wide to dumbbells over the upper chest",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-1-1-1",
+          cues: [
+            "Use a 30° incline to bias the upper (clavicular) chest.",
+            "Lower slowly until the upper chest is fully stretched.",
+            "Squeeze the dumbbells together over the collarbones."
+          ],
+          avoid: "Going too heavy and letting the shoulders take over.",
+          anim: { type: "chest_fly", angleLabel: "30° Incline Fly", romLabel: "Wide → Together" },
+          tags: ["chest", "upper chest", "fly", "dumbbell"]
+        },
+        {
+          id: "decline-db-press",
+          name: "Decline Dumbbell Press",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["lower_chest"],
+          secondaryHeads: ["mid_chest", "tricep_lateral", "front_delt"],
+          gluteLoad: 0,
+          angle: "15–30° Decline • Feet Locked In",
+          rom: "Dumbbells at lower chest to lockout",
+          setsReps: "3 × 8–12",
+          rest: "90s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Hook your feet securely before picking up the dumbbells.",
+            "Lower toward the lower chest with elbows at about 45°.",
+            "Press up and together over the lower chest."
+          ],
+          avoid: "Using a steep decline—15–30° is enough to bias the lower chest.",
+          anim: { type: "bench_press", angleLabel: "Decline Press", romLabel: "Chest → Lockout" },
+          tags: ["chest", "lower chest", "dumbbell", "press"]
+        },
+        {
+          id: "decline-push-up",
+          name: "Feet-Elevated Push-Up",
+          group: "chest",
+          groups: ["chest"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["upper_chest"],
+          secondaryHeads: ["mid_chest", "front_delt", "tricep_lateral"],
+          gluteLoad: 0,
+          angle: "Feet on Bench • Hands on Floor",
+          rom: "Chest to floor to full lockout",
+          setsReps: "3 × 10–20",
+          rest: "60s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Put your feet on a bench—the higher the feet, the more upper chest and shoulder.",
+            "Keep the body in one straight line.",
+            "Lower the upper chest toward the floor between the hands."
+          ],
+          avoid: "Letting the hips pike up to make it easier.",
+          anim: { type: "incline_press", angleLabel: "Feet Elevated", romLabel: "Floor → Lockout" },
+          tags: ["chest", "upper chest", "bodyweight", "push-up"]
+        },
+        {
           id: "wide-lat-pulldown",
           name: "Wide / Neutral-Grip Lat Pulldown",
           group: "back",
@@ -1994,6 +2379,150 @@
           avoid: "Rocking torso wildly back and forth.",
           anim: { type: "barbell_row", angleLabel: "Upright • 0% Glutes", romLabel: "Reach → Sternum" },
           tags: ["back", "mid back", "cable", "row", "no glutes"]
+        },
+        {
+          id: "one-arm-db-row",
+          name: "One-Arm Dumbbell Row",
+          group: "back",
+          groups: ["back"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["lats_width"],
+          secondaryHeads: ["mid_back", "rear_delt", "brachialis"],
+          gluteLoad: 0,
+          angle: "Hand & Knee on Bench • Flat Back",
+          rom: "Arm fully hanging (lat stretch) to dumbbell at the hip",
+          setsReps: "3 × 8–12 each arm",
+          rest: "90s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Let the dumbbell hang straight down for a full lat stretch.",
+            "Pull the dumbbell toward your hip in an arc, not straight up to the chest.",
+            "Keep the torso still—no twisting to cheat the weight up."
+          ],
+          avoid: "Rotating the torso and yanking with the biceps.",
+          anim: { type: "barbell_row", angleLabel: "Hip Pull", romLabel: "Hang → Hip" },
+          tags: ["back", "lats", "dumbbell", "row", "unilateral"]
+        },
+        {
+          id: "db-incline-row",
+          name: "Chest-Supported Dumbbell Row",
+          group: "back",
+          groups: ["back"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["mid_back"],
+          secondaryHeads: ["lats_width", "rear_delt", "traps_upper", "brachialis"],
+          gluteLoad: 0,
+          angle: "Chest on 30–45° Incline Bench",
+          rom: "Arms hanging to elbows pulled past the torso",
+          setsReps: "4 × 8–12",
+          rest: "90s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Lie face-down on an incline bench so the lower back can't help.",
+            "Pull the elbows back and squeeze the shoulder blades together.",
+            "Pause 1 second at the top—free-weight version of the machine chest-supported row."
+          ],
+          avoid: "Lifting the chest off the bench to heave the weight.",
+          anim: { type: "barbell_row", angleLabel: "Chest Supported", romLabel: "Hang → Squeeze" },
+          tags: ["back", "mid back", "dumbbell", "row", "no machine"]
+        },
+        {
+          id: "inverted-row",
+          name: "Inverted Row",
+          group: "back",
+          groups: ["back"],
+          equipment: "Bodyweight",
+          tier: 2,
+          primaryHeads: ["mid_back"],
+          secondaryHeads: ["lats_width", "rear_delt", "bicep_short"],
+          gluteLoad: 0,
+          angle: "Under a Bar in a Rack • Body Straight",
+          rom: "Arms straight to chest touching the bar",
+          setsReps: "3 × 8–15",
+          rest: "75s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Set a bar in a squat rack at waist height and hang underneath it.",
+            "Keep the body rigid like a reverse plank.",
+            "Pull your chest to the bar and squeeze the shoulder blades."
+          ],
+          avoid: "Letting the hips sag on the way up.",
+          anim: { type: "barbell_row", angleLabel: "Bodyweight Row", romLabel: "Hang → Bar" },
+          tags: ["back", "mid back", "bodyweight", "row"]
+        },
+        {
+          id: "barbell-deadlift",
+          name: "Conventional Barbell Deadlift",
+          group: "back",
+          groups: ["back"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["lower_back", "mid_back"],
+          secondaryHeads: ["traps_upper", "lats_width", "glute_max", "ham_stretch"],
+          gluteLoad: 45,
+          angle: "Bar Over Mid-Foot • Neutral Spine",
+          rom: "Bar from floor to standing lockout",
+          setsReps: "3 × 4–6",
+          rest: "180s",
+          tempo: "1-0-1-1",
+          cues: [
+            "Bar over mid-foot, shins touch the bar, back flat.",
+            "Pull the slack out, brace hard, then push the floor away.",
+            "Keep the bar dragging up the legs; stand tall without leaning back."
+          ],
+          avoid: "Rounding the lower back or jerking the bar off the floor.",
+          anim: { type: "rdl", angleLabel: "Floor Pull", romLabel: "Floor → Lockout" },
+          tags: ["back", "posterior chain", "barbell", "compound", "strength"]
+        },
+        {
+          id: "barbell-shrug",
+          name: "Barbell Shrug",
+          group: "back",
+          groups: ["back"],
+          equipment: "Barbell",
+          tier: 4,
+          primaryHeads: ["traps_upper"],
+          secondaryHeads: ["mid_back"],
+          gluteLoad: 0,
+          angle: "Standing • Shoulder-Width Overhand Grip",
+          rom: "Shoulders depressed to shoulders up by the ears",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "1-2-1-0",
+          cues: [
+            "Lift the shoulders straight up toward the ears—don't roll them.",
+            "Hold the top for 2 seconds.",
+            "Use straps if your grip gives out before your traps."
+          ],
+          avoid: "Bending the elbows or rolling the shoulders in circles.",
+          anim: { type: "hammer_curl", angleLabel: "Straight Up", romLabel: "Down → Ears" },
+          tags: ["back", "traps", "barbell", "isolation"]
+        },
+        {
+          id: "superman",
+          name: "Superman Hold",
+          group: "back",
+          groups: ["back"],
+          equipment: "Bodyweight",
+          tier: 4,
+          primaryHeads: ["lower_back"],
+          secondaryHeads: ["glute_max"],
+          gluteLoad: 20,
+          angle: "Lying Face-Down • Arms Overhead",
+          rom: "Arms, chest and legs lifted off the floor",
+          setsReps: "3 × 10–15 (2s hold)",
+          rest: "45s",
+          tempo: "1-2-1-0",
+          cues: [
+            "Lie face-down with arms stretched overhead.",
+            "Lift arms, chest and legs together a few inches off the floor.",
+            "Hold 2 seconds, then lower with control."
+          ],
+          avoid: "Cranking the neck up—keep the head neutral.",
+          anim: { type: "rdl", angleLabel: "Prone Hold", romLabel: "Floor → Lift" },
+          tags: ["back", "lower back", "bodyweight", "no equipment"]
         },
         {
           id: "barbell-bent-over-row",
@@ -2212,6 +2741,150 @@
           tags: ["shoulders", "rear delt", "face pull", "posture", "cable"]
         },
         {
+          id: "standing-ohp",
+          name: "Standing Barbell Overhead Press",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["front_delt"],
+          secondaryHeads: ["side_delt", "upper_chest", "tricep_lateral"],
+          gluteLoad: 0,
+          angle: "Standing • Grip Just Outside Shoulders",
+          rom: "Bar at collarbones to lockout overhead",
+          setsReps: "4 × 5–8",
+          rest: "120s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Squeeze glutes and abs to keep the body rigid.",
+            "Press the bar straight up, moving your head back then through once it passes.",
+            "Finish with the bar over the middle of the foot, arms locked."
+          ],
+          avoid: "Leaning far back and turning it into an incline press.",
+          anim: { type: "incline_press", angleLabel: "Standing Press", romLabel: "Chest → Overhead" },
+          tags: ["shoulders", "front delt", "barbell", "compound", "strength"]
+        },
+        {
+          id: "arnold-press",
+          name: "Arnold Press",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["front_delt"],
+          secondaryHeads: ["side_delt", "tricep_lateral"],
+          gluteLoad: 0,
+          angle: "Seated • Palms Facing You at the Bottom",
+          rom: "Dumbbells at chin, palms in, to overhead with palms forward",
+          setsReps: "3 × 8–12",
+          rest: "90s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Start with dumbbells in front of the chin, palms facing you.",
+            "Rotate the palms forward as you press up.",
+            "Reverse the rotation on the way down."
+          ],
+          avoid: "Rushing the rotation—keep it smooth and controlled.",
+          anim: { type: "incline_press", angleLabel: "Rotating Press", romLabel: "Chin → Overhead" },
+          tags: ["shoulders", "front delt", "side delt", "dumbbell"]
+        },
+        {
+          id: "db-front-raise",
+          name: "Dumbbell Front Raise",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Dumbbell",
+          tier: 4,
+          primaryHeads: ["front_delt"],
+          secondaryHeads: ["side_delt", "upper_chest"],
+          gluteLoad: 0,
+          angle: "Standing • Neutral or Overhand Grip",
+          rom: "Dumbbells at thighs to eye level",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Raise the dumbbells in front to eye level with a slight elbow bend.",
+            "Alternate arms or lift both together.",
+            "Lower slowly—no swinging."
+          ],
+          avoid: "Using momentum from the hips to swing the weights up.",
+          anim: { type: "lateral_raise", angleLabel: "Front Raise", romLabel: "Thighs → Eye Level" },
+          tags: ["shoulders", "front delt", "dumbbell", "isolation"]
+        },
+        {
+          id: "upright-row",
+          name: "Wide-Grip Upright Row",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Barbell",
+          tier: 2,
+          primaryHeads: ["side_delt"],
+          secondaryHeads: ["traps_upper", "front_delt"],
+          gluteLoad: 0,
+          angle: "Grip Wider Than Shoulders • Elbows Lead",
+          rom: "Bar at thighs to lower chest",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Use a wider-than-shoulder grip to keep the shoulders comfortable.",
+            "Lead with the elbows and pull the bar to lower-chest height.",
+            "Stop when the elbows reach shoulder height."
+          ],
+          avoid: "Narrow grip and pulling to the chin, which can pinch the shoulders.",
+          anim: { type: "lateral_raise", angleLabel: "Elbows Lead", romLabel: "Thighs → Chest" },
+          tags: ["shoulders", "side delt", "traps", "barbell"]
+        },
+        {
+          id: "rear-delt-db-raise",
+          name: "Head-Supported Rear Delt Raise",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["rear_delt"],
+          secondaryHeads: ["mid_back", "traps_upper"],
+          gluteLoad: 0,
+          angle: "Bent Over • Forehead Resting on Incline Bench",
+          rom: "Arms hanging to arms out level with the torso",
+          setsReps: "3 × 12–15",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Rest your forehead on a bench to stop the body from swinging.",
+            "Raise the arms out to the sides, leading with the pinkies.",
+            "Pause at the top and lower slowly—free-weight version of the reverse pec deck."
+          ],
+          avoid: "Squeezing the shoulder blades hard—that shifts work to the mid back.",
+          anim: { type: "chest_fly", angleLabel: "Bent-Over Fly", romLabel: "Hang → Wide" },
+          tags: ["shoulders", "rear delt", "dumbbell", "no machine"]
+        },
+        {
+          id: "lean-away-lateral-raise",
+          name: "Lean-Away Lateral Raise",
+          group: "shoulders",
+          groups: ["shoulders"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["side_delt"],
+          secondaryHeads: ["traps_upper"],
+          gluteLoad: 0,
+          angle: "Holding a Post • Body Leaning Away",
+          rom: "Dumbbell at the hip to shoulder height",
+          setsReps: "3 × 12–15 each arm",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Hold a rack upright and lean away so the side delt works from the very bottom.",
+            "Raise the dumbbell out to the side up to shoulder height.",
+            "Lower slowly—free-weight version of the cable lateral raise."
+          ],
+          avoid: "Shrugging the shoulder up as you lift.",
+          anim: { type: "lateral_raise", angleLabel: "Lean Away", romLabel: "Hip → Shoulder" },
+          tags: ["shoulders", "side delt", "dumbbell", "unilateral", "no machine"]
+        },
+        {
           id: "leg-extension",
           name: "Seated Leg Extension (Zero Glute)",
           group: "quads",
@@ -2332,6 +3005,126 @@
           tags: ["legs", "quads", "glutes", "split squat"]
         },
         {
+          id: "goblet-squat",
+          name: "Goblet Squat",
+          group: "quads",
+          groups: ["quads"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["quad_outer", "quad_inner"],
+          secondaryHeads: ["quad_rectus", "glute_max"],
+          gluteLoad: 25,
+          angle: "Dumbbell at Chest • Upright Torso",
+          rom: "Full depth (hips below knees) to standing",
+          setsReps: "3 × 10–12",
+          rest: "90s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Hold one dumbbell vertically against your chest.",
+            "Sit down between your heels, letting the knees travel forward.",
+            "Elevate the heels on small plates for even more quad focus."
+          ],
+          avoid: "Letting the chest drop and the heels lift off the floor.",
+          anim: { type: "hack_squat", angleLabel: "Upright Squat", romLabel: "Deep → Stand" },
+          tags: ["quads", "squat", "dumbbell", "no machine"]
+        },
+        {
+          id: "front-squat",
+          name: "Barbell Front Squat",
+          group: "quads",
+          groups: ["quads"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["quad_outer", "quad_inner"],
+          secondaryHeads: ["quad_rectus", "glute_max", "upper_abs"],
+          gluteLoad: 25,
+          angle: "Bar on Front Delts • Elbows High",
+          rom: "Full depth to standing",
+          setsReps: "4 × 5–8",
+          rest: "150s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Rest the bar on the front of the shoulders with elbows pointing forward.",
+            "Keep the torso upright—this keeps the work on the quads, not the glutes.",
+            "Drive straight up through the whole foot."
+          ],
+          avoid: "Letting the elbows drop, which makes the bar roll forward.",
+          anim: { type: "hack_squat", angleLabel: "Front Rack", romLabel: "Deep → Stand" },
+          tags: ["quads", "squat", "barbell", "compound", "strength"]
+        },
+        {
+          id: "sissy-squat",
+          name: "Sissy Squat",
+          group: "quads",
+          groups: ["quads"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["quad_rectus"],
+          secondaryHeads: ["quad_inner", "quad_outer"],
+          gluteLoad: 0,
+          angle: "Holding a Support • Heels Raised • Knees Travel Forward",
+          rom: "Knees forward until thighs and torso line up, back to standing",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Hold a rack for balance and rise onto your toes.",
+            "Push the knees forward and lean back so hips and torso stay in one line.",
+            "Hold a plate on your chest to add load—free-weight leg extension."
+          ],
+          avoid: "Bending at the hips, which turns it into a normal squat.",
+          anim: { type: "leg_ext", angleLabel: "Knees Forward", romLabel: "Lean → Stand" },
+          tags: ["quads", "rectus femoris", "bodyweight", "no machine"]
+        },
+        {
+          id: "db-walking-lunge",
+          name: "Dumbbell Walking Lunge",
+          group: "quads",
+          groups: ["quads"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["quad_outer"],
+          secondaryHeads: ["quad_inner", "glute_max", "glute_med"],
+          gluteLoad: 45,
+          angle: "Dumbbells at Sides • Upright Torso",
+          rom: "Back knee almost touching the floor to standing",
+          setsReps: "3 × 10–12 each leg",
+          rest: "90s",
+          tempo: "2-0-1-0",
+          cues: [
+            "Take a medium step and drop the back knee straight down.",
+            "Keep the front knee tracking over the toes.",
+            "Short steps = more quads; long steps = more glutes."
+          ],
+          avoid: "Pushing off the back foot instead of the front leg.",
+          anim: { type: "hack_squat", angleLabel: "Walking Lunge", romLabel: "Down → Step" },
+          tags: ["quads", "glutes", "lunge", "dumbbell", "unilateral"]
+        },
+        {
+          id: "db-step-up",
+          name: "Dumbbell Step-Up",
+          group: "quads",
+          groups: ["quads"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["quad_outer", "quad_inner"],
+          secondaryHeads: ["glute_max", "quad_rectus"],
+          gluteLoad: 40,
+          angle: "Knee-Height Box or Bench • Dumbbells at Sides",
+          rom: "Front foot on bench to standing on top",
+          setsReps: "3 × 8–12 each leg",
+          rest: "75s",
+          tempo: "2-0-1-0",
+          cues: [
+            "Put the whole foot on the bench and drive through it.",
+            "Don't push off with the back leg—make the front leg do the work.",
+            "Lower slowly back down."
+          ],
+          avoid: "Bouncing off the floor foot to get up.",
+          anim: { type: "hack_squat", angleLabel: "Step Up", romLabel: "Floor → Top" },
+          tags: ["quads", "step-up", "dumbbell", "unilateral"]
+        },
+        {
           id: "seated-leg-curl",
           name: "Seated Leg Curl (Zero Glute)",
           group: "hamstrings",
@@ -2404,6 +3197,126 @@
           tags: ["legs", "hamstrings", "rdl", "stretch", "glutes", "hinge"]
         },
         {
+          id: "db-rdl",
+          name: "Dumbbell Romanian Deadlift",
+          group: "hamstrings",
+          groups: ["hamstrings"],
+          equipment: "Dumbbell",
+          tier: 1,
+          primaryHeads: ["ham_stretch"],
+          secondaryHeads: ["glute_max", "lower_back"],
+          gluteLoad: 35,
+          angle: "Soft Knees • Hips Push Back",
+          rom: "Dumbbells to mid-shin (hamstring stretch) to standing",
+          setsReps: "3 × 8–12",
+          rest: "90s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Push the hips back like closing a door with your butt.",
+            "Keep the dumbbells close to the legs and the back flat.",
+            "Stop when the hamstrings are fully stretched, then drive the hips forward."
+          ],
+          avoid: "Rounding the back to reach lower.",
+          anim: { type: "rdl", angleLabel: "Hip Hinge", romLabel: "Stretch → Stand" },
+          tags: ["hamstrings", "hinge", "dumbbell", "stretch"]
+        },
+        {
+          id: "nordic-curl",
+          name: "Nordic Hamstring Curl",
+          group: "hamstrings",
+          groups: ["hamstrings"],
+          equipment: "Bodyweight",
+          tier: 2,
+          primaryHeads: ["ham_curl"],
+          secondaryHeads: ["ham_stretch", "gastroc"],
+          gluteLoad: 10,
+          angle: "Kneeling • Ankles Anchored Under a Bar or Partner",
+          rom: "Upright kneeling to lowered toward the floor",
+          setsReps: "3 × 4–8",
+          rest: "120s",
+          tempo: "4-0-1-0",
+          cues: [
+            "Anchor your heels under a loaded barbell or have a partner hold them.",
+            "Lower your body forward as slowly as possible, hips straight.",
+            "Catch yourself with your hands and push back up—free-weight leg curl."
+          ],
+          avoid: "Bending at the hips, which takes the hamstrings out of it.",
+          anim: { type: "leg_curl", angleLabel: "Eccentric Lower", romLabel: "Upright → Floor" },
+          tags: ["hamstrings", "bodyweight", "eccentric", "no machine"]
+        },
+        {
+          id: "good-morning",
+          name: "Barbell Good Morning",
+          group: "hamstrings",
+          groups: ["hamstrings"],
+          equipment: "Barbell",
+          tier: 2,
+          primaryHeads: ["ham_stretch"],
+          secondaryHeads: ["lower_back", "glute_max"],
+          gluteLoad: 30,
+          angle: "Bar on Upper Back • Soft Knees",
+          rom: "Torso hinged to near parallel to standing",
+          setsReps: "3 × 8–10",
+          rest: "90s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Put the bar on your upper back like a squat.",
+            "Push the hips back and hinge forward with a flat back.",
+            "Start light—this stretches the hamstrings hard."
+          ],
+          avoid: "Rounding the lower back or going too heavy.",
+          anim: { type: "rdl", angleLabel: "Barbell Hinge", romLabel: "Parallel → Stand" },
+          tags: ["hamstrings", "hinge", "barbell"]
+        },
+        {
+          id: "ball-leg-curl",
+          name: "Stability Ball Leg Curl",
+          group: "hamstrings",
+          groups: ["hamstrings"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["ham_curl"],
+          secondaryHeads: ["glute_max", "gastroc"],
+          gluteLoad: 20,
+          angle: "Lying on Back • Heels on Exercise Ball • Hips Up",
+          rom: "Legs straight to heels pulled under the hips",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Lie on your back with heels on a ball and lift the hips.",
+            "Curl the ball toward you by bending the knees, keeping hips high.",
+            "Do one leg at a time when this gets easy."
+          ],
+          avoid: "Dropping the hips as you curl.",
+          anim: { type: "leg_curl", angleLabel: "Ball Curl", romLabel: "Straight → Curled" },
+          tags: ["hamstrings", "bodyweight", "exercise ball", "no machine"]
+        },
+        {
+          id: "single-leg-rdl",
+          name: "Single-Leg Dumbbell RDL",
+          group: "hamstrings",
+          groups: ["hamstrings"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["ham_stretch"],
+          secondaryHeads: ["glute_max", "glute_med"],
+          gluteLoad: 35,
+          angle: "One Leg • Dumbbell in Opposite Hand",
+          rom: "Torso hinged to near parallel to standing",
+          setsReps: "3 × 8–10 each leg",
+          rest: "75s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Stand on one leg with a dumbbell (or kettlebell) in the opposite hand.",
+            "Hinge forward as the free leg extends straight behind you.",
+            "Keep the hips square to the floor."
+          ],
+          avoid: "Opening the hips sideways as you hinge.",
+          anim: { type: "rdl", angleLabel: "One-Leg Hinge", romLabel: "Stretch → Stand" },
+          tags: ["hamstrings", "glutes", "dumbbell", "unilateral", "balance"]
+        },
+        {
           id: "glute-hip-thrust",
           name: "Barbell / Machine Hip Thrust",
           group: "glutes",
@@ -2452,6 +3365,126 @@
           tags: ["legs", "glutes", "glute medius", "abduction"]
         },
         {
+          id: "barbell-glute-bridge",
+          name: "Barbell Glute Bridge",
+          group: "glutes",
+          groups: ["glutes"],
+          equipment: "Barbell",
+          tier: 2,
+          primaryHeads: ["glute_max"],
+          secondaryHeads: ["glute_med", "ham_curl"],
+          gluteLoad: 85,
+          angle: "Lying on Floor • Bar Over Hips • Feet Flat",
+          rom: "Hips on floor to full lockout",
+          setsReps: "3 × 10–15",
+          rest: "75s",
+          tempo: "2-2-1-0",
+          cues: [
+            "Roll the bar over your hips (use a pad).",
+            "Drive through the heels and squeeze the glutes to lift the hips.",
+            "Hold 2 seconds at the top with ribs down."
+          ],
+          avoid: "Arching the lower back instead of squeezing the glutes.",
+          anim: { type: "hip_thrust", angleLabel: "Floor Bridge", romLabel: "Floor → Lockout" },
+          tags: ["glutes", "bridge", "barbell"]
+        },
+        {
+          id: "single-leg-glute-bridge",
+          name: "Single-Leg Glute Bridge",
+          group: "glutes",
+          groups: ["glutes"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["glute_max"],
+          secondaryHeads: ["glute_med", "ham_curl"],
+          gluteLoad: 80,
+          angle: "Lying on Back • One Foot Planted • Other Leg Up",
+          rom: "Hips on floor to full lockout",
+          setsReps: "3 × 12–15 each leg",
+          rest: "60s",
+          tempo: "2-2-1-0",
+          cues: [
+            "Plant one foot and raise the other leg.",
+            "Drive through the planted heel and lift the hips level.",
+            "Hold at the top and keep the pelvis from tilting."
+          ],
+          avoid: "Letting the hip on the free-leg side drop.",
+          anim: { type: "hip_thrust", angleLabel: "One-Leg Bridge", romLabel: "Floor → Lockout" },
+          tags: ["glutes", "bodyweight", "unilateral", "no equipment"]
+        },
+        {
+          id: "sumo-db-squat",
+          name: "Sumo Dumbbell Squat",
+          group: "glutes",
+          groups: ["glutes"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["glute_max"],
+          secondaryHeads: ["quad_inner", "glute_med"],
+          gluteLoad: 60,
+          angle: "Wide Stance • Toes Out • Dumbbell Hanging Between Legs",
+          rom: "Deep squat to standing",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Take a wide stance with toes turned out.",
+            "Hold one dumbbell between the legs and sit straight down.",
+            "Push the knees out and squeeze the glutes to stand."
+          ],
+          avoid: "Letting the knees cave inward.",
+          anim: { type: "hack_squat", angleLabel: "Wide Stance", romLabel: "Deep → Stand" },
+          tags: ["glutes", "adductors", "squat", "dumbbell"]
+        },
+        {
+          id: "standing-side-leg-raise",
+          name: "Standing Side Leg Raise",
+          group: "glutes",
+          groups: ["glutes"],
+          equipment: "Bodyweight",
+          tier: 4,
+          primaryHeads: ["glute_med"],
+          secondaryHeads: ["glute_max"],
+          gluteLoad: 70,
+          angle: "Standing • Hand on a Chair or Rack for Balance",
+          rom: "Working leg down to raised out to the side about 45°",
+          setsReps: "3 × 15–20 each leg",
+          rest: "45s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Stand tall holding a chair or rack with one hand.",
+            "Lift the outside leg straight out to the side, toes pointing forward.",
+            "Add ankle weights or a band when it gets easy—free-weight hip abduction."
+          ],
+          avoid: "Leaning the torso sideways to swing the leg higher.",
+          anim: { type: "lateral_raise", angleLabel: "Side Raise", romLabel: "Down → 45°" },
+          tags: ["glutes", "glute med", "bodyweight", "no machine"]
+        },
+        {
+          id: "glute-kickback",
+          name: "Bodyweight Glute Kickback",
+          group: "glutes",
+          groups: ["glutes"],
+          equipment: "Bodyweight",
+          tier: 4,
+          primaryHeads: ["glute_max"],
+          secondaryHeads: ["ham_curl"],
+          gluteLoad: 75,
+          angle: "On Hands and Knees • Knee Bent 90°",
+          rom: "Knee under hip to thigh in line with the torso",
+          setsReps: "3 × 15–20 each leg",
+          rest: "45s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Start on hands and knees with a neutral back.",
+            "Push the heel up toward the ceiling by squeezing the glute.",
+            "Hold a light dumbbell behind the knee to add load."
+          ],
+          avoid: "Arching the lower back to lift the leg higher.",
+          anim: { type: "hip_thrust", angleLabel: "Kickback", romLabel: "Under Hip → Up" },
+          tags: ["glutes", "bodyweight", "isolation", "no equipment"]
+        },
+        {
           id: "standing-calf-raise",
           name: "Standing / Leg-Press Calf Raise",
           group: "calves",
@@ -2498,6 +3531,102 @@
           avoid: "Fast half-reps that never hit full stretch.",
           anim: { type: "calf_raise", angleLabel: "90° Bent Knee", romLabel: "Deep Stretch → Peak" },
           tags: ["legs", "calves", "soleus", "seated", "no glutes"]
+        },
+        {
+          id: "db-standing-calf-raise",
+          name: "Single-Leg Dumbbell Calf Raise",
+          group: "calves",
+          groups: ["calves"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["gastroc"],
+          secondaryHeads: ["soleus"],
+          gluteLoad: 0,
+          angle: "Standing on a Step • Straight Knee",
+          rom: "Heel fully below the step to high on the toes",
+          setsReps: "3 × 12–15 each leg",
+          rest: "60s",
+          tempo: "2-2-1-2",
+          cues: [
+            "Stand on a step with one foot, dumbbell in the same-side hand.",
+            "Let the heel drop all the way for a full stretch, pause 2 seconds.",
+            "Rise as high as possible and squeeze—free-weight standing calf raise."
+          ],
+          avoid: "Bouncing at the bottom and doing short half reps.",
+          anim: { type: "calf_raise", angleLabel: "Straight Knee", romLabel: "Stretch → Peak" },
+          tags: ["calves", "gastrocnemius", "dumbbell", "no machine"]
+        },
+        {
+          id: "barbell-calf-raise",
+          name: "Standing Barbell Calf Raise",
+          group: "calves",
+          groups: ["calves"],
+          equipment: "Barbell",
+          tier: 2,
+          primaryHeads: ["gastroc"],
+          secondaryHeads: ["soleus"],
+          gluteLoad: 0,
+          angle: "Bar on Upper Back • Balls of Feet on a Plate",
+          rom: "Heels down to high on the toes",
+          setsReps: "4 × 10–15",
+          rest: "60s",
+          tempo: "2-2-1-1",
+          cues: [
+            "Set up in a squat rack and stand with the balls of your feet on a plate.",
+            "Lower the heels fully, then rise as high as possible.",
+            "Keep the knees straight but not locked."
+          ],
+          avoid: "Bending the knees to bounce the weight up.",
+          anim: { type: "calf_raise", angleLabel: "Barbell Raise", romLabel: "Stretch → Peak" },
+          tags: ["calves", "barbell", "no machine"]
+        },
+        {
+          id: "db-seated-calf-raise",
+          name: "Seated Dumbbell Calf Raise",
+          group: "calves",
+          groups: ["calves"],
+          equipment: "Dumbbell",
+          tier: 4,
+          primaryHeads: ["soleus"],
+          secondaryHeads: ["gastroc"],
+          gluteLoad: 0,
+          angle: "Seated on Bench • Dumbbell on Knee • Toes on a Plate",
+          rom: "Heel down to high on the toes",
+          setsReps: "3 × 15–20 each leg",
+          rest: "45s",
+          tempo: "2-2-1-1",
+          cues: [
+            "Sit on a bench with the ball of the foot on a plate and a dumbbell on the knee.",
+            "Bent knees put the work on the soleus.",
+            "Full stretch at the bottom, hard squeeze at the top—free-weight seated calf raise."
+          ],
+          avoid: "Using a range too short to stretch the calf.",
+          anim: { type: "calf_raise", angleLabel: "Bent Knee", romLabel: "Stretch → Peak" },
+          tags: ["calves", "soleus", "dumbbell", "no machine"]
+        },
+        {
+          id: "calf-raise-on-dumbbell",
+          name: "Bodyweight Calf Raise on a Step",
+          group: "calves",
+          groups: ["calves"],
+          equipment: "Bodyweight",
+          tier: 4,
+          primaryHeads: ["gastroc"],
+          secondaryHeads: ["soleus"],
+          gluteLoad: 0,
+          angle: "Balls of Feet on a Step or Dumbbell Handle",
+          rom: "Heels down to high on the toes",
+          setsReps: "3 × 20–30",
+          rest: "45s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Stand with the balls of your feet on a step, holding something for balance.",
+            "Go all the way down and all the way up.",
+            "Great high-rep finisher; switch to one leg when it gets easy."
+          ],
+          avoid: "Rushing through reps without the full stretch.",
+          anim: { type: "calf_raise", angleLabel: "Bodyweight", romLabel: "Stretch → Peak" },
+          tags: ["calves", "bodyweight", "finisher", "no equipment"]
         },
         {
           id: "cable-kneeling-crunch",
@@ -2570,6 +3699,174 @@
           avoid: "Pulling with arms/shoulders instead of rotating through waist.",
           anim: { type: "face_pull", angleLabel: "Diagonal Rotation", romLabel: "Side → Opposite Hip" },
           tags: ["abs", "core", "obliques", "waist", "cable"]
+        },
+        {
+          id: "weighted-crunch",
+          name: "Weighted Crunch",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["upper_abs"],
+          secondaryHeads: ["lower_abs"],
+          gluteLoad: 0,
+          angle: "Lying on Back • Plate or Dumbbell on Chest",
+          rom: "Shoulders on floor to shoulder blades lifted",
+          setsReps: "3 × 12–20",
+          rest: "45s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Hold a plate or dumbbell on your chest.",
+            "Curl the ribs toward the pelvis—think shortening the abs, not sitting up.",
+            "Exhale hard at the top—free-weight cable crunch."
+          ],
+          avoid: "Pulling on the neck or sitting all the way up.",
+          anim: { type: "crunch", angleLabel: "Crunch", romLabel: "Flat → Curl" },
+          tags: ["core", "upper abs", "no machine"]
+        },
+        {
+          id: "reverse-crunch",
+          name: "Reverse Crunch",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["lower_abs"],
+          secondaryHeads: ["upper_abs"],
+          gluteLoad: 0,
+          angle: "Lying on Back • Knees Bent 90°",
+          rom: "Hips on floor to hips curled up off the floor",
+          setsReps: "3 × 12–15",
+          rest: "45s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Lie flat with knees bent and hands by your sides.",
+            "Curl the hips up and toward your chest using the lower abs.",
+            "Lower slowly—don't swing the legs."
+          ],
+          avoid: "Using momentum to throw the legs over.",
+          anim: { type: "crunch", angleLabel: "Reverse Curl", romLabel: "Hips Down → Up" },
+          tags: ["core", "lower abs", "bodyweight"]
+        },
+        {
+          id: "lying-leg-raise",
+          name: "Bench Lying Leg Raise",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["lower_abs"],
+          secondaryHeads: ["upper_abs", "obliques"],
+          gluteLoad: 0,
+          angle: "Lying on Bench • Hands Gripping Behind Head",
+          rom: "Legs straight out to vertical",
+          setsReps: "3 × 10–15",
+          rest: "60s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Lie on a bench and hold the edge behind your head.",
+            "Raise the legs to vertical, then lift the hips slightly off the bench.",
+            "Lower until the legs are just above bench level."
+          ],
+          avoid: "Arching the lower back as the legs come down.",
+          anim: { type: "crunch", angleLabel: "Leg Raise", romLabel: "Down → Vertical" },
+          tags: ["core", "lower abs", "bodyweight"]
+        },
+        {
+          id: "russian-twist",
+          name: "Russian Twist",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 3,
+          primaryHeads: ["obliques"],
+          secondaryHeads: ["upper_abs"],
+          gluteLoad: 0,
+          angle: "Seated • Torso Leaning Back 45° • Plate in Hands",
+          rom: "Rotate side to side",
+          setsReps: "3 × 12–16 each side",
+          rest: "45s",
+          tempo: "1-0-1-0",
+          cues: [
+            "Sit with knees bent, lean back to about 45°.",
+            "Rotate the shoulders—not just the arms—to each side.",
+            "Hold a plate or dumbbell to add load."
+          ],
+          avoid: "Moving only the arms without rotating the torso.",
+          anim: { type: "face_pull", angleLabel: "Rotation", romLabel: "Left ↔ Right" },
+          tags: ["core", "obliques", "no machine"]
+        },
+        {
+          id: "db-side-bend",
+          name: "Dumbbell Side Bend",
+          group: "core",
+          groups: ["core"],
+          equipment: "Dumbbell",
+          tier: 4,
+          primaryHeads: ["obliques"],
+          secondaryHeads: ["lower_back"],
+          gluteLoad: 0,
+          angle: "Standing • Dumbbell in One Hand",
+          rom: "Bend toward the dumbbell to upright",
+          setsReps: "3 × 12–15 each side",
+          rest: "45s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Hold one dumbbell at your side.",
+            "Bend sideways toward the dumbbell, then pull yourself upright with the opposite obliques.",
+            "Do one side at a time—don't hold a dumbbell in each hand."
+          ],
+          avoid: "Twisting forward or backward during the bend.",
+          anim: { type: "crunch", angleLabel: "Side Bend", romLabel: "Bend → Upright" },
+          tags: ["core", "obliques", "dumbbell"]
+        },
+        {
+          id: "ab-wheel-rollout",
+          name: "Ab Wheel Rollout",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 2,
+          primaryHeads: ["upper_abs"],
+          secondaryHeads: ["lower_abs", "lats_width"],
+          gluteLoad: 0,
+          angle: "Kneeling • Hands on Ab Wheel or Loaded Barbell",
+          rom: "Wheel under shoulders to body stretched out",
+          setsReps: "3 × 8–12",
+          rest: "60s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Kneel with the wheel (or a barbell with round plates) under your shoulders.",
+            "Roll forward slowly while keeping the abs braced and back flat.",
+            "Pull back with the abs, not the hips."
+          ],
+          avoid: "Letting the lower back sag at the bottom.",
+          anim: { type: "crunch", angleLabel: "Rollout", romLabel: "Under → Extended" },
+          tags: ["core", "abs", "anti-extension", "no machine"]
+        },
+        {
+          id: "plank",
+          name: "Plank",
+          group: "core",
+          groups: ["core"],
+          equipment: "Bodyweight",
+          tier: 4,
+          primaryHeads: ["upper_abs", "lower_abs"],
+          secondaryHeads: ["obliques"],
+          gluteLoad: 0,
+          angle: "Forearms Under Shoulders • Body in One Line",
+          rom: "Hold the position",
+          setsReps: "3 × 30–60s",
+          rest: "45s",
+          tempo: "Hold",
+          cues: [
+            "Forearms under shoulders, body in a straight line.",
+            "Squeeze glutes and pull the ribs down toward the hips.",
+            "Breathe slowly—quality beats long holds."
+          ],
+          avoid: "Letting the hips sag or pike up.",
+          anim: { type: "crunch", angleLabel: "Hold", romLabel: "Static" },
+          tags: ["core", "abs", "bodyweight", "no equipment"]
         }
       ]
     };
@@ -3009,12 +4306,12 @@
     const urduHtml = (txt, tag = "span") => txt ? `<${tag} class="ur" lang="ur-Latn">${escapeHtml(txt)}</${tag}>` : "";
 
     // Public-domain start/end photos (free-exercise-db, Unlicense) bundled in images/ref/
-    const REF_IDS = new Set(["back-extension", "barbell-curl", "ez-bar-curl", "db-alternating-curl", "drag-curl", "zottman-curl", "close-grip-chin-up", "barbell-21s", "lying-db-curl", "barbell-back-squat", "barbell-bent-over-row", "bayesian-cable-curl", "bulgarian-split-squat", "cable-chest-fly", "cable-face-pull", "cable-hip-abduction", "cable-kneeling-crunch", "cable-lateral-raise", "cable-overhead-curl", "cable-rope-pushdown", "cable-woodchopper", "chest-supported-row", "close-grip-bench", "concentration-curl", "db-lateral-raise", "db-shrug", "ez-skull-crusher", "flat-bb-bench-press", "glute-hip-thrust", "hack-squat-narrow", "hammer-curl", "hanging-leg-raise", "incline-db-curl", "incline-db-press", "leg-extension", "low-to-high-cable-fly", "lying-leg-curl", "overhead-cable-tricep-ext", "pec-deck-fly", "pendulum-sissy-squat", "preacher-curl", "pull-up", "reverse-ez-curl", "reverse-pec-deck", "romanian-deadlift", "seated-calf-raise", "seated-db-shoulder-press", "seated-leg-curl", "single-arm-cable-lat-row", "single-arm-reverse-pushdown", "spider-curl", "standing-calf-raise", "straight-arm-lat-pulldown", "tbar-row-cable-seated", "weighted-chest-dip", "wide-lat-pulldown"]);
+    const REF_IDS = new Set(["back-extension", "flat-db-press", "incline-bb-press", "push-up", "db-fly", "incline-db-fly", "decline-db-press", "decline-push-up", "one-arm-db-row", "db-incline-row", "inverted-row", "barbell-deadlift", "barbell-shrug", "superman", "standing-ohp", "arnold-press", "db-front-raise", "upright-row", "rear-delt-db-raise", "lean-away-lateral-raise", "goblet-squat", "front-squat", "sissy-squat", "db-walking-lunge", "db-step-up", "db-rdl", "nordic-curl", "good-morning", "ball-leg-curl", "single-leg-rdl", "barbell-glute-bridge", "single-leg-glute-bridge", "sumo-db-squat", "standing-side-leg-raise", "glute-kickback", "db-standing-calf-raise", "barbell-calf-raise", "db-seated-calf-raise", "calf-raise-on-dumbbell", "weighted-crunch", "reverse-crunch", "lying-leg-raise", "russian-twist", "db-side-bend", "ab-wheel-rollout", "plank", "db-overhead-tricep-ext", "db-skull-crusher", "tricep-dips", "diamond-push-up", "jm-press", "tate-press", "db-kickback", "bench-dips", "barbell-curl", "ez-bar-curl", "db-alternating-curl", "drag-curl", "zottman-curl", "close-grip-chin-up", "barbell-21s", "lying-db-curl", "barbell-back-squat", "barbell-bent-over-row", "bayesian-cable-curl", "bulgarian-split-squat", "cable-chest-fly", "cable-face-pull", "cable-hip-abduction", "cable-kneeling-crunch", "cable-lateral-raise", "cable-overhead-curl", "cable-rope-pushdown", "cable-woodchopper", "chest-supported-row", "close-grip-bench", "concentration-curl", "db-lateral-raise", "db-shrug", "ez-skull-crusher", "flat-bb-bench-press", "glute-hip-thrust", "hack-squat-narrow", "hammer-curl", "hanging-leg-raise", "incline-db-curl", "incline-db-press", "leg-extension", "low-to-high-cable-fly", "lying-leg-curl", "overhead-cable-tricep-ext", "pec-deck-fly", "pendulum-sissy-squat", "preacher-curl", "pull-up", "reverse-ez-curl", "reverse-pec-deck", "romanian-deadlift", "seated-calf-raise", "seated-db-shoulder-press", "seated-leg-curl", "single-arm-cable-lat-row", "single-arm-reverse-pushdown", "spider-curl", "standing-calf-raise", "straight-arm-lat-pulldown", "tbar-row-cable-seated", "weighted-chest-dip", "wide-lat-pulldown"]);
     const refImages = (ex) => Array.isArray(ex.refImages) ? ex.refImages : REF_IDS.has(ex.id) ? [0, 1].map((i) => `images/ref/${ex.id}-${i}.jpg`) : [];
 
     // No-machine alternatives: free-weight / plate / bodyweight moves that hit the SAME parts.
     // {use: id} points at an exercise already in the app; {img: slug} uses images/alt/<slug>-0/1.jpg (free-exercise-db, public domain).
-    const FREE_ALTS = {"bayesian-cable-curl":[{"use":"incline-db-curl","why":"Same stretched long-head position, just with a dumbbell."},{"n":"Lying Dumbbell Curl (arm hanging off bench)","eq":"Dumbbell + bench","ur":"Bench par lait kar bazu neeche latka do — bicep ka lamba hissa poora khinchta hai","how":["Lie face-up on a high flat bench, one arm hanging straight down behind the body line.","Curl up without moving the elbow forward.","Lower slowly until the arm is fully straight."],"img":"dumbbell-prone-incline-curl"}],"cable-overhead-curl":[{"use":"concentration-curl","why":"Same short-head squeeze at the top."},{"use":"spider-curl","why":"Chest on an incline bench, peak contraction like the cable."}],"overhead-cable-tricep-ext":[{"n":"Seated Overhead Dumbbell Extension","eq":"Dumbbell","ur":"Ek dumbbell dono haath se sar ke peeche — tricep ka lamba (peeche wala) hissa","how":["Sit tall, hold one dumbbell with both hands overhead.","Lower it behind your head until elbows are fully bent.","Press up, keep elbows pointing forward."],"img":"seated-triceps-press"},{"use":"ez-skull-crusher","why":"Long head in a stretch — use dumbbells if no EZ bar."}],"cable-rope-pushdown":[{"n":"Dumbbell Kickback","eq":"Dumbbell","ur":"Jhuk kar kohni peeche lock, bazu seedha peeche — tricep ka bahar wala hissa","how":["Hinge forward, upper arm glued to your side, parallel to the floor.","Straighten the arm fully behind you and squeeze 1 sec.","Only the forearm moves."],"img":"tricep-dumbbell-kickback"},{"n":"Bench Dip","eq":"Bodyweight (+ plate on lap)","ur":"Bench par haath peeche rakh kar neeche upar — plate goad mein rakh kar mushkil karo","how":["Hands on a bench behind you, legs out in front.","Lower until elbows reach ~90°, keep the back close to the bench.","Press up to lockout. Put a plate on your lap when it gets easy."],"img":"bench-dips"}],"single-arm-reverse-pushdown":[{"n":"Close-Grip (Diamond) Push-Up","eq":"Bodyweight","ur":"Haath qareeb rakh kar push-up — tricep ka andar wala hissa (kohni ke paas)","how":["Hands under the chest, close together.","Elbows brush the ribs on the way down.","Lock out hard at the top."],"img":"push-ups-close-triceps-position"},{"n":"Tate Press","eq":"Dumbbells + bench","ur":"Lait kar dumbbells chest par, kohniyan bahar — tricep andar wala hissa","how":["Lie on a bench, dumbbells over the chest, palms facing your feet.","Bend elbows out to the sides so the dumbbells touch the chest.","Press back up using only the triceps."],"img":"tate-press"}],"flat-bb-bench-press":[{"n":"Flat Dumbbell Bench Press","eq":"Dumbbells + bench","ur":"Seedhe bench par dumbbell press — chest ka beech wala hissa","how":["Lie flat, shoulder blades pinched back and down.","Lower the dumbbells to mid-chest level, elbows ~45°.","Press up and slightly together."],"img":"dumbbell-bench-press"}],"cable-chest-fly":[{"n":"Flat Dumbbell Fly","eq":"Dumbbells + bench","ur":"Seedhe bench par bazu khol kar band — chest ka beech wala hissa","how":["Lie flat, dumbbells above chest, slight bend in the elbows.","Open wide until you feel a deep chest stretch.","Hug the weights back up, squeeze at the top."],"img":"dumbbell-flyes"},{"n":"Decline Dumbbell Fly","eq":"Dumbbells + decline bench","ur":"Ulte (decline) bench par fly — chest ka neeche wala hissa","how":["Feet locked, head lower than hips.","Open the arms wide with soft elbows.","Bring dumbbells together over the lower chest."],"img":"decline-dumbbell-flyes"}],"pec-deck-fly":[{"n":"Flat Dumbbell Fly","eq":"Dumbbells + bench","ur":"Seedhe bench par bazu khol kar band — chest ka beech wala hissa","how":["Lie flat, dumbbells above chest, slight bend in the elbows.","Open wide until you feel a deep chest stretch.","Hug the weights back up, squeeze at the top."],"img":"dumbbell-flyes"},{"n":"Plate Squeeze Press (Svend Press)","eq":"Plate","ur":"Do plates haathon mein daba kar aage push — chest ke beech ki line","how":["Press two plates together between your palms at chest height.","Squeeze hard and push them straight out.","Keep squeezing as you bring them back."],"img":"svend-press"}],"low-to-high-cable-fly":[{"n":"Incline Dumbbell Fly","eq":"Dumbbells + incline bench","ur":"30° bench par fly — chest ka upar wala hissa (collarbone ke neeche)","how":["Bench at about 30°.","Open the arms wide with soft elbows.","Bring the dumbbells up and together over the upper chest."],"img":"incline-dumbbell-flyes"},{"n":"Front Plate Raise (high)","eq":"Plate","ur":"Plate seedhe bazu se aankh tak uthao — upper chest aur front kandha","how":["Hold a plate at 3 and 9 o'clock, arms almost straight.","Raise it up to eye level, squeezing the plate.","Lower slowly."],"img":"front-plate-raise"}],"weighted-chest-dip":[{"n":"Decline Dumbbell Press","eq":"Dumbbells + decline bench","ur":"Ulte bench par dumbbell press — chest ka neeche wala hissa","how":["Lock your feet, head lower than hips.","Lower the dumbbells to the lower chest.","Press up and together."],"img":"decline-dumbbell-bench-press"}],"wide-lat-pulldown":[{"use":"pull-up","why":"The original lat-width move — use a band or a chair for help."},{"n":"One-Arm Dumbbell Row (elbow to hip)","eq":"Dumbbell + bench","ur":"Ek haath bench par, dumbbell kamar ki taraf kheencho — lats (V-shape)","how":["Knee and hand on a bench, back flat.","Pull the dumbbell toward your hip, not your chest.","Let it stretch fully at the bottom."],"img":"one-arm-dumbbell-row"}],"single-arm-cable-lat-row":[{"n":"One-Arm Dumbbell Row (elbow to hip)","eq":"Dumbbell + bench","ur":"Ek haath bench par, dumbbell kamar ki taraf kheencho — lats (V-shape)","how":["Knee and hand on a bench, back flat.","Pull the dumbbell toward your hip in an arc.","Let it stretch fully at the bottom."],"img":"one-arm-dumbbell-row"}],"straight-arm-lat-pulldown":[{"n":"Dumbbell Pullover","eq":"Dumbbell + bench","ur":"Lait kar ek dumbbell sar ke peeche se chest tak — lats","how":["Lie across or along a bench, one dumbbell held over the chest with both hands.","Lower it behind your head with nearly straight arms.","Pull it back over the chest using the lats."],"img":"straight-arm-dumbbell-pullover"}],"chest-supported-row":[{"n":"Incline-Bench Dumbbell Row","eq":"Dumbbells + incline bench","ur":"Chest bench par tika kar dono dumbbell kheencho — kamar ka beech (motai)","how":["Lie chest-down on a 30–45° bench.","Row both dumbbells, squeezing the shoulder blades together.","Lower with control."],"img":"dumbbell-incline-row"},{"use":"barbell-bent-over-row","why":"Free-weight mid-back builder."}],"tbar-row-cable-seated":[{"n":"Bent-Over Two-Dumbbell Row","eq":"Dumbbells","ur":"Jhuk kar dono dumbbell pait ki taraf — kamar ka beech","how":["Hinge to about 45°, back flat.","Row both dumbbells to your lower ribs.","Pause and squeeze, then lower."],"img":"bent-over-two-dumbbell-row"},{"n":"Incline-Bench Dumbbell Row","eq":"Dumbbells + incline bench","ur":"Chest bench par tika kar dono dumbbell kheencho — kamar ka beech","how":["Lie chest-down on a 30–45° bench.","Row both dumbbells, squeezing the shoulder blades together.","Lower with control."],"img":"dumbbell-incline-row"}],"back-extension":[{"n":"Floor Back Extension (no bench)","eq":"Bodyweight","ur":"Zameen par ulta lait kar chest upar — kamar ka neeche wala hissa","how":["Lie face-down, hands by your ears.","Lift the chest off the floor by arching the lower back.","Hold 1 sec, lower slowly. Hold a plate for more."],"img":"hyperextensions-with-no-hyperextension-bench"},{"n":"Superman Hold","eq":"Bodyweight","ur":"Ulta lait kar haath aur paon dono upar — lower back","how":["Lie face-down, arms overhead.","Lift arms, chest and legs together.","Hold 2–3 sec per rep."],"img":"superman"}],"cable-lateral-raise":[{"n":"Leaning One-Arm Lateral Raise","eq":"Dumbbell + rack to hold","ur":"Rack pakar kar side mein jhuko, ek dumbbell side se uthao — kandhe ki side","how":["Hold a rack with one hand and lean away from it.","Raise the dumbbell out to the side up to shoulder height.","Lower slowly — the lean keeps tension at the bottom like a cable."],"img":"one-arm-side-laterals"},{"use":"db-lateral-raise","why":"Plain dumbbell version of the same move."}],"reverse-pec-deck":[{"n":"Bent-Over Rear Delt Raise","eq":"Dumbbells","ur":"Jhuk kar dumbbells side mein kholo — kandhe ka peeche wala hissa","how":["Sit on the bench edge, chest on thighs.","Raise the dumbbells out wide, pinkies leading.","Don't squeeze the shoulder blades — keep it in the rear delts."],"img":"seated-bent-over-rear-delt-raise"},{"n":"Head-Supported Rear Delt Raise","eq":"Dumbbells + incline bench","ur":"Sar bench par tika kar rear delt raise — peeche wala kandha","how":["Stand bent over with your forehead on an incline bench.","Raise light dumbbells out to the sides.","Lower slowly."],"img":"bent-over-dumbbell-rear-delt-raise-with-head-on-bench"}],"cable-face-pull":[{"n":"Rear Delt Fly with External Rotation","eq":"Dumbbells","ur":"Jhuk kar dumbbells kholo aur upar ghumao — peeche wala kandha","how":["Hinge forward, light dumbbells hanging.","Raise out wide, then rotate the forearms up (like a face pull finish).","Reverse slowly."],"img":"reverse-flyes-with-external-rotation"}],"leg-extension":[{"n":"Plate Sissy Squat","eq":"Plate + rack to hold","ur":"Rack pakar kar, plate chest par, ghutne aage — thigh ki aage wali side (ek dum leg extension jaisa)","how":["Hold a rack with one hand and a plate on your chest with the other.","Rise on your toes and push the knees forward while leaning the body back in a straight line.","Go as low as you can, then drive the knees back to stand. Hips stay straight — no glutes."],"img":"weighted-sissy-squat"},{"use":"pendulum-sissy-squat","why":"Heels up, knees forward — quad-only squat."}],"hack-squat-narrow":[{"n":"Plate Sissy Squat","eq":"Plate + rack to hold","ur":"Rack pakar kar, plate chest par, ghutne aage — thigh ki aage wali side","how":["Hold a rack with one hand and a plate on your chest with the other.","Rise on your toes and push the knees forward while leaning back in a straight line.","Go as low as you can, then drive the knees back to stand."],"img":"weighted-sissy-squat"},{"use":"pendulum-sissy-squat","why":"Heels on a plate, upright torso — same quad focus as the hack squat."},{"n":"Dumbbell Squat (heels on plates)","eq":"Dumbbells + plates","ur":"Aediyan plate par rakh kar dumbbell squat — thigh ki side aur aage","how":["Stand with heels on small plates, feet narrow, dumbbells at your sides.","Sit straight down, knees travelling over the toes, torso upright.","Stand up without locking hips back."],"img":"dumbbell-squat"}],"barbell-back-squat":[{"n":"Goblet Squat","eq":"Dumbbell","ur":"Ek dumbbell chest ke saamne pakar kar squat — thigh aur hips","how":["Hold one dumbbell vertically against your chest.","Squat down between your knees, chest up.","Drive up through the whole foot."],"img":"goblet-squat"}],"seated-leg-curl":[{"n":"Stiff-Leg Dumbbell Deadlift","eq":"Dumbbells","ur":"Taangein seedhi, dumbbells neeche le jao — thigh ke peeche, upar wala hissa","how":["Knees almost straight, dumbbells in front of the thighs.","Push hips back and lower until you feel a big hamstring stretch.","Stand up by squeezing the hamstrings, back flat."],"img":"stiff-legged-dumbbell-deadlift"},{"n":"Floor Nordic / Glute-Ham Raise","eq":"Bodyweight (feet under a loaded bar)","ur":"Ghutno par baith kar aediyan phansao aur aage girte hue roko — thigh ke peeche, neeche wala hissa","how":["Kneel on a mat, heels hooked under a loaded barbell or held by a partner.","Lower your body forward as slowly as possible, hips straight.","Catch with your hands and pull back up with the hamstrings."],"img":"natural-glute-ham-raise"}],"lying-leg-curl":[{"n":"Floor Nordic / Glute-Ham Raise","eq":"Bodyweight (feet under a loaded bar)","ur":"Ghutno par baith kar aediyan phansao aur aage girte hue roko — thigh ke peeche, neeche wala hissa","how":["Kneel on a mat, heels hooked under a loaded barbell or held by a partner.","Lower your body forward as slowly as possible, hips straight.","Catch with your hands and pull back up with the hamstrings."],"img":"natural-glute-ham-raise"},{"n":"Lying Dumbbell Leg Curl","eq":"Dumbbell + bench","ur":"Ulta lait kar dumbbell paon ke beech daba kar ghutna morho — thigh ke peeche, ghutne ke paas","how":["Lie face-down on a bench, knees just off the end.","Have someone place a dumbbell between your feet.","Curl your heels toward your glutes, lower slowly."]}],"romanian-deadlift":[{"n":"Stiff-Leg Dumbbell Deadlift","eq":"Dumbbells","ur":"Taangein seedhi, dumbbells neeche — thigh ke peeche, upar wala hissa","how":["Knees almost straight, dumbbells in front of the thighs.","Push hips back and lower to a big stretch.","Stand up, back flat."],"img":"stiff-legged-dumbbell-deadlift"}],"glute-hip-thrust":[{"n":"Single-Leg Glute Bridge","eq":"Bodyweight (+ dumbbell on hip)","ur":"Kamar ke bal lait kar ek taang se hips upar — hips ka bara muscle","how":["Lie on your back, one foot planted, other leg up.","Drive the hips up and squeeze at the top.","Rest a dumbbell on the hip to add weight."],"img":"single-leg-glute-bridge"}],"cable-hip-abduction":[{"n":"Side-Lying Leg Raise","eq":"Bodyweight (+ plate/dumbbell on thigh)","ur":"Karwat le kar upar wali taang side mein uthao — hips ki side","how":["Lie on your side, bottom knee bent for balance.","Lift the top leg up and slightly back, toes pointing forward.","Lower slowly. Rest a light plate on the thigh for more."],"img":"side-leg-raises"}],"standing-calf-raise":[{"n":"One-Leg Dumbbell Calf Raise (on a plate)","eq":"Dumbbell + plate","ur":"Plate par panja rakh kar ek dumbbell ke saath aediyan upar neeche — pindli","how":["Ball of one foot on a plate or step, hold a dumbbell and a rack.","Drop the heel low for a full stretch.","Rise as high as possible, pause 1 sec."],"img":"standing-dumbbell-calf-raise"}],"seated-calf-raise":[{"n":"Seated Dumbbell Calf Raise","eq":"Dumbbell + bench","ur":"Baith kar dumbbell ghutne par rakho, aediyan uthao — pindli ka neeche wala (soleus)","how":["Sit on a bench, toes on a plate, dumbbell resting on the knee.","Lower the heel fully.","Push up high and pause."],"img":"dumbbell-seated-one-leg-calf-raise"}],"cable-kneeling-crunch":[{"n":"Plate Crunch","eq":"Plate","ur":"Plate chest par rakh kar crunch — pait ka upar wala hissa","how":["Lie on your back, knees bent, plate on your chest.","Curl your ribs toward your hips.","Lower slowly, don't pull on the neck."],"img":"weighted-crunches"}],"hanging-leg-raise":[{"n":"Bench Lying Leg Raise","eq":"Bench","ur":"Bench par lait kar taangein upar — pait ka neeche wala hissa","how":["Lie on a bench, hold the edge behind your head.","Raise straight legs up, lift the hips slightly at the top.","Lower slowly without touching the floor."],"img":"flat-bench-lying-leg-raise"},{"n":"Reverse Crunch","eq":"Bodyweight","ur":"Ghutne chest ki taraf, hips zameen se uthao — neeche wala pait","how":["Lie on your back, knees bent at 90°.","Roll the hips off the floor toward your chest.","Lower slowly."],"img":"reverse-crunch"}],"cable-woodchopper":[{"n":"Plate Russian Twist","eq":"Plate","ur":"Baith kar plate ko daayen baayen ghumao — pait ki sides","how":["Sit, lean back slightly, feet up or down.","Rotate the plate side to side from your ribs.","Move slowly, not with the arms."],"img":"russian-twist"},{"n":"Dumbbell Side Bend","eq":"Dumbbell","ur":"Ek haath mein dumbbell, side mein jhuko — pait ki sides","how":["Stand tall, dumbbell in one hand.","Bend sideways toward the dumbbell, then pull up with the other side.","Do both sides."],"img":"dumbbell-side-bend"}]};
+    const FREE_ALTS = {"bayesian-cable-curl":[{"use":"incline-db-curl","why":"Same stretched long-head position, just with a dumbbell."},{"n":"Lying Dumbbell Curl (arm hanging off bench)","eq":"Dumbbell + bench","ur":"Bench par lait kar bazu neeche latka do — bicep ka lamba hissa poora khinchta hai","how":["Lie face-up on a high flat bench, one arm hanging straight down behind the body line.","Curl up without moving the elbow forward.","Lower slowly until the arm is fully straight."],"img":"dumbbell-prone-incline-curl"}],"cable-overhead-curl":[{"use":"concentration-curl","why":"Same short-head squeeze at the top."},{"use":"spider-curl","why":"Chest on an incline bench, peak contraction like the cable."}],"overhead-cable-tricep-ext":[{"n":"Seated Overhead Dumbbell Extension","eq":"Dumbbell","ur":"Ek dumbbell dono haath se sar ke peeche — tricep ka lamba (peeche wala) hissa","how":["Sit tall, hold one dumbbell with both hands overhead.","Lower it behind your head until elbows are fully bent.","Press up, keep elbows pointing forward."],"img":"seated-triceps-press"},{"use":"ez-skull-crusher","why":"Long head in a stretch — use dumbbells if no EZ bar."}],"cable-rope-pushdown":[{"n":"Dumbbell Kickback","eq":"Dumbbell","ur":"Jhuk kar kohni peeche lock, bazu seedha peeche — tricep ka bahar wala hissa","how":["Hinge forward, upper arm glued to your side, parallel to the floor.","Straighten the arm fully behind you and squeeze 1 sec.","Only the forearm moves."],"img":"tricep-dumbbell-kickback"},{"n":"Bench Dip","eq":"Bodyweight (+ plate on lap)","ur":"Bench par haath peeche rakh kar neeche upar — plate goad mein rakh kar mushkil karo","how":["Hands on a bench behind you, legs out in front.","Lower until elbows reach ~90°, keep the back close to the bench.","Press up to lockout. Put a plate on your lap when it gets easy."],"img":"bench-dips"}],"single-arm-reverse-pushdown":[{"n":"Close-Grip (Diamond) Push-Up","eq":"Bodyweight","ur":"Haath qareeb rakh kar push-up — tricep ka andar wala hissa (kohni ke paas)","how":["Hands under the chest, close together.","Elbows brush the ribs on the way down.","Lock out hard at the top."],"img":"push-ups-close-triceps-position"},{"n":"Tate Press","eq":"Dumbbells + bench","ur":"Lait kar dumbbells chest par, kohniyan bahar — tricep andar wala hissa","how":["Lie on a bench, dumbbells over the chest, palms facing your feet.","Bend elbows out to the sides so the dumbbells touch the chest.","Press back up using only the triceps."],"img":"tate-press"}],"flat-bb-bench-press":[{"n":"Flat Dumbbell Bench Press","eq":"Dumbbells + bench","ur":"Seedhe bench par dumbbell press — chest ka beech wala hissa","how":["Lie flat, shoulder blades pinched back and down.","Lower the dumbbells to mid-chest level, elbows ~45°.","Press up and slightly together."],"img":"dumbbell-bench-press"}],"cable-chest-fly":[{"n":"Flat Dumbbell Fly","eq":"Dumbbells + bench","ur":"Seedhe bench par bazu khol kar band — chest ka beech wala hissa","how":["Lie flat, dumbbells above chest, slight bend in the elbows.","Open wide until you feel a deep chest stretch.","Hug the weights back up, squeeze at the top."],"img":"dumbbell-flyes"},{"n":"Decline Dumbbell Fly","eq":"Dumbbells + decline bench","ur":"Ulte (decline) bench par fly — chest ka neeche wala hissa","how":["Feet locked, head lower than hips.","Open the arms wide with soft elbows.","Bring dumbbells together over the lower chest."],"img":"decline-dumbbell-flyes"}],"pec-deck-fly":[{"n":"Flat Dumbbell Fly","eq":"Dumbbells + bench","ur":"Seedhe bench par bazu khol kar band — chest ka beech wala hissa","how":["Lie flat, dumbbells above chest, slight bend in the elbows.","Open wide until you feel a deep chest stretch.","Hug the weights back up, squeeze at the top."],"img":"dumbbell-flyes"},{"n":"Plate Squeeze Press (Svend Press)","eq":"Plate","ur":"Do plates haathon mein daba kar aage push — chest ke beech ki line","how":["Press two plates together between your palms at chest height.","Squeeze hard and push them straight out.","Keep squeezing as you bring them back."],"img":"svend-press"}],"low-to-high-cable-fly":[{"n":"Incline Dumbbell Fly","eq":"Dumbbells + incline bench","ur":"30° bench par fly — chest ka upar wala hissa (collarbone ke neeche)","how":["Bench at about 30°.","Open the arms wide with soft elbows.","Bring the dumbbells up and together over the upper chest."],"img":"incline-dumbbell-flyes"},{"n":"Front Plate Raise (high)","eq":"Plate","ur":"Plate seedhe bazu se aankh tak uthao — upper chest aur front kandha","how":["Hold a plate at 3 and 9 o'clock, arms almost straight.","Raise it up to eye level, squeezing the plate.","Lower slowly."],"img":"front-plate-raise"}],"weighted-chest-dip":[{"n":"Decline Dumbbell Press","eq":"Dumbbells + decline bench","ur":"Ulte bench par dumbbell press — chest ka neeche wala hissa","how":["Lock your feet, head lower than hips.","Lower the dumbbells to the lower chest.","Press up and together."],"img":"decline-dumbbell-bench-press"}],"wide-lat-pulldown":[{"use":"pull-up","why":"The original lat-width move — use a band or a chair for help."},{"n":"One-Arm Dumbbell Row (elbow to hip)","eq":"Dumbbell + bench","ur":"Ek haath bench par, dumbbell kamar ki taraf kheencho — lats (V-shape)","how":["Knee and hand on a bench, back flat.","Pull the dumbbell toward your hip, not your chest.","Let it stretch fully at the bottom."],"img":"one-arm-dumbbell-row"}],"single-arm-cable-lat-row":[{"n":"One-Arm Dumbbell Row (elbow to hip)","eq":"Dumbbell + bench","ur":"Ek haath bench par, dumbbell kamar ki taraf kheencho — lats (V-shape)","how":["Knee and hand on a bench, back flat.","Pull the dumbbell toward your hip in an arc.","Let it stretch fully at the bottom."],"img":"one-arm-dumbbell-row"}],"straight-arm-lat-pulldown":[{"n":"Dumbbell Pullover","eq":"Dumbbell + bench","ur":"Lait kar ek dumbbell sar ke peeche se chest tak — lats","how":["Lie across or along a bench, one dumbbell held over the chest with both hands.","Lower it behind your head with nearly straight arms.","Pull it back over the chest using the lats."],"img":"straight-arm-dumbbell-pullover"}],"chest-supported-row":[{"n":"Incline-Bench Dumbbell Row","eq":"Dumbbells + incline bench","ur":"Chest bench par tika kar dono dumbbell kheencho — kamar ka beech (motai)","how":["Lie chest-down on a 30–45° bench.","Row both dumbbells, squeezing the shoulder blades together.","Lower with control."],"img":"dumbbell-incline-row"},{"use":"barbell-bent-over-row","why":"Free-weight mid-back builder."}],"tbar-row-cable-seated":[{"n":"Bent-Over Two-Dumbbell Row","eq":"Dumbbells","ur":"Jhuk kar dono dumbbell pait ki taraf — kamar ka beech","how":["Hinge to about 45°, back flat.","Row both dumbbells to your lower ribs.","Pause and squeeze, then lower."],"img":"bent-over-two-dumbbell-row"},{"n":"Incline-Bench Dumbbell Row","eq":"Dumbbells + incline bench","ur":"Chest bench par tika kar dono dumbbell kheencho — kamar ka beech","how":["Lie chest-down on a 30–45° bench.","Row both dumbbells, squeezing the shoulder blades together.","Lower with control."],"img":"dumbbell-incline-row"}],"back-extension":[{"n":"Floor Back Extension (no bench)","eq":"Bodyweight","ur":"Zameen par ulta lait kar chest upar — kamar ka neeche wala hissa","how":["Lie face-down, hands by your ears.","Lift the chest off the floor by arching the lower back.","Hold 1 sec, lower slowly. Hold a plate for more."],"img":"hyperextensions-with-no-hyperextension-bench"},{"n":"Superman Hold","eq":"Bodyweight","ur":"Ulta lait kar haath aur paon dono upar — lower back","how":["Lie face-down, arms overhead.","Lift arms, chest and legs together.","Hold 2–3 sec per rep."],"img":"superman"}],"cable-lateral-raise":[{"n":"Leaning One-Arm Lateral Raise","eq":"Dumbbell + rack to hold","ur":"Rack pakar kar side mein jhuko, ek dumbbell side se uthao — kandhe ki side","how":["Hold a rack with one hand and lean away from it.","Raise the dumbbell out to the side up to shoulder height.","Lower slowly — the lean keeps tension at the bottom like a cable."],"img":"one-arm-side-laterals"},{"use":"db-lateral-raise","why":"Plain dumbbell version of the same move."}],"reverse-pec-deck":[{"n":"Bent-Over Rear Delt Raise","eq":"Dumbbells","ur":"Jhuk kar dumbbells side mein kholo — kandhe ka peeche wala hissa","how":["Sit on the bench edge, chest on thighs.","Raise the dumbbells out wide, pinkies leading.","Don't squeeze the shoulder blades — keep it in the rear delts."],"img":"seated-bent-over-rear-delt-raise"},{"n":"Head-Supported Rear Delt Raise","eq":"Dumbbells + incline bench","ur":"Sar bench par tika kar rear delt raise — peeche wala kandha","how":["Stand bent over with your forehead on an incline bench.","Raise light dumbbells out to the sides.","Lower slowly."],"img":"bent-over-dumbbell-rear-delt-raise-with-head-on-bench"}],"cable-face-pull":[{"n":"Rear Delt Fly with External Rotation","eq":"Dumbbells","ur":"Jhuk kar dumbbells kholo aur upar ghumao — peeche wala kandha","how":["Hinge forward, light dumbbells hanging.","Raise out wide, then rotate the forearms up (like a face pull finish).","Reverse slowly."],"img":"reverse-flyes-with-external-rotation"}],"leg-extension":[{"n":"Plate Sissy Squat","eq":"Plate + rack to hold","ur":"Rack pakar kar, plate chest par, ghutne aage — thigh ki aage wali side (ek dum leg extension jaisa)","how":["Hold a rack with one hand and a plate on your chest with the other.","Rise on your toes and push the knees forward while leaning the body back in a straight line.","Go as low as you can, then drive the knees back to stand. Hips stay straight — no glutes."],"img":"weighted-sissy-squat"},{"use":"pendulum-sissy-squat","why":"Heels up, knees forward — quad-only squat."}],"hack-squat-narrow":[{"n":"Plate Sissy Squat","eq":"Plate + rack to hold","ur":"Rack pakar kar, plate chest par, ghutne aage — thigh ki aage wali side","how":["Hold a rack with one hand and a plate on your chest with the other.","Rise on your toes and push the knees forward while leaning back in a straight line.","Go as low as you can, then drive the knees back to stand."],"img":"weighted-sissy-squat"},{"use":"pendulum-sissy-squat","why":"Heels on a plate, upright torso — same quad focus as the hack squat."},{"n":"Dumbbell Squat (heels on plates)","eq":"Dumbbells + plates","ur":"Aediyan plate par rakh kar dumbbell squat — thigh ki side aur aage","how":["Stand with heels on small plates, feet narrow, dumbbells at your sides.","Sit straight down, knees travelling over the toes, torso upright.","Stand up without locking hips back."],"img":"dumbbell-squat"}],"barbell-back-squat":[{"n":"Goblet Squat","eq":"Dumbbell","ur":"Ek dumbbell chest ke saamne pakar kar squat — thigh aur hips","how":["Hold one dumbbell vertically against your chest.","Squat down between your knees, chest up.","Drive up through the whole foot."],"img":"goblet-squat"}],"seated-leg-curl":[{"n":"Stiff-Leg Dumbbell Deadlift","eq":"Dumbbells","ur":"Taangein seedhi, dumbbells neeche le jao — thigh ke peeche, upar wala hissa","how":["Knees almost straight, dumbbells in front of the thighs.","Push hips back and lower until you feel a big hamstring stretch.","Stand up by squeezing the hamstrings, back flat."],"img":"stiff-legged-dumbbell-deadlift"},{"n":"Floor Nordic / Glute-Ham Raise","eq":"Bodyweight (feet under a loaded bar)","ur":"Ghutno par baith kar aediyan phansao aur aage girte hue roko — thigh ke peeche, neeche wala hissa","how":["Kneel on a mat, heels hooked under a loaded barbell or held by a partner.","Lower your body forward as slowly as possible, hips straight.","Catch with your hands and pull back up with the hamstrings."],"img":"natural-glute-ham-raise"}],"lying-leg-curl":[{"n":"Floor Nordic / Glute-Ham Raise","eq":"Bodyweight (feet under a loaded bar)","ur":"Ghutno par baith kar aediyan phansao aur aage girte hue roko — thigh ke peeche, neeche wala hissa","how":["Kneel on a mat, heels hooked under a loaded barbell or held by a partner.","Lower your body forward as slowly as possible, hips straight.","Catch with your hands and pull back up with the hamstrings."],"img":"natural-glute-ham-raise"},{"n":"Lying Dumbbell Leg Curl","eq":"Dumbbell + bench","ur":"Ulta lait kar dumbbell paon ke beech daba kar ghutna morho — thigh ke peeche, ghutne ke paas","how":["Lie face-down on a bench, knees just off the end.","Have someone place a dumbbell between your feet.","Curl your heels toward your glutes, lower slowly."]}],"romanian-deadlift":[{"n":"Stiff-Leg Dumbbell Deadlift","eq":"Dumbbells","ur":"Taangein seedhi, dumbbells neeche — thigh ke peeche, upar wala hissa","how":["Knees almost straight, dumbbells in front of the thighs.","Push hips back and lower to a big stretch.","Stand up, back flat."],"img":"stiff-legged-dumbbell-deadlift"}],"glute-hip-thrust":[{"n":"Single-Leg Glute Bridge","eq":"Bodyweight (+ dumbbell on hip)","ur":"Kamar ke bal lait kar ek taang se hips upar — hips ka bara muscle","how":["Lie on your back, one foot planted, other leg up.","Drive the hips up and squeeze at the top.","Rest a dumbbell on the hip to add weight."],"img":"single-leg-glute-bridge"}],"cable-hip-abduction":[{"n":"Standing Side Leg Raise","eq":"Bodyweight (+ plate/dumbbell on thigh)","ur":"Karwat le kar upar wali taang side mein uthao — hips ki side","how":["Lie on your side, bottom knee bent for balance.","Lift the top leg up and slightly back, toes pointing forward.","Lower slowly. Rest a light plate on the thigh for more."],"img":"side-leg-raises"}],"standing-calf-raise":[{"n":"One-Leg Dumbbell Calf Raise (on a plate)","eq":"Dumbbell + plate","ur":"Plate par panja rakh kar ek dumbbell ke saath aediyan upar neeche — pindli","how":["Ball of one foot on a plate or step, hold a dumbbell and a rack.","Drop the heel low for a full stretch.","Rise as high as possible, pause 1 sec."],"img":"standing-dumbbell-calf-raise"}],"seated-calf-raise":[{"n":"Seated Dumbbell Calf Raise","eq":"Dumbbell + bench","ur":"Baith kar dumbbell ghutne par rakho, aediyan uthao — pindli ka neeche wala (soleus)","how":["Sit on a bench, toes on a plate, dumbbell resting on the knee.","Lower the heel fully.","Push up high and pause."],"img":"dumbbell-seated-one-leg-calf-raise"}],"cable-kneeling-crunch":[{"n":"Plate Crunch","eq":"Plate","ur":"Plate chest par rakh kar crunch — pait ka upar wala hissa","how":["Lie on your back, knees bent, plate on your chest.","Curl your ribs toward your hips.","Lower slowly, don't pull on the neck."],"img":"weighted-crunches"}],"hanging-leg-raise":[{"n":"Bench Lying Leg Raise","eq":"Bench","ur":"Bench par lait kar taangein upar — pait ka neeche wala hissa","how":["Lie on a bench, hold the edge behind your head.","Raise straight legs up, lift the hips slightly at the top.","Lower slowly without touching the floor."],"img":"flat-bench-lying-leg-raise"},{"n":"Reverse Crunch","eq":"Bodyweight","ur":"Ghutne chest ki taraf, hips zameen se uthao — neeche wala pait","how":["Lie on your back, knees bent at 90°.","Roll the hips off the floor toward your chest.","Lower slowly."],"img":"reverse-crunch"}],"cable-woodchopper":[{"n":"Plate Russian Twist","eq":"Plate","ur":"Baith kar plate ko daayen baayen ghumao — pait ki sides","how":["Sit, lean back slightly, feet up or down.","Rotate the plate side to side from your ribs.","Move slowly, not with the arms."],"img":"russian-twist"},{"n":"Dumbbell Side Bend","eq":"Dumbbell","ur":"Ek haath mein dumbbell, side mein jhuko — pait ki sides","how":["Stand tall, dumbbell in one hand.","Bend sideways toward the dumbbell, then pull up with the other side.","Do both sides."],"img":"dumbbell-side-bend"}]};
     const NEEDS_MACHINE = (ex) => /^(machine|cable)$/i.test(ex.equipment || "");
     // Name shown in Today when the gym has no machines (free-weight version of machine/cable moves)
     const swapChoice = new Map();
@@ -3543,10 +4840,11 @@
           ? `<button class="xc-alt swap" data-act="open-alt" data-id="${ex.id}">${icon("swap", "sm")}<span>Instead of <b>${escapeHtml(ex.name)}</b> (${escapeHtml(ex.equipment.toLowerCase())})${alts.length > 1 ? ` · see ${alts.length - 1} more option${alts.length > 2 ? "s" : ""}` : ""}</span></button>`
           : `<button class="xc-alt" data-act="open-alt" data-id="${ex.id}">${icon("swap", "sm")}<span>${NEEDS_MACHINE(ex) ? "No machine?" : "Alternative:"} <b>${escapeHtml(alts[0].n)}</b>${alts.length > 1 ? ` +${alts.length - 1}` : ""}</span></button>`;
       const miniMap = miniMapHtml([...pri], { sec: new Set(ex.secondaryHeads || []) });
+      const twoUp = !thumb && refs.length > 1;
       const thumbHtml = thumb
         ? `<img src="${thumb.url}" alt="" loading="lazy">${thumb.count > 1 ? `<span class="badge">${icon("image", "sm")}${thumb.count}</span>` : ""}<span class="mini-ov">${miniMap}</span>`
         : refs.length
-          ? `<img src="${refs[0]}" alt="" loading="lazy" onerror="this.remove()"><span class="mini-ov">${miniMap}</span>`
+          ? `<img src="${refs[0]}" alt="" loading="lazy" onerror="this.remove()">${refs.length > 1 ? `<img class="xc-end" src="${refs[1]}" alt="" loading="lazy" onerror="this.remove()"><span class="xc-tag s">Start</span><span class="xc-tag e">End</span>` : ""}<span class="mini-ov">${miniMap}</span>`
           : miniMap;
       const partsHtml = own.map((h) => h.status === "miss"
         ? `<span class="part miss" title="${escapeHtml(headUrdu(h.id))}"><span class="part-ico">○</span><s>${escapeHtml(h.name)}</s></span>`
@@ -3571,13 +4869,14 @@
 
       return `<article class="xc ${opts.pinned ? "is-pinned" : ""} ${opts.dim ? "dimmed" : ""}" style="${gStyle(ex.group)}">
           <div class="xc-main" data-open="${ex.id}" role="button" tabindex="0" aria-label="Open ${escapeHtml(ex.name)}">
-            <div class="xc-thumb">${thumbHtml}</div>
+            <div class="xc-thumb ${twoUp ? "two" : ""}">${thumbHtml}</div>
             <div class="xc-body">
               <div class="xc-eyebrow">${opts.index != null ? `<span class="num">${String(opts.index + 1).padStart(2, "0")}</span>` : ""}<span class="gdot"></span><span>${escapeHtml(g ? g.name : ex.group)}</span><span class="eq">· ${escapeHtml(swapAlt ? swapAlt.eq : ex.equipment)}</span></div>
               <h3 class="xc-name">${escapeHtml(swapAlt ? swapAlt.n : ex.name)}</h3>
               <div class="xc-specs">
                 <span>${escapeHtml(ex.setsReps)}</span>
                 <span>${icon("clock", "sm")}${escapeHtml(ex.rest || "90s")}</span>
+                ${ex.tempo ? `<span class="xc-tempo">Tempo ${escapeHtml(ex.tempo)}</span>` : ""}
                 ${(ex.gluteLoad || 0) >= 25 ? `<span class="gl">${ex.gluteLoad}% glute</span>` : ""}
                 ${hasVid ? `<span>${icon("video", "sm")}${(videoCounts.get(ex.id) || 0) > 1 ? videoCounts.get(ex.id) : ""}</span>` : ""}
               </div>
