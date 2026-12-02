@@ -706,6 +706,18 @@
     .part-hero .gl-map { width: 120px; height: 150px; }
     .part-hero h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
     .part-hero p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .today-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .merge-picker {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .merge-picker .eyebrow { margin-bottom: 8px; }
+    .mtile-actions { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+    .mtile-set {
+      font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--gs); color: var(--text); border: 1px solid var(--gc);
+    }
+    .mtile-set:active { transform: scale(.96); }
     .part-hero .ur { font-size: 16px; display: block !important; margin-top: 4px; }
 
     /* ---------- Pointer hover polish & reduced motion ---------- */
@@ -854,6 +866,8 @@
               <button class="btn sm" id="btnSyncNow"><svg class="i sm"><use href="#i-sync"/></svg>Re-sync</button>
             </div>
           </div>
+          <div class="today-bar no-print" id="todayMuscleBar"></div>
+          <div id="mergePicker" class="merge-picker no-print" style="display:none;"></div>
           <div class="parts-legend no-print">
             <span class="part pri"><span class="part-ico">●</span>Main</span>
             <span class="part sec"><span class="part-ico">◐</span>Assists</span>
@@ -2432,6 +2446,7 @@
       search: "",
       pinnedIds: [],
       workoutIds: [],
+      workoutDate: "",
       libGroup: "all",
       libEquip: "all",
       libNoGlute: false,
@@ -2439,6 +2454,27 @@
       exploreHead: null,
       noMachines: false
     };
+    let mergeOpen = false;
+    const todayStr = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    };
+    function checkNewDayReset() {
+      const today = todayStr();
+      if (state.workoutDate && state.workoutDate !== today) {
+        state.workoutIds = [];
+        state.selectedGroups = [];
+        state.workoutDate = today;
+        mergeOpen = false;
+        saveState();
+        return true;
+      }
+      if (!state.workoutDate) {
+        state.workoutDate = today;
+        saveState();
+      }
+      return false;
+    }
 
     let currentModalExId = null;
     let simAnimFrame = null;
@@ -2645,9 +2681,8 @@
         if (rawState) {
           const s = JSON.parse(rawState);
           state = { ...state, ...s };
-          if (!Array.isArray(state.selectedGroups) || state.selectedGroups.length === 0) {
-            state.selectedGroups = ["biceps"];
-          }
+          if (!Array.isArray(state.selectedGroups)) state.selectedGroups = ["biceps"];
+          if (state.selectedGroups.length === 0 && !state.workoutDate) state.selectedGroups = ["biceps"];
         }
       } catch (e) {
         console.warn("Storage unavailable:", e);
@@ -3205,6 +3240,7 @@
       }
 
       state.workoutIds = sortWorkoutExercises(chosen).map((e) => e.id);
+      state.workoutDate = todayStr();
       saveState();
     }
 
@@ -3387,15 +3423,17 @@
         else missSet.add(h.id);
       }));
       const direct = hit - secOnly.length;
-      const pct = total ? Math.round((direct / total) * 100) : 100;
-      const ringColor = pct === 100 ? "var(--ok)" : pct >= 65 ? "var(--warn)" : "var(--danger)";
+      const pct = total ? Math.round((direct / total) * 100) : 0;
+      const ringColor = !total ? "var(--dim)" : pct === 100 ? "var(--ok)" : pct >= 65 ? "var(--warn)" : "var(--danger)";
       document.getElementById("covRing").innerHTML = ringHtml(pct, ringColor);
-      document.getElementById("covTitle").textContent = `${direct} of ${total} parts directly trained`;
-      document.getElementById("covSub").textContent = groups.map((g) => g.name).join(" + ");
+      document.getElementById("covTitle").textContent = total ? `${direct} of ${total} parts directly trained` : "No muscle selected yet";
+      document.getElementById("covSub").textContent = groups.length ? groups.map((g) => g.name).join(" + ") : "Pick today's muscle to start";
 
       const missList = [...missSet].map((h) => headName(h));
       const gapEl = document.getElementById("gapAlert");
-      if (missList.length) {
+      if (!groups.length) {
+        gapEl.innerHTML = "";
+      } else if (missList.length) {
         const assistTxt = secOnly.length ? ` Only assisted: ${escapeHtml(secOnly.map((h) => h.name).join(", "))}.` : "";
         gapEl.innerHTML = `<div class="gap-alert">${icon("alert")}<div><strong>Not trained today:</strong> ${escapeHtml(missList.join(", "))}.${assistTxt} Tap <strong>+ Add</strong> on a part below to fix it.</div></div>`;
       } else if (secOnly.length) {
@@ -3437,14 +3475,64 @@
       }
 
       const names = groups.map((g) => g.name);
-      document.getElementById("workoutTitle").textContent = `${workoutExs.length} exercise${workoutExs.length === 1 ? "" : "s"}`;
-      document.getElementById("printTitle").textContent = `${names.join(" + ")} — ${workoutExs.length} exercises`;
-      if (state.view === "today") setBar("Today", `${names.join(" + ")} · ${state.orderMode === "smart" ? "compound → isolation" : "grouped by muscle"}`);
+      document.getElementById("workoutTitle").textContent = workoutExs.length
+        ? `${workoutExs.length} exercise${workoutExs.length === 1 ? "" : "s"}`
+        : "No workout yet";
+      document.getElementById("printTitle").textContent = `${names.join(" + ") || "Workout"} — ${workoutExs.length} exercises`;
+      if (state.view === "today") {
+        setBar("Today", names.length
+          ? `${names.join(" + ")} · ${state.orderMode === "smart" ? "compound → isolation" : "grouped by muscle"}`
+          : "Pick today's muscle to begin");
+      }
+
+      // Today's Muscle Bar: Change muscle + Merge 2nd muscle CTAs
+      const tBar = document.getElementById("todayMuscleBar");
+      const mPicker = document.getElementById("mergePicker");
+      if (!groups.length) {
+        tBar.innerHTML = `<button class="btn primary sm" data-act="goto-muscles">${icon("body", "sm")}Pick today's muscle</button>`;
+        mPicker.style.display = "none";
+      } else {
+        const canMerge = groups.length < 2;
+        tBar.innerHTML = `
+          <button class="btn sm" data-act="goto-muscles">${icon("body", "sm")}Change muscle</button>
+          ${canMerge
+            ? `<button class="btn sm primary" data-act="toggle-merge">${icon("plus", "sm")}Merge 2nd muscle</button>`
+            : `<button class="btn sm" data-act="unmerge">${icon("x", "sm")}Remove ${escapeHtml(groups[1].name)}</button>`}
+        `;
+        if (mergeOpen && canMerge) {
+          mPicker.style.display = "block";
+          mPicker.innerHTML = `
+            <div class="eyebrow">Pick a 2nd muscle to merge with ${escapeHtml(groups[0].name)}</div>
+            <div class="btn-row">${db.muscleGroups.filter((m) => m.id !== groups[0].id).map((m) =>
+              `<button class="mchip" style="${gStyle(m.id)}" data-act="merge-muscle" data-id="${m.id}"><span class="gdot"></span>${escapeHtml(m.name)}</button>`
+            ).join("")}</div>
+          `;
+        } else {
+          mPicker.style.display = "none";
+        }
+      }
 
       const listEl = document.getElementById("workoutList");
-      listEl.innerHTML = workoutExs.length
-        ? workoutExs.map((ex, i) => exerciseCard(ex, { index: i, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("")
-        : `<div class="empty">Pick a muscle above, or tap the body map, to build today's workout.</div>`;
+      if (!workoutExs.length) {
+        listEl.innerHTML = `<div class="empty">
+          <strong style="display:block;font-size:16px;color:var(--text);margin-bottom:6px;">Fresh day — ready to train</strong>
+          Yesterday's exercises cleared automatically. Pick today's muscle to build your plan.
+          <div style="margin-top:14px;"><button class="btn primary" data-act="goto-muscles">${icon("body", "sm")}Pick today's muscle</button></div>
+        </div>`;
+      } else if (groups.length > 1 || state.orderMode === "grouped") {
+        // Grouped top-and-bottom sections with each muscle's title
+        let idx = 0;
+        const groupedHtml = groups.map((g) => {
+          const items = workoutExs.filter((ex) => ex.group === g.id);
+          if (!items.length) return "";
+          return `<div class="group-h" style="${gStyle(g.id)};margin-top:${idx ? "18px" : "4px"}"><span class="bar"></span><h2>${escapeHtml(g.name)}</h2><span>${items.length} exercise${items.length === 1 ? "" : "s"}</span></div>` +
+            items.map((ex) => exerciseCard(ex, { index: idx++, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
+        }).join("");
+        const leftover = workoutExs.filter((ex) => !groups.some((g) => g.id === ex.group));
+        listEl.innerHTML = groupedHtml + leftover.map((ex) => exerciseCard(ex, { index: idx++, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
+      } else {
+        listEl.innerHTML = workoutExs.map((ex, i) => exerciseCard(ex, { index: i, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
+      }
     }
 
     function fixMissingHead(headId) {
@@ -3624,18 +3712,21 @@
       const g = state.exploreGroup && getGroupObj(state.exploreGroup);
 
       if (!g) {
-        if (state.view === "muscles") setBar("Muscles", "Each muscle, part by part");
-        root.innerHTML = `<p class="muted" style="font-size:13.5px;margin:4px 2px 12px;">Tap a muscle to see its parts and which exercises train each one.</p>
+        if (state.view === "muscles") setBar("Muscles", "Tap a muscle to set it for today or explore parts");
+        root.innerHTML = `<p class="muted" style="font-size:13.5px;margin:4px 2px 12px;">Tap <b>Set today</b> to start training a muscle right away, or tap the card to inspect its parts.</p>
           <div class="mgrid">${db.muscleGroups.map((m) => {
             const ids = m.heads.map((h) => h.id);
             const n = db.exercises.filter((e) => e.group === m.id || (e.groups || []).includes(m.id)).length;
             const sel = state.selectedGroups.includes(m.id);
             const done = ids.filter((h) => pri.has(h) || sec.has(h)).length;
-            return `<button class="mtile" style="${gStyle(m.id)}" data-act="explore" data-id="${m.id}">
+            return `<div class="mtile" style="${gStyle(m.id)}" data-act="explore" data-id="${m.id}" role="button" tabindex="0">
                 ${sel ? `<span class="today">TODAY ${done}/${ids.length}</span>` : ""}
                 <div class="mtile-map">${miniMapHtml(ids, { aspect: 1.15, half: false })}</div>
                 <div><h3>${escapeHtml(m.name)}</h3>${urduHtml(groupUrdu(m.id))}<p>${m.heads.length} parts · ${n} exercises</p></div>
-              </button>`;
+                <div class="mtile-actions">
+                  <button type="button" class="mtile-set" data-act="train-group" data-id="${m.id}">${sel ? "Selected ✓" : "Set today"}</button>
+                </div>
+              </div>`;
           }).join("")}</div>`;
         return;
       }
@@ -4455,11 +4546,42 @@
           state.exploreGroup = id || null; state.exploreHead = null; saveState(); renderMuscles(); window.scrollTo(0, 0); break;
         case "explore-head":
           state.exploreHead = state.exploreHead === id ? null : id; renderMuscles(); break;
+        case "goto-muscles":
+          mergeOpen = false;
+          switchView("muscles");
+          break;
+        case "toggle-merge":
+          mergeOpen = !mergeOpen;
+          renderBuilder();
+          break;
+        case "merge-muscle": {
+          const primary = state.selectedGroups[0];
+          if (!primary || !id || primary === id) break;
+          state.selectedGroups = [primary, id];
+          state.orderMode = "grouped";
+          const needed = (getGroupObj(primary)?.heads.length || 3) + (getGroupObj(id)?.heads.length || 3);
+          state.targetCount = Math.min(10, Math.max(state.targetCount, needed));
+          mergeOpen = false;
+          computeSyncedWorkout(); renderAll();
+          showToast(`Merged ${getGroupObj(primary)?.name} + ${getGroupObj(id)?.name}`);
+          break;
+        }
+        case "unmerge":
+          if (state.selectedGroups.length > 1) {
+            state.selectedGroups = [state.selectedGroups[0]];
+            state.orderMode = "smart";
+            state.targetCount = Math.max(3, getGroupObj(state.selectedGroups[0])?.heads.length || 3);
+            computeSyncedWorkout(); renderAll();
+            showToast(`Back to ${getGroupObj(state.selectedGroups[0])?.name} only`);
+          }
+          break;
         case "train-group":
           state.selectedGroups = [id];
-          state.targetCount = Math.max(state.targetCount, getGroupObj(id)?.heads.length || 3);
+          state.orderMode = "smart";
+          mergeOpen = false;
+          state.targetCount = Math.max(3, getGroupObj(id)?.heads.length || 3);
           computeSyncedWorkout(); renderAll(); switchView("today");
-          showToast(`Built a ${getGroupObj(id)?.name} workout`); break;
+          showToast(`Today set to ${getGroupObj(id)?.name}`); break;
         case "add-photo": document.getElementById("photoInput").click(); break;
         case "del-photo":
           if (currentModalExId && confirm("Delete this photo?")) {
@@ -4882,7 +5004,11 @@
       // Drop ids that no longer exist (e.g. after a reset)
       state.workoutIds = (state.workoutIds || []).filter((x) => getExerciseById(x));
       state.pinnedIds = (state.pinnedIds || []).filter((x) => getExerciseById(x));
-      if (!state.workoutIds.length) computeSyncedWorkout();
+      checkNewDayReset();
+      if (!state.workoutIds.length && state.selectedGroups.length) computeSyncedWorkout();
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && checkNewDayReset()) renderAll();
+      });
 
       document.querySelectorAll("[data-view]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
 

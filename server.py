@@ -323,10 +323,18 @@ def download_youtube_video(url: str, exercise_id: str) -> dict:
 
     # Separate video+audio streams need ffmpeg to merge. Without it, grab a single ready-made mp4
     # (otherwise yt-dlp leaves half files like name.f134.mp4 + name.f140.m4a behind).
-    has_ffmpeg = shutil.which("ffmpeg", path=env["PATH"]) is not None
-    if has_ffmpeg:
+    ffmpeg_bin = shutil.which("ffmpeg", path=env["PATH"])
+    if not ffmpeg_bin:
+        try:
+            import imageio_ffmpeg  # type: ignore
+            ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            bins = sorted((Path.home() / "Library" / "Python").glob("*/lib/python/site-packages/imageio_ffmpeg/binaries/ffmpeg*"), reverse=True)
+            if bins:
+                ffmpeg_bin = str(bins[0])
+    if ffmpeg_bin:
         fmt_args = ["-f", "bv*[ext=mp4][vcodec^=avc1][height<=720]+ba[ext=m4a]/b[ext=mp4][height<=720]/b[ext=mp4]/best",
-                    "--merge-output-format", "mp4"]
+                    "--merge-output-format", "mp4", "--ffmpeg-location", ffmpeg_bin]
     else:
         # Single file with sound if YouTube offers one, else a silent H.264 mp4 (plays on every phone).
         # Install ffmpeg (brew install ffmpeg) to get sound on videos like Shorts.
@@ -359,7 +367,7 @@ def download_youtube_video(url: str, exercise_id: str) -> dict:
 
     rel_path = f"./videos/{matches[0].name}"
     update_exercises_json_video(ex_id)
-    note = "" if has_ffmpeg else "Saved without sound — run 'brew install ffmpeg' for audio."
+    note = "" if ffmpeg_bin else "Saved without sound — run 'brew install ffmpeg' for audio."
     return {"ok": True, "exerciseId": ex_id, "path": rel_path, "note": note}
 
 
