@@ -325,6 +325,13 @@
         "forearm",
         "width",
         "dumbbell"
+      ],
+      "video": "./videos/hammer-curl.mp4",
+      "videos": [
+        "./videos/hammer-curl.mp4",
+        "./videos/hammer-curl--2.mp4",
+        "./videos/hammer-curl--3.mp4",
+        "./videos/hammer-curl--4.mp4"
       ]
     },
     {
