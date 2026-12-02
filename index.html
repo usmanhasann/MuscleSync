@@ -7,76 +7,92 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="IronSync" />
-  <meta name="theme-color" content="#0A0C10" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F3F4F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)" />
   <title>IronSync — Muscle Planner</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     :root {
-      --bg: #0A0C10;
-      --surface: #12161D;
-      --surface-2: #1A1F28;
-      --surface-3: #232A35;
+      --bg: #0B0E14;
+      --surface: #131822;
+      --surface-2: #1A212E;
+      --surface-3: #222B3B;
       --line: rgba(255,255,255,.08);
       --line-strong: rgba(255,255,255,.16);
-      --text: #F2F4F7;
-      --muted: #A3ADBD;
-      --dim: #6E7889;
-      --accent: #FF6B2C;
-      --accent-ink: #120700;
-      --ok: #2FCB71;
-      --warn: #F5A524;
-      --warn-soft: rgba(245,165,36,.16);
+      --text: #F2F4F8;
+      --muted: #9FAAC0;
+      --dim: #6C778B;
+      --accent: #F26430;
+      --accent-soft: rgba(242,100,48,.16);
+      --accent-ink: #120600;
+      --ok: #22C55E;
+      --warn: #EAB308;
+      --warn-soft: rgba(234,179,8,.14);
       --danger: #F0476A;
-      --sil: #1E2530;
-      --mp-idle: #2E3846;
-      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --sil: #1C2330;
+      --mp-idle: #2D3748;
+      --shadow: 0 12px 34px rgba(3,6,14,.55);
       --r: 18px;
       --r-sm: 12px;
       --safe-t: env(safe-area-inset-top, 0px);
       --safe-b: env(safe-area-inset-bottom, 0px);
-      --tab-h: 62px;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --tab-h: 64px;
+      --sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.2,.8,.2,1);
       color-scheme: dark;
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #F3F4F7;
+        --bg: #F4F6F9;
         --surface: #FFFFFF;
-        --surface-2: #EEF0F4;
-        --surface-3: #E3E7ED;
-        --line: rgba(15,23,42,.09);
-        --line-strong: rgba(15,23,42,.18);
-        --text: #11151C;
-        --muted: #556070;
-        --dim: #8A93A3;
-        --accent: #E8551A;
+        --surface-2: #ECF0F5;
+        --surface-3: #E2E8F0;
+        --line: rgba(15,23,42,.08);
+        --line-strong: rgba(15,23,42,.16);
+        --text: #0F172A;
+        --muted: #475569;
+        --dim: #7B8798;
+        --accent: #D94E1D;
+        --accent-soft: rgba(217,78,29,.12);
         --accent-ink: #FFFFFF;
-        --ok: #15A34A;
-        --warn: #C77700;
-        --warn-soft: rgba(217,119,6,.12);
+        --ok: #16A34A;
+        --warn: #CA8A04;
+        --warn-soft: rgba(202,138,4,.12);
         --danger: #D92D50;
-        --sil: #E1E5EB;
-        --mp-idle: #C8CFD9;
-        --shadow: 0 10px 30px rgba(15,23,42,.14);
+        --sil: #E2E8F0;
+        --mp-idle: #CBD5E1;
+        --shadow: 0 12px 32px rgba(15,23,42,.1);
         color-scheme: light;
       }
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { -webkit-text-size-adjust: 100%; }
-    html { overflow-x: hidden; }
-    body { overflow-x: clip; }
-    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.4; }
-    body { min-height: 100dvh; overscroll-behavior-y: none; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      overflow-x: clip; margin: 0; background-color: var(--bg);
+      background-image: radial-gradient(ellipse 85% 42% at 50% -8%, var(--accent-soft), transparent 68%);
+      background-repeat: no-repeat;
+      color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.45;
+      min-height: 100dvh; overscroll-behavior-y: none;
+    }
     body.lock { overflow: hidden; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: 0; background: none; padding: 0; }
     img { display: block; max-width: 100%; }
     h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .skip-link {
+      position: fixed; top: -60px; left: 12px; z-index: 200;
+      padding: 10px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+      font-weight: 700; text-decoration: none; transition: top .18s var(--ease);
+    }
+    .skip-link:focus { top: calc(var(--safe-t) + 10px); }
+    .stepper b, .ring b, .stat .v, .xc-eyebrow .num, .cov-g-h small, .hl-word small { font-variant-numeric: tabular-nums; }
     .i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .i.sm { width: 15px; height: 15px; }
     .i.lg { width: 22px; height: 22px; }
@@ -136,42 +152,49 @@
     /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 650; font-size: 14.5px;
+      min-height: 44px; padding: 0 16px; border-radius: 12px; font-weight: 600; font-size: 14.5px;
       background: var(--surface-2); border: 1px solid var(--line); color: var(--text); white-space: nowrap;
+      transition: transform .15s var(--ease), background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
     .btn:active { transform: scale(.97); }
-    .btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+    .btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); font-weight: 700; box-shadow: 0 4px 14px var(--accent-soft); }
     .btn.ghost { background: transparent; }
     .btn.danger { color: var(--danger); }
     .btn.block { width: 100%; }
     .btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
-    .btn:disabled { opacity: .5; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn.is-loading { position: relative; pointer-events: none; opacity: .82; }
 
     /* ---------- Chips ---------- */
-    .chip-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding: 16px; }
+    .chip-scroll { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 6px; scroll-padding: 16px; }
     .chip-scroll::-webkit-scrollbar { display: none; }
     .mchip {
       flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px;
       height: 40px; padding: 0 14px 0 12px; border-radius: 999px;
-      background: var(--surface); border: 1.5px solid var(--line); font-weight: 650; font-size: 14px; color: var(--muted);
+      background: var(--surface); border: 1.5px solid var(--line); font-weight: 600; font-size: 14px; color: var(--muted);
+      transition: transform .15s var(--ease), background-color .18s ease, border-color .18s ease, color .18s ease;
     }
-    .mchip .gdot { width: 10px; height: 10px; border-radius: 50%; background: var(--gc); opacity: .55; }
-    .mchip.on { color: var(--text); background: var(--gs); border-color: var(--gc); }
+    .mchip:active { transform: scale(.96); }
+    .mchip .gdot { width: 10px; height: 10px; border-radius: 50%; background: var(--gc); opacity: .55; transition: opacity .18s, box-shadow .18s; }
+    .mchip.on { color: var(--text); background: var(--gs); border-color: var(--gc); font-weight: 700; }
     .mchip.on .gdot { opacity: 1; box-shadow: 0 0 0 3px var(--gs); }
     .mchip.plain.on { background: var(--surface-3); border-color: var(--line-strong); }
 
     /* ---------- Settings grid ---------- */
     .settings { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
     .set-tile {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
       min-height: 62px; display: flex; flex-direction: column; justify-content: center; gap: 3px; text-align: left; position: relative;
+      transition: border-color .18s ease, background-color .18s ease, transform .15s var(--ease);
     }
+    .set-tile:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
     .set-tile .k { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
     .set-tile .v { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .set-tile select { position: absolute; inset: 0; opacity: 0; width: 100%; font-size: 16px; }
+    .set-tile select { position: absolute; inset: 0; opacity: 0; width: 100%; font-size: 16px; cursor: pointer; }
     .stepper { display: flex; align-items: center; justify-content: space-between; }
-    .stepper button { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 20px; font-weight: 700; line-height: 1; }
+    .stepper button { width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 20px; font-weight: 700; line-height: 1; transition: background-color .15s, transform .12s; }
+    .stepper button:active { transform: scale(.92); background: var(--surface-3); }
     .stepper b { font-size: 20px; font-family: var(--mono); }
     .toggle { width: 38px; height: 22px; border-radius: 999px; background: var(--surface-3); position: relative; flex-shrink: 0; transition: background .2s; }
     .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
@@ -236,15 +259,19 @@
     .xlist { display: grid; gap: 12px; }
     .xc {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; position: relative;
+      transition: transform .18s var(--ease), border-color .18s ease, box-shadow .18s ease;
+      animation: cardIn .26s var(--ease) both;
     }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .xc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gc); }
-    .xc.is-pinned { border-color: var(--gc); }
-    .xc.dimmed { opacity: .4; }
-    .xc-main { display: flex; gap: 12px; padding: 12px 12px 10px 16px; align-items: center; cursor: pointer; }
+    .xc.is-pinned { border-color: var(--gc); box-shadow: 0 0 0 1px var(--gs); }
+    .xc.dimmed { opacity: .42; }
+    .xc-main { display: flex; gap: 13px; padding: 13px 13px 11px 17px; align-items: center; cursor: pointer; transition: background-color .15s ease; }
     .xc-main:active { background: var(--surface-2); }
     .xc-thumb {
-      width: 74px; height: 86px; border-radius: 12px; flex-shrink: 0; overflow: hidden;
+      width: 78px; height: 88px; border-radius: 12px; flex-shrink: 0; overflow: hidden;
       background: var(--surface-2); display: grid; place-items: center; position: relative;
+      box-shadow: inset 0 0 0 1px var(--line);
     }
     .xc-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .xc-thumb .bm-svg { width: 100%; height: 100%; max-height: none; }
@@ -659,9 +686,38 @@
     .part-hero h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
     .part-hero p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
     .part-hero .ur { font-size: 16px; display: block !important; margin-top: 4px; }
+
+    /* ---------- Pointer hover polish & reduced motion ---------- */
+    @media (hover: hover) {
+      .btn:hover { background: var(--surface-3); border-color: var(--line-strong); }
+      .btn.primary:hover { filter: brightness(1.08); }
+      .icon-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+      .mchip:hover { border-color: var(--line-strong); color: var(--text); }
+      .set-tile:hover { border-color: var(--line-strong); }
+      .xc:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+      .xc-main:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+      .xc-actions button:hover { background: var(--surface-2); color: var(--text); }
+      .mtile:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+      .head-card:hover { border-color: var(--line-strong); }
+      .ex-link:hover { background: var(--surface-3); }
+      .desk-nav button:hover:not(.active) { color: var(--text); }
+      .tab:hover:not(.active) { color: var(--muted); }
+    }
+    .mtile, .head-card, .ex-link, .tab, .desk-nav button, .icon-btn, .xc-actions button {
+      transition: transform .16s var(--ease), background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .18s ease;
+    }
+    .tab.active::before {
+      content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 24px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent);
+    }
+    .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-today" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
@@ -710,7 +766,7 @@
     </div>
   </header>
 
-  <main class="shell">
+  <main class="shell" id="mainContent">
     <!-- ================= TODAY ================= -->
     <section id="view-today" class="view active" aria-label="Today's workout">
       <div class="print-only"><h1 id="printTitle">Workout</h1></div>
@@ -4906,12 +4962,19 @@
         } catch (err) { showToast(err.message); }
       });
 
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (document.getElementById("lightbox").classList.contains("open")) { closeOverlay("lightbox"); return; }
+        if (document.getElementById("detailModal").classList.contains("open")) { closeOverlay("sheet"); }
+      });
+
       document.getElementById("modalYoutubeDownload").addEventListener("click", async () => {
         const url = document.getElementById("modalYoutubeUrl").value.trim();
         if (!url || !currentModalExId) { showToast("Paste a YouTube link first"); return; }
         const btn = document.getElementById("modalYoutubeDownload");
         const statusEl = document.getElementById("videoStatusLabel");
         btn.disabled = true;
+        btn.classList.add("is-loading");
         btn.textContent = "Downloading…";
         statusEl.textContent = "Downloading into ./videos/…";
         try {
@@ -4928,6 +4991,7 @@
           showToast(err.message);
         } finally {
           btn.disabled = false;
+          btn.classList.remove("is-loading");
           btn.textContent = "Download";
         }
       });
