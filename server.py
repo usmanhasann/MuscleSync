@@ -37,6 +37,32 @@ VIDEOS_DIR = ROOT_DIR / "videos"
 EXERCISES_JSON = ROOT_DIR / "exercises.json"
 
 
+AIRDROP_SRC = ROOT_DIR / "tools" / "airdrop.swift"
+AIRDROP_BIN = ROOT_DIR / "tools" / ".airdrop-bin"
+
+
+def airdrop_files(paths: list[Path]) -> None:
+    """Open the real macOS AirDrop share panel with the files attached (pick a device and it sends).
+    Raises if the helper can't be built or exits with an error right away."""
+    if not AIRDROP_SRC.exists():
+        raise RuntimeError("tools/airdrop.swift is missing")
+    if not AIRDROP_BIN.exists() or AIRDROP_BIN.stat().st_mtime < AIRDROP_SRC.stat().st_mtime:
+        swiftc = shutil.which("swiftc")
+        if not swiftc:
+            raise RuntimeError("swiftc not found (install Xcode Command Line Tools: xcode-select --install)")
+        res = subprocess.run([swiftc, "-O", str(AIRDROP_SRC), "-o", str(AIRDROP_BIN)], capture_output=True, text=True, timeout=180)
+        if res.returncode != 0:
+            raise RuntimeError("Could not build AirDrop helper: " + (res.stderr.strip().splitlines() or ["unknown error"])[-1])
+    proc = subprocess.Popen([str(AIRDROP_BIN), *map(str, paths)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        # The helper stays open while the panel is showing; an exit in the first moments means it failed.
+        proc.wait(timeout=1.5)
+    except subprocess.TimeoutExpired:
+        return
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr.read() if proc.stderr else "").strip() or "AirDrop helper failed")
+
+
 def sanitize_id(raw_id: str) -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9_-]", "", raw_id or "")
     if not cleaned:
@@ -514,9 +540,15 @@ class IronSyncHandler(http.server.SimpleHTTPRequestHandler):
                 target = (VIDEOS_DIR / name).resolve()
                 if target.parent != VIDEOS_DIR.resolve() or not target.exists():
                     raise FileNotFoundError(f"Video not found: {name}")
-                subprocess.Popen(["open", airdrop_app])
-                subprocess.Popen(["open", "-R", str(target)])
-                self.send_json(200, {"ok": True, "path": str(target)})
+                try:
+                    airdrop_files([target])
+                    self.send_json(200, {"ok": True, "path": str(target), "panel": True})
+                except Exception as helper_err:
+                    # Fallback: AirDrop window + Finder selection (drag the file onto the device)
+                    print(f"AirDrop helper failed, falling back to Finder: {helper_err}")
+                    subprocess.Popen(["open", airdrop_app])
+                    subprocess.Popen(["open", "-R", str(target)])
+                    self.send_json(200, {"ok": True, "path": str(target), "panel": False})
             except Exception as e:
                 self.send_json(400, {"ok": False, "error": str(e)})
             return

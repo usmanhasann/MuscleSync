@@ -331,7 +331,10 @@
         "./videos/hammer-curl.mp4",
         "./videos/hammer-curl--2.mp4",
         "./videos/hammer-curl--3.mp4",
-        "./videos/hammer-curl--4.mp4"
+        "./videos/hammer-curl--4.mp4",
+        "./videos/hammer-curl--5.mp4",
+        "./videos/hammer-curl--6.mp4",
+        "./videos/hammer-curl--7.mp4"
       ]
     },
     {
@@ -412,6 +415,10 @@
         "short head",
         "peak",
         "finisher"
+      ],
+      "video": "./videos/concentration-curl.mp4",
+      "videos": [
+        "./videos/concentration-curl.mp4"
       ]
     },
     {
@@ -452,6 +459,13 @@
         "brachialis",
         "forearms",
         "reverse curl"
+      ],
+      "video": "./videos/reverse-ez-curl.mp4",
+      "videos": [
+        "./videos/reverse-ez-curl.mp4",
+        "./videos/reverse-ez-curl--2.mp4",
+        "./videos/reverse-ez-curl--3.mp4",
+        "./videos/reverse-ez-curl--4.mp4"
       ]
     },
     {
@@ -2223,6 +2237,330 @@
         "short head",
         "cable",
         "finisher"
+      ]
+    },
+    {
+      "id": "barbell-curl",
+      "name": "Standing Barbell Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Barbell",
+      "tier": 1,
+      "primaryHeads": [
+        "bicep_short"
+      ],
+      "secondaryHeads": [
+        "bicep_long",
+        "brachialis"
+      ],
+      "gluteLoad": 0,
+      "angle": "Shoulder-Width Underhand Grip • Elbows at Sides",
+      "rom": "Full hang at thighs to bar at upper chest",
+      "setsReps": "4 × 6–10",
+      "rest": "90s",
+      "tempo": "2-0-1-1",
+      "cues": [
+        "Grip just outside the hips so the short head does more of the lifting.",
+        "Pin elbows to your sides and brace your core—no hip swing.",
+        "Lower for a full 2 seconds until the arms are straight."
+      ],
+      "avoid": "Leaning back and swinging the bar up with the lower back.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Supinated Grip",
+        "romLabel": "180° → 40°"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "mass",
+        "barbell",
+        "compound"
+      ]
+    },
+    {
+      "id": "ez-bar-curl",
+      "name": "EZ-Bar Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Barbell",
+      "tier": 2,
+      "primaryHeads": [
+        "bicep_short"
+      ],
+      "secondaryHeads": [
+        "bicep_long",
+        "brachialis"
+      ],
+      "gluteLoad": 0,
+      "angle": "Angled Inner Grip • Semi-Supinated Wrists",
+      "rom": "Arms straight to bar at upper chest",
+      "setsReps": "3 × 8–12",
+      "rest": "75s",
+      "tempo": "2-1-1-0",
+      "cues": [
+        "Use the inner angled grip to take strain off the wrists.",
+        "Keep elbows slightly in front of the torso at the top for a stronger squeeze.",
+        "Control the negative—don't let the bar drop."
+      ],
+      "avoid": "Letting elbows drift far forward, which shifts the load onto the shoulders.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Semi-Supinated",
+        "romLabel": "180° → 45°"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "ez bar",
+        "wrist friendly"
+      ]
+    },
+    {
+      "id": "db-alternating-curl",
+      "name": "Standing Alternating Dumbbell Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Dumbbell",
+      "tier": 2,
+      "primaryHeads": [
+        "bicep_short"
+      ],
+      "secondaryHeads": [
+        "bicep_long"
+      ],
+      "gluteLoad": 0,
+      "angle": "Neutral Start → Full Supination at Top",
+      "rom": "Dead hang at side to shoulder height",
+      "setsReps": "3 × 10–12 each arm",
+      "rest": "75s",
+      "tempo": "2-1-1-0",
+      "cues": [
+        "Start palms facing in and turn the pinky up as you curl for a full bicep contraction.",
+        "Finish one rep fully before starting the other arm.",
+        "Keep the upper arm still—only the forearm moves."
+      ],
+      "avoid": "Twisting the torso to help each rep up.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Supinating Curl",
+        "romLabel": "180° → 45°"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "dumbbell",
+        "supination",
+        "unilateral"
+      ]
+    },
+    {
+      "id": "drag-curl",
+      "name": "Barbell Drag Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Barbell",
+      "tier": 3,
+      "primaryHeads": [
+        "bicep_long"
+      ],
+      "secondaryHeads": [
+        "bicep_short"
+      ],
+      "gluteLoad": 0,
+      "angle": "Elbows Pulled Back Behind Torso",
+      "rom": "Bar at thighs dragged up the body to lower chest",
+      "setsReps": "3 × 8–12",
+      "rest": "75s",
+      "tempo": "2-1-1-1",
+      "cues": [
+        "Drive the elbows back as you curl so the bar stays in contact with your body.",
+        "Shoulders down and back—don't shrug.",
+        "Squeeze at the top: the long head shortens hard here."
+      ],
+      "avoid": "Letting the bar drift away from the body, which turns it into a normal curl.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Elbows Back",
+        "romLabel": "Thighs → Chest"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "long head",
+        "barbell",
+        "peak"
+      ]
+    },
+    {
+      "id": "zottman-curl",
+      "name": "Zottman Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Dumbbell",
+      "tier": 3,
+      "primaryHeads": [
+        "brachialis"
+      ],
+      "secondaryHeads": [
+        "bicep_short"
+      ],
+      "gluteLoad": 0,
+      "angle": "Palms Up on the Way Up • Palms Down on the Way Down",
+      "rom": "Dead hang to shoulder height, slow overhand lowering",
+      "setsReps": "3 × 8–10",
+      "rest": "75s",
+      "tempo": "3-1-1-0",
+      "cues": [
+        "Curl up palms-up, rotate to palms-down at the top.",
+        "Lower for 3 seconds with an overhand grip to load the brachialis and forearms.",
+        "Rotate back to palms-up at the bottom before the next rep."
+      ],
+      "avoid": "Rushing the lowering phase—the slow overhand negative is the point.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Supinate ↑ Pronate ↓",
+        "romLabel": "180° → 45°"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "brachialis",
+        "forearms",
+        "dumbbell"
+      ]
+    },
+    {
+      "id": "close-grip-chin-up",
+      "name": "Close-Grip Chin-Up",
+      "group": "biceps",
+      "groups": [
+        "biceps",
+        "back"
+      ],
+      "equipment": "Bodyweight",
+      "tier": 1,
+      "primaryHeads": [
+        "bicep_short"
+      ],
+      "secondaryHeads": [
+        "bicep_long",
+        "brachialis"
+      ],
+      "gluteLoad": 0,
+      "angle": "Underhand Grip • Hands Shoulder-Width or Closer",
+      "rom": "Dead hang to chin over the bar",
+      "setsReps": "3 × 6–10",
+      "rest": "90s",
+      "tempo": "2-1-1-0",
+      "cues": [
+        "Use an underhand grip and pull with the arms—think about bringing the hands to the shoulders.",
+        "Pause with the chin over the bar and squeeze the biceps.",
+        "Lower all the way to straight arms every rep."
+      ],
+      "avoid": "Kipping or half reps that skip the stretched bottom position.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Underhand Grip",
+        "romLabel": "Hang → Chin Over"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "back",
+        "bodyweight",
+        "compound",
+        "pull-up bar"
+      ]
+    },
+    {
+      "id": "barbell-21s",
+      "name": "Barbell 21s",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Barbell",
+      "tier": 4,
+      "primaryHeads": [
+        "bicep_short"
+      ],
+      "secondaryHeads": [
+        "bicep_long"
+      ],
+      "gluteLoad": 0,
+      "angle": "Shoulder-Width Underhand Grip",
+      "rom": "7 bottom half + 7 top half + 7 full reps",
+      "setsReps": "2 × 21",
+      "rest": "90s",
+      "tempo": "1-0-1-0",
+      "cues": [
+        "7 reps from straight arms to halfway, 7 from halfway to the top, then 7 full reps.",
+        "Use about 60% of your normal curl weight.",
+        "Keep elbows locked at your sides throughout."
+      ],
+      "avoid": "Going too heavy and swinging through the last 7 reps.",
+      "anim": {
+        "type": "hammer_curl",
+        "angleLabel": "Partial → Full",
+        "romLabel": "7 + 7 + 7"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "barbell",
+        "finisher",
+        "pump"
+      ]
+    },
+    {
+      "id": "lying-db-curl",
+      "name": "Lying Flat-Bench Dumbbell Curl",
+      "group": "biceps",
+      "groups": [
+        "biceps"
+      ],
+      "equipment": "Dumbbell",
+      "tier": 2,
+      "primaryHeads": [
+        "bicep_long"
+      ],
+      "secondaryHeads": [
+        "bicep_short"
+      ],
+      "gluteLoad": 0,
+      "angle": "Lying Face-Up • Arms Hanging Below Bench Level",
+      "rom": "Arms hanging behind the body to full curl",
+      "setsReps": "3 × 10–12",
+      "rest": "75s",
+      "tempo": "3-1-1-0",
+      "cues": [
+        "Lie on a high flat bench and let the arms hang straight down past the bench.",
+        "Curl without moving the upper arm—it stays pointing at the floor.",
+        "Feel the deep stretch at the bottom; it's the best long-head stretch without a machine."
+      ],
+      "avoid": "Swinging the elbows forward to make the rep easier.",
+      "anim": {
+        "type": "incline_curl",
+        "angleLabel": "Arms Behind Torso",
+        "romLabel": "Deep Stretch → Peak"
+      },
+      "tags": [
+        "bicep",
+        "arms",
+        "long head",
+        "stretch",
+        "dumbbell"
       ]
     }
   ]

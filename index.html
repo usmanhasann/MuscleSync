@@ -222,6 +222,23 @@
     .on > .v .toggle, .toggle.on { background: var(--ok); }
     .on > .v .toggle::after, .toggle.on::after { transform: translateX(16px); }
 
+    /* ---------- Gym availability (low / high priority) ---------- */
+    .prio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .prio-head .set-tile { min-width: 210px; }
+    .prio-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .prio-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); transition: border-color .15s, background-color .15s, opacity .15s; }
+    .prio-row .prio-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+    .prio-row .prio-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .prio-row .prio-txt b { font-size: 14px; font-weight: 700; }
+    .prio-row .prio-txt small { font-size: 12px; color: var(--muted); }
+    .prio-row.pickable { cursor: pointer; border-style: dashed; border-color: var(--gc, var(--accent)); }
+    .prio-row.pickable:hover { background: var(--surface-3); }
+    .prio-row.low { opacity: .6; }
+    .prio-row.low .prio-dot { background: var(--dim); }
+    .prio-row.low .prio-txt b { text-decoration: line-through; }
+    .prio-tag { font-size: 11px; font-weight: 750; padding: 4px 8px; border-radius: 999px; background: rgba(47,203,113,.15); color: var(--ok); }
+    .prio-pick { font-size: 11px; font-weight: 750; color: var(--gc, var(--accent)); white-space: nowrap; }
+
     /* ---------- Coverage ---------- */
     .cov-top { display: flex; align-items: center; gap: 14px; }
     .ring { width: 58px; height: 58px; flex-shrink: 0; position: relative; }
@@ -919,6 +936,13 @@
     <section id="view-more" class="view" aria-label="Settings and data">
       <div class="stack">
         <div class="card">
+          <div class="card-h"><h2>Display</h2></div>
+          <button class="set-tile wide" id="btnSkipMusclePhotos" aria-pressed="false" style="width:100%;">
+            <span class="k">Start / End photos only<br><small style="font-weight:500;">Skip the muscle-diagram slides when opening any exercise</small></span>
+            <span class="v"><span class="toggle"></span><span id="skipMusclePhotosState">Off</span></span>
+          </button>
+        </div>
+        <div class="card">
           <div class="card-h"><h2>Offline &amp; storage</h2><span class="tstat pri" id="offlineStatus">Offline ready</span></div>
           <div class="info-list">
             <div id="storageInfo">Checking storage…</div>
@@ -1394,6 +1418,198 @@
           avoid: "Dropping elbows downward as you fatigue.",
           anim: { type: "face_pull", angleLabel: "90° T-Pose Curl", romLabel: "Straight → Ears" },
           tags: ["bicep", "arms", "short head", "cable", "finisher"]
+        },
+        {
+          id: "barbell-curl",
+          name: "Standing Barbell Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Barbell",
+          tier: 1,
+          primaryHeads: ["bicep_short"],
+          secondaryHeads: ["bicep_long", "brachialis"],
+          gluteLoad: 0,
+          angle: "Shoulder-Width Underhand Grip • Elbows at Sides",
+          rom: "Full hang at thighs to bar at upper chest",
+          setsReps: "4 × 6–10",
+          rest: "90s",
+          tempo: "2-0-1-1",
+          cues: [
+            "Grip just outside the hips so the short head does more of the lifting.",
+            "Pin elbows to your sides and brace your core—no hip swing.",
+            "Lower for a full 2 seconds until the arms are straight."
+          ],
+          avoid: "Leaning back and swinging the bar up with the lower back.",
+          anim: { type: "hammer_curl", angleLabel: "Supinated Grip", romLabel: "180° → 40°" },
+          tags: ["bicep", "arms", "mass", "barbell", "compound"]
+        },
+        {
+          id: "ez-bar-curl",
+          name: "EZ-Bar Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Barbell",
+          tier: 2,
+          primaryHeads: ["bicep_short"],
+          secondaryHeads: ["bicep_long", "brachialis"],
+          gluteLoad: 0,
+          angle: "Angled Inner Grip • Semi-Supinated Wrists",
+          rom: "Arms straight to bar at upper chest",
+          setsReps: "3 × 8–12",
+          rest: "75s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Use the inner angled grip to take strain off the wrists.",
+            "Keep elbows slightly in front of the torso at the top for a stronger squeeze.",
+            "Control the negative—don't let the bar drop."
+          ],
+          avoid: "Letting elbows drift far forward, which shifts the load onto the shoulders.",
+          anim: { type: "hammer_curl", angleLabel: "Semi-Supinated", romLabel: "180° → 45°" },
+          tags: ["bicep", "arms", "ez bar", "wrist friendly"]
+        },
+        {
+          id: "db-alternating-curl",
+          name: "Standing Alternating Dumbbell Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["bicep_short"],
+          secondaryHeads: ["bicep_long"],
+          gluteLoad: 0,
+          angle: "Neutral Start → Full Supination at Top",
+          rom: "Dead hang at side to shoulder height",
+          setsReps: "3 × 10–12 each arm",
+          rest: "75s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Start palms facing in and turn the pinky up as you curl for a full bicep contraction.",
+            "Finish one rep fully before starting the other arm.",
+            "Keep the upper arm still—only the forearm moves."
+          ],
+          avoid: "Twisting the torso to help each rep up.",
+          anim: { type: "hammer_curl", angleLabel: "Supinating Curl", romLabel: "180° → 45°" },
+          tags: ["bicep", "arms", "dumbbell", "supination", "unilateral"]
+        },
+        {
+          id: "drag-curl",
+          name: "Barbell Drag Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Barbell",
+          tier: 3,
+          primaryHeads: ["bicep_long"],
+          secondaryHeads: ["bicep_short"],
+          gluteLoad: 0,
+          angle: "Elbows Pulled Back Behind Torso",
+          rom: "Bar at thighs dragged up the body to lower chest",
+          setsReps: "3 × 8–12",
+          rest: "75s",
+          tempo: "2-1-1-1",
+          cues: [
+            "Drive the elbows back as you curl so the bar stays in contact with your body.",
+            "Shoulders down and back—don't shrug.",
+            "Squeeze at the top: the long head shortens hard here."
+          ],
+          avoid: "Letting the bar drift away from the body, which turns it into a normal curl.",
+          anim: { type: "hammer_curl", angleLabel: "Elbows Back", romLabel: "Thighs → Chest" },
+          tags: ["bicep", "arms", "long head", "barbell", "peak"]
+        },
+        {
+          id: "zottman-curl",
+          name: "Zottman Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Dumbbell",
+          tier: 3,
+          primaryHeads: ["brachialis"],
+          secondaryHeads: ["bicep_short"],
+          gluteLoad: 0,
+          angle: "Palms Up on the Way Up • Palms Down on the Way Down",
+          rom: "Dead hang to shoulder height, slow overhand lowering",
+          setsReps: "3 × 8–10",
+          rest: "75s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Curl up palms-up, rotate to palms-down at the top.",
+            "Lower for 3 seconds with an overhand grip to load the brachialis and forearms.",
+            "Rotate back to palms-up at the bottom before the next rep."
+          ],
+          avoid: "Rushing the lowering phase—the slow overhand negative is the point.",
+          anim: { type: "hammer_curl", angleLabel: "Supinate ↑ Pronate ↓", romLabel: "180° → 45°" },
+          tags: ["bicep", "arms", "brachialis", "forearms", "dumbbell"]
+        },
+        {
+          id: "close-grip-chin-up",
+          name: "Close-Grip Chin-Up",
+          group: "biceps",
+          groups: ["biceps", "back"],
+          equipment: "Bodyweight",
+          tier: 1,
+          primaryHeads: ["bicep_short"],
+          secondaryHeads: ["bicep_long", "brachialis"],
+          gluteLoad: 0,
+          angle: "Underhand Grip • Hands Shoulder-Width or Closer",
+          rom: "Dead hang to chin over the bar",
+          setsReps: "3 × 6–10",
+          rest: "90s",
+          tempo: "2-1-1-0",
+          cues: [
+            "Use an underhand grip and pull with the arms—think about bringing the hands to the shoulders.",
+            "Pause with the chin over the bar and squeeze the biceps.",
+            "Lower all the way to straight arms every rep."
+          ],
+          avoid: "Kipping or half reps that skip the stretched bottom position.",
+          anim: { type: "hammer_curl", angleLabel: "Underhand Grip", romLabel: "Hang → Chin Over" },
+          tags: ["bicep", "arms", "back", "bodyweight", "compound", "pull-up bar"]
+        },
+        {
+          id: "barbell-21s",
+          name: "Barbell 21s",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Barbell",
+          tier: 4,
+          primaryHeads: ["bicep_short"],
+          secondaryHeads: ["bicep_long"],
+          gluteLoad: 0,
+          angle: "Shoulder-Width Underhand Grip",
+          rom: "7 bottom half + 7 top half + 7 full reps",
+          setsReps: "2 × 21",
+          rest: "90s",
+          tempo: "1-0-1-0",
+          cues: [
+            "7 reps from straight arms to halfway, 7 from halfway to the top, then 7 full reps.",
+            "Use about 60% of your normal curl weight.",
+            "Keep elbows locked at your sides throughout."
+          ],
+          avoid: "Going too heavy and swinging through the last 7 reps.",
+          anim: { type: "hammer_curl", angleLabel: "Partial → Full", romLabel: "7 + 7 + 7" },
+          tags: ["bicep", "arms", "barbell", "finisher", "pump"]
+        },
+        {
+          id: "lying-db-curl",
+          name: "Lying Flat-Bench Dumbbell Curl",
+          group: "biceps",
+          groups: ["biceps"],
+          equipment: "Dumbbell",
+          tier: 2,
+          primaryHeads: ["bicep_long"],
+          secondaryHeads: ["bicep_short"],
+          gluteLoad: 0,
+          angle: "Lying Face-Up • Arms Hanging Below Bench Level",
+          rom: "Arms hanging behind the body to full curl",
+          setsReps: "3 × 10–12",
+          rest: "75s",
+          tempo: "3-1-1-0",
+          cues: [
+            "Lie on a high flat bench and let the arms hang straight down past the bench.",
+            "Curl without moving the upper arm—it stays pointing at the floor.",
+            "Feel the deep stretch at the bottom; it's the best long-head stretch without a machine."
+          ],
+          avoid: "Swinging the elbows forward to make the rep easier.",
+          anim: { type: "incline_curl", angleLabel: "Arms Behind Torso", romLabel: "Deep Stretch → Peak" },
+          tags: ["bicep", "arms", "long head", "stretch", "dumbbell"]
         },
         {
           id: "overhead-cable-tricep-ext",
@@ -2445,6 +2661,7 @@
       orderMode: "smart", // "smart" | "grouped"
       search: "",
       pinnedIds: [],
+      lowPriorityIds: [], // exercises not available in the user's gym — never auto-picked for Today
       workoutIds: [],
       workoutDate: "",
       libGroup: "all",
@@ -2452,10 +2669,13 @@
       libNoGlute: false,
       exploreGroup: null,
       exploreHead: null,
-      noMachines: false
+      noMachines: false,
+      skipMusclePhotos: false // true = exercise sheet opens straight on Start/End photos (no muscle-diagram slides)
     };
     let mergeOpen = false;
     let pickMuscleMode = false;
+    let lowPrioMode = false; // "Select low priority" toggle on the single-muscle page
+    const isLowPrio = (id) => (state.lowPriorityIds || []).includes(id);
     const todayStr = () => {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -2789,7 +3009,7 @@
     const urduHtml = (txt, tag = "span") => txt ? `<${tag} class="ur" lang="ur-Latn">${escapeHtml(txt)}</${tag}>` : "";
 
     // Public-domain start/end photos (free-exercise-db, Unlicense) bundled in images/ref/
-    const REF_IDS = new Set(["back-extension", "barbell-back-squat", "barbell-bent-over-row", "bayesian-cable-curl", "bulgarian-split-squat", "cable-chest-fly", "cable-face-pull", "cable-hip-abduction", "cable-kneeling-crunch", "cable-lateral-raise", "cable-overhead-curl", "cable-rope-pushdown", "cable-woodchopper", "chest-supported-row", "close-grip-bench", "concentration-curl", "db-lateral-raise", "db-shrug", "ez-skull-crusher", "flat-bb-bench-press", "glute-hip-thrust", "hack-squat-narrow", "hammer-curl", "hanging-leg-raise", "incline-db-curl", "incline-db-press", "leg-extension", "low-to-high-cable-fly", "lying-leg-curl", "overhead-cable-tricep-ext", "pec-deck-fly", "pendulum-sissy-squat", "preacher-curl", "pull-up", "reverse-ez-curl", "reverse-pec-deck", "romanian-deadlift", "seated-calf-raise", "seated-db-shoulder-press", "seated-leg-curl", "single-arm-cable-lat-row", "single-arm-reverse-pushdown", "spider-curl", "standing-calf-raise", "straight-arm-lat-pulldown", "tbar-row-cable-seated", "weighted-chest-dip", "wide-lat-pulldown"]);
+    const REF_IDS = new Set(["back-extension", "barbell-curl", "ez-bar-curl", "db-alternating-curl", "drag-curl", "zottman-curl", "close-grip-chin-up", "barbell-21s", "lying-db-curl", "barbell-back-squat", "barbell-bent-over-row", "bayesian-cable-curl", "bulgarian-split-squat", "cable-chest-fly", "cable-face-pull", "cable-hip-abduction", "cable-kneeling-crunch", "cable-lateral-raise", "cable-overhead-curl", "cable-rope-pushdown", "cable-woodchopper", "chest-supported-row", "close-grip-bench", "concentration-curl", "db-lateral-raise", "db-shrug", "ez-skull-crusher", "flat-bb-bench-press", "glute-hip-thrust", "hack-squat-narrow", "hammer-curl", "hanging-leg-raise", "incline-db-curl", "incline-db-press", "leg-extension", "low-to-high-cable-fly", "lying-leg-curl", "overhead-cable-tricep-ext", "pec-deck-fly", "pendulum-sissy-squat", "preacher-curl", "pull-up", "reverse-ez-curl", "reverse-pec-deck", "romanian-deadlift", "seated-calf-raise", "seated-db-shoulder-press", "seated-leg-curl", "single-arm-cable-lat-row", "single-arm-reverse-pushdown", "spider-curl", "standing-calf-raise", "straight-arm-lat-pulldown", "tbar-row-cable-seated", "weighted-chest-dip", "wide-lat-pulldown"]);
     const refImages = (ex) => Array.isArray(ex.refImages) ? ex.refImages : REF_IDS.has(ex.id) ? [0, 1].map((i) => `images/ref/${ex.id}-${i}.jpg`) : [];
 
     // No-machine alternatives: free-weight / plate / bodyweight moves that hit the SAME parts.
@@ -3125,6 +3345,27 @@
       if (currentModalExId) { const ex = getExerciseById(currentModalExId); ImageStore.get(ex.id).then((l) => { if (currentModalExId === ex.id) renderSheetPhotos(ex, l || []); }); }
     }
 
+    // Number of exercises available for the given muscles (primary group match, respecting filters)
+    function fullCountFor(groups) {
+      groups = groups || state.selectedGroups;
+      if (!groups.length) return 3;
+      const glutesWanted = groups.includes("glutes");
+      const primary = db.exercises.filter((ex) => groups.includes(ex.group) && !isLowPrio(ex.id));
+      const filtered = primary.filter((ex) => {
+        if (state.equipment !== "all" && ex.equipment !== state.equipment) return false;
+        if (state.lowGluteGuard && !glutesWanted && ex.gluteLoad >= 30) return false;
+        return true;
+      });
+      return Math.max(1, (filtered.length || primary.length) || 3);
+    }
+    function maxCountFor(groups) {
+      groups = groups || state.selectedGroups;
+      const n = db.exercises.filter((ex) => !isLowPrio(ex.id) && (groups.includes(ex.group) || (ex.groups || []).some((g) => groups.includes(g)))).length;
+      return Math.max(12, n);
+    }
+    // Show every exercise for the selected muscle(s)
+    function setCountToAll() { state.targetCount = fullCountFor(); }
+
     // Smart Sync Algorithm: selects `targetCount` exercises in sync to hit ALL sub-heads
     function computeSyncedWorkout() {
       const groups = state.selectedGroups;
@@ -3144,6 +3385,7 @@
 
       // Candidate pool: prefer exercises whose primary group is selected; fall back to secondary groups only if needed
       let pool = db.exercises.filter((ex) => {
+        if (isLowPrio(ex.id)) return false;
         if (!groups.includes(ex.group)) return false;
         if (equipFilter !== "all" && ex.equipment !== equipFilter) return false;
         if (state.lowGluteGuard && !glutesWanted && ex.gluteLoad >= 30) return false;
@@ -3151,6 +3393,7 @@
       });
       if (pool.length < state.targetCount) {
         const extra = db.exercises.filter((ex) => {
+          if (isLowPrio(ex.id)) return false;
           if (groups.includes(ex.group)) return false;
           if (!(ex.groups || []).some((g) => groups.includes(g))) return false;
           if (equipFilter !== "all" && ex.equipment !== equipFilter) return false;
@@ -3162,8 +3405,8 @@
 
       // Fallback if Low-Glute or Equipment filter was too strict
       if (pool.length === 0) {
-        pool = db.exercises.filter((ex) => groups.includes(ex.group));
-        if (!pool.length) pool = db.exercises.filter((ex) => (ex.groups || []).some((g) => groups.includes(g)));
+        pool = db.exercises.filter((ex) => !isLowPrio(ex.id) && groups.includes(ex.group));
+        if (!pool.length) pool = db.exercises.filter((ex) => !isLowPrio(ex.id) && (ex.groups || []).some((g) => groups.includes(g)));
       }
 
       const chosen = [];
@@ -3370,6 +3613,7 @@
       } else {
         state.selectedGroups.push(gid);
       }
+      setCountToAll();
       computeSyncedWorkout();
       renderAll();
     }
@@ -3395,6 +3639,7 @@
       nm.classList.toggle("on", !state.noMachines);
       nm.setAttribute("aria-pressed", String(!state.noMachines));
       document.getElementById("noMachState").textContent = state.noMachines ? "Free only" : "Yes";
+      syncSkipPhotosTile();
 
       const workoutExs = state.workoutIds.map(getExerciseById).filter(Boolean);
       planSwaps(workoutExs);
@@ -3576,6 +3821,7 @@
       if (!cur) return;
       const alternatives = db.exercises.filter((ex) =>
         ex.id !== id &&
+        !isLowPrio(ex.id) &&
         !state.workoutIds.includes(ex.id) &&
         (ex.group === cur.group || (ex.primaryHeads || []).some((h) => (cur.primaryHeads || []).includes(h))) &&
         (state.equipment === "all" || ex.equipment === state.equipment) &&
@@ -3797,7 +4043,54 @@
           <div class="eyebrow">Real photos · ${escapeHtml(g.name)}</div>
           ${realCarousel(partPhotosFor(ids), { addId: `g:${g.id}`, addLabel: `Add ${g.name} photo`, emptyText: `No real photo of ${g.name} yet` })}
         </div>
+        ${gymAvailabilityHtml(g)}
         <div class="stack" style="margin-top:14px;">${headCards}</div>`;
+    }
+
+    // "Not in my gym" manager: low-priority exercises are never auto-picked for Today
+    function gymAvailabilityHtml(g) {
+      const exs = db.exercises.filter((e) => e.group === g.id);
+      if (!exs.length) return "";
+      const lowCount = exs.filter((e) => isLowPrio(e.id)).length;
+      const rows = exs.map((e) => {
+        const low = isLowPrio(e.id);
+        const tapAttrs = lowPrioMode && !low ? `data-act="mark-low" data-id="${e.id}" role="button" tabindex="0"` : "";
+        return `<div class="prio-row ${low ? "low" : ""} ${lowPrioMode && !low ? "pickable" : ""}" ${tapAttrs}>
+            <span class="prio-dot"></span>
+            <div class="prio-txt"><b>${escapeHtml(e.name)}</b><small>${escapeHtml(e.equipment || "")}${low ? " · Low priority — won't appear in Today" : ""}</small></div>
+            ${low
+              ? `<button class="btn sm" data-act="mark-high" data-id="${e.id}">${icon("plus", "sm")}High priority</button>`
+              : lowPrioMode ? `<span class="prio-pick">Tap to mark low</span>` : `<span class="prio-tag">High</span>`}
+          </div>`;
+      }).join("");
+      return `<div class="card prio-card" style="${gStyle(g.id)};margin-top:14px;">
+          <div class="prio-head">
+            <div>
+              <div class="eyebrow">Gym availability</div>
+              <small class="muted">${lowCount ? `${lowCount} of ${exs.length} marked low priority` : "Mark exercises your gym doesn't have"}</small>
+            </div>
+            <button class="set-tile ${lowPrioMode ? "on" : ""}" data-act="toggle-low-mode" aria-pressed="${lowPrioMode}">
+              <span class="k">Select low priority</span>
+              <span class="v"><span class="toggle"></span>${lowPrioMode ? "On" : "Off"}</span>
+            </button>
+          </div>
+          <div class="prio-list">${rows}</div>
+        </div>`;
+    }
+
+    function setLowPriority(id, low) {
+      const ex = getExerciseById(id);
+      if (!ex) return;
+      state.lowPriorityIds = (state.lowPriorityIds || []).filter((x) => x !== id);
+      if (low) {
+        state.lowPriorityIds.push(id);
+        state.pinnedIds = state.pinnedIds.filter((x) => x !== id);
+      }
+      if (state.selectedGroups.includes(ex.group)) setCountToAll();
+      computeSyncedWorkout();
+      saveState();
+      renderAll();
+      showToast(low ? `${ex.name} → low priority (hidden from Today)` : `${ex.name} → high priority`);
     }
 
     // ---------- Detail sheet ----------
@@ -3861,6 +4154,14 @@
       pinBtn.setAttribute("aria-label", pinned ? "Unpin" : "Pin to today");
     }
 
+    function syncSkipPhotosTile() {
+      const t = document.getElementById("btnSkipMusclePhotos");
+      if (!t) return;
+      t.classList.toggle("on", !!state.skipMusclePhotos);
+      t.setAttribute("aria-pressed", String(!!state.skipMusclePhotos));
+      document.getElementById("skipMusclePhotosState").textContent = state.skipMusclePhotos ? "On" : "Off";
+    }
+
     async function renderSheetPhotos(ex, list) {
       sheetUrls.forEach((u) => URL.revokeObjectURL(u));
       sheetUrls = [];
@@ -3877,7 +4178,7 @@
 
       const hero = document.getElementById("dHero");
       const refs = refImages(ex);
-      const real = partPhotosFor(ex.primaryHeads || []);
+      const real = state.skipMusclePhotos ? [] : partPhotosFor(ex.primaryHeads || []);
       const slides = [
         ...real.map((p) => ({ src: p.src, label: partPhotoLabel(p), real: true })),
         ...items.map((p) => ({ src: p.full, label: "" })),
@@ -4446,6 +4747,9 @@
       const id = t.dataset.id;
       switch (t.dataset.act) {
         case "toggle-group": toggleMuscleGroup(id); break;
+        case "toggle-low-mode": lowPrioMode = !lowPrioMode; renderMuscles(); break;
+        case "mark-low": setLowPriority(id, true); break;
+        case "mark-high": setLowPriority(id, false); break;
         case "pin":
           togglePin(id); renderLibrary();
           if (state.view === "part") renderPart();
@@ -4496,7 +4800,7 @@
             const res = await fetch("./api/airdrop-video", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: id }) });
             const d = await res.json().catch(() => ({}));
             if (!res.ok || !d.ok) throw new Error(d.error || "Could not open AirDrop");
-            showToast("Opening AirDrop…");
+            showToast(d.panel ? "AirDrop opened with the video attached — pick your device" : "Drag the selected file from Finder onto your device");
           } catch (err) { showToast(err.message); }
           break;
         }
@@ -4551,10 +4855,10 @@
         case "page-back": closeOverlay("page"); break;
         case "lib-group": state.libGroup = id; saveState(); renderLibrary(); break;
         case "jump-group":
-          state.selectedGroups = [id];
+          state.selectedGroups = [id]; setCountToAll();
           computeSyncedWorkout(); renderAll(); switchView("today"); break;
         case "jump-arms":
-          state.selectedGroups = ["biceps", "triceps"]; state.targetCount = Math.max(4, state.targetCount);
+          state.selectedGroups = ["biceps", "triceps"]; setCountToAll();
           computeSyncedWorkout(); renderAll(); switchView("today"); break;
         case "explore":
           state.exploreGroup = id || null; state.exploreHead = null; saveState(); renderMuscles(); window.scrollTo(0, 0); break;
@@ -4574,8 +4878,7 @@
           if (!primary || !id || primary === id) break;
           state.selectedGroups = [primary, id];
           state.orderMode = "grouped";
-          const needed = (getGroupObj(primary)?.heads.length || 3) + (getGroupObj(id)?.heads.length || 3);
-          state.targetCount = Math.min(10, Math.max(state.targetCount, needed));
+          setCountToAll();
           mergeOpen = false;
           computeSyncedWorkout(); renderAll();
           showToast(`Merged ${getGroupObj(primary)?.name} + ${getGroupObj(id)?.name}`);
@@ -4585,7 +4888,7 @@
           if (state.selectedGroups.length > 1) {
             state.selectedGroups = [state.selectedGroups[0]];
             state.orderMode = "smart";
-            state.targetCount = Math.max(3, getGroupObj(state.selectedGroups[0])?.heads.length || 3);
+            setCountToAll();
             computeSyncedWorkout(); renderAll();
             showToast(`Back to ${getGroupObj(state.selectedGroups[0])?.name} only`);
           }
@@ -4595,7 +4898,7 @@
           state.selectedGroups = [id];
           state.orderMode = "smart";
           mergeOpen = false;
-          state.targetCount = Math.max(3, getGroupObj(id)?.heads.length || 3);
+          setCountToAll();
           computeSyncedWorkout(); renderAll(); switchView("today");
           showToast(`Today set to ${getGroupObj(id)?.name}`); break;
         case "add-photo": document.getElementById("photoInput").click(); break;
@@ -4618,6 +4921,7 @@
     });
     document.addEventListener("keydown", (e) => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open][role=button]")) { e.preventDefault(); openExerciseModal(e.target.dataset.open); }
+      else if ((e.key === "Enter" || e.key === " ") && e.target.matches(".prio-row[data-act][role=button]")) { e.preventDefault(); e.target.click(); }
       if (e.key === "Escape") {
         if (document.getElementById("lightbox").classList.contains("open")) closeOverlay("lightbox");
         else if (document.getElementById("detailModal").classList.contains("open")) closeOverlay("sheet");
@@ -5020,6 +5324,7 @@
       // Drop ids that no longer exist (e.g. after a reset)
       state.workoutIds = (state.workoutIds || []).filter((x) => getExerciseById(x));
       state.pinnedIds = (state.pinnedIds || []).filter((x) => getExerciseById(x));
+      state.lowPriorityIds = (state.lowPriorityIds || []).filter((x) => getExerciseById(x));
       checkNewDayReset();
       if (!state.workoutIds.length && state.selectedGroups.length) computeSyncedWorkout();
       document.addEventListener("visibilitychange", () => {
@@ -5032,13 +5337,18 @@
         if (state.targetCount > 1) { state.targetCount--; computeSyncedWorkout(); renderBuilder(); }
       });
       document.getElementById("countInc").addEventListener("click", () => {
-        if (state.targetCount < 12) { state.targetCount++; computeSyncedWorkout(); renderBuilder(); }
+        if (state.targetCount < maxCountFor()) { state.targetCount++; computeSyncedWorkout(); renderBuilder(); }
       });
       document.getElementById("equipSelect").addEventListener("change", (e) => {
-        state.equipment = e.target.value; computeSyncedWorkout(); renderBuilder();
+        state.equipment = e.target.value; setCountToAll(); computeSyncedWorkout(); renderBuilder();
       });
       document.getElementById("btnLowGlute").addEventListener("click", () => {
-        state.lowGluteGuard = !state.lowGluteGuard; computeSyncedWorkout(); renderBuilder();
+        state.lowGluteGuard = !state.lowGluteGuard; setCountToAll(); computeSyncedWorkout(); renderBuilder();
+      });
+      document.getElementById("btnSkipMusclePhotos").addEventListener("click", () => {
+        state.skipMusclePhotos = !state.skipMusclePhotos; saveState(); syncSkipPhotosTile();
+        if (currentModalExId) { const ex = getExerciseById(currentModalExId); ImageStore.get(ex.id).then((l) => { if (currentModalExId === ex.id) renderSheetPhotos(ex, l || []); }); }
+        showToast(state.skipMusclePhotos ? "Exercises now open on Start / End photos" : "Muscle-diagram slides are back");
       });
       document.getElementById("btnNoMachines").addEventListener("click", () => {
         state.noMachines = !state.noMachines; saveState(); renderAll();
