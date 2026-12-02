@@ -3142,27 +3142,37 @@
       const glutesWanted = groups.includes("glutes");
       const equipFilter = state.equipment;
 
-      // Candidate pool
+      // Candidate pool: prefer exercises whose primary group is selected; fall back to secondary groups only if needed
       let pool = db.exercises.filter((ex) => {
-        const hitsSelectedGroup = groups.includes(ex.group) || (ex.groups || []).some((g) => groups.includes(g));
-        if (!hitsSelectedGroup) return false;
+        if (!groups.includes(ex.group)) return false;
         if (equipFilter !== "all" && ex.equipment !== equipFilter) return false;
         if (state.lowGluteGuard && !glutesWanted && ex.gluteLoad >= 30) return false;
         return true;
       });
+      if (pool.length < state.targetCount) {
+        const extra = db.exercises.filter((ex) => {
+          if (groups.includes(ex.group)) return false;
+          if (!(ex.groups || []).some((g) => groups.includes(g))) return false;
+          if (equipFilter !== "all" && ex.equipment !== equipFilter) return false;
+          if (state.lowGluteGuard && !glutesWanted && ex.gluteLoad >= 30) return false;
+          return true;
+        });
+        pool = pool.concat(extra);
+      }
 
       // Fallback if Low-Glute or Equipment filter was too strict
       if (pool.length === 0) {
-        pool = db.exercises.filter((ex) => groups.includes(ex.group) || (ex.groups || []).some((g) => groups.includes(g)));
+        pool = db.exercises.filter((ex) => groups.includes(ex.group));
+        if (!pool.length) pool = db.exercises.filter((ex) => (ex.groups || []).some((g) => groups.includes(g)));
       }
 
       const chosen = [];
       const chosenIds = new Set();
 
-      // 1. Respect Pinned exercises that belong to selected groups
+      // 1. Respect Pinned exercises whose PRIMARY group is in the selected muscles
       state.pinnedIds.forEach((pid) => {
         const ex = getExerciseById(pid);
-        if (ex && pool.some((p) => p.id === pid) && chosen.length < state.targetCount) {
+        if (ex && groups.includes(ex.group) && pool.some((p) => p.id === pid) && chosen.length < state.targetCount) {
           chosen.push(ex);
           chosenIds.add(pid);
         }

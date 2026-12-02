@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ironsync-offline-v12';
+const CACHE_NAME = 'ironsync-offline-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
