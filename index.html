@@ -261,6 +261,124 @@
     .prio-tag { font-size: 11px; font-weight: 750; padding: 4px 8px; border-radius: 999px; background: rgba(47,203,113,.15); color: var(--ok); }
     .prio-pick { font-size: 11px; font-weight: 750; color: var(--gc, var(--accent)); white-space: nowrap; }
 
+    /* ---------- Step-by-step guide ---------- */
+    .howto { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .howto .setup-item { background: var(--surface); }
+    .howto-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .howto-h h4 { font-size: 15px; font-weight: 750; margin: 0; }
+    .lang-tog { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+    .lang-tog span { padding: 5px 10px; border-radius: 999px; color: var(--muted); }
+    .lang-tog span.on { background: var(--accent); color: #fff; }
+    .rep-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .rep-steps li { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .rep-steps li.pos { border-left: 3px solid var(--gc, var(--accent)); }
+    .rs-n { width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--surface-3); font-family: var(--mono); }
+    .rs-body { flex: 1; min-width: 0; }
+    .rs-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rs-top b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .rs-sec { font-family: var(--mono); font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--gs, rgba(255,255,255,.08)); color: var(--text); white-space: nowrap; }
+    .rs-sec.zero { opacity: .55; }
+    .rs-t { font-size: 14.5px; font-weight: 650; margin-top: 3px; line-height: 1.35; }
+    .rs-s { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .rep-total { font-size: 13px; margin-top: 10px; color: var(--text); }
+    .avoid-list { display: flex; gap: 10px; margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--warn-soft); color: var(--text); font-size: 13.5px; }
+    .avoid-list > .i { color: var(--warn); flex-shrink: 0; }
+    .avoid-list ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* ---------- Start / Finish on Today cards ---------- */
+    .xc-track { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); }
+    .xc-track button { min-height: 42px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 700; }
+    .xc-track .tk-main { flex: 1.4; background: var(--gc, var(--accent)); color: #fff; }
+    .xc-track .tk-main .i { fill: currentColor; }
+    .xc-track .tk-ghost { flex: 1; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+    .xc-track.running { background: color-mix(in srgb, var(--gc, var(--accent)) 10%, transparent); align-items: center; }
+    .xc-track .tm { flex: 1; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 22px; font-weight: 800; }
+    .xc-track.running .tk-main { flex: 0 0 auto; padding: 0 18px; background: var(--ok); }
+    .xc-track.running .tk-ghost { flex: 0 0 auto; padding: 0 12px; }
+    .rec { width: 10px; height: 10px; border-radius: 50%; background: #FF4D4D; animation: recPulse 1.2s ease-in-out infinite; flex-shrink: 0; }
+    @keyframes recPulse { 50% { opacity: .3; } }
+    body.setup-off #workoutList .xc-track { padding: 12px 18px 16px; border-top: 0; }
+    body.setup-off #workoutList .xc-track button { min-height: 48px; font-size: 15px; }
+    .tp-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+    .tp-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .tp-top span { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13px; }
+    .tp-bar { height: 8px; border-radius: 999px; background: var(--surface-3); margin-top: 8px; overflow: hidden; }
+    .tp-bar i { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .4s var(--ease); }
+    .tp-heads { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .tp-heads b { color: var(--text); font-weight: 650; }
+    .tp-active { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13.5px; }
+    .tp-active b { font-family: var(--mono); margin-left: auto; }
+    .done-card { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 12px; }
+    .done-card summary { display: flex; justify-content: space-between; align-items: center; padding: 10px 2px; cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; }
+    .done-card summary::-webkit-details-marker { display: none; }
+    .done-card summary > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); }
+    .done-row { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-top: 1px solid var(--line); }
+    .done-row .gdot { width: 9px; height: 9px; border-radius: 50%; background: var(--gc); flex-shrink: 0; }
+    .dr-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .dr-txt b { font-size: 14px; font-weight: 650; }
+    .dr-txt small { font-size: 12px; color: var(--muted); }
+    .dr-t { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
+    .empty.all-done { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+
+    /* ---------- Progress page ---------- */
+    .prog-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+    .seg button { padding: 8px 16px; border-radius: 9px; font-weight: 700; font-size: 14px; color: var(--muted); }
+    .seg button.on { background: var(--accent); color: #fff; }
+    .prog-nav { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .prog-nav .icon-btn { width: 36px; height: 36px; }
+    .prog-nav .icon-btn:disabled { opacity: .35; }
+    .prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pstat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+    .pstat b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pstat span { font-size: 12px; color: var(--muted); }
+    .prog-grid { display: grid; gap: 14px; }
+    .heat-legend .hl { background: var(--accent); }
+    .heat-legend .hl1 { opacity: .32; }
+    .lag-list { display: flex; flex-direction: column; }
+    .lag-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .lag-row:first-child { border-top: 0; }
+    .lag-row .gdot, .mus-h .gdot { width: 10px; height: 10px; border-radius: 50%; background: var(--gc); flex-shrink: 0; }
+    .lr-txt { flex: 1; min-width: 0; }
+    .lr-txt b { font-size: 14.5px; }
+    .lr-txt small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+    .cal-wd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; font-size: 11px; color: var(--dim); text-align: center; margin-bottom: 4px; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-c { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; border-radius: 10px; background: var(--surface-2); border: 1px solid transparent; min-height: 52px; }
+    .cal.week .cal-c { min-height: 70px; }
+    .cal-c small { font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; }
+    .cal-c b { font-size: 14px; font-variant-numeric: tabular-nums; }
+    .cal-c.empty { background: transparent; }
+    .cal-c.has { background: var(--surface-3); }
+    .cal-c.today b { color: var(--accent); }
+    .cal-c.sel { border-color: var(--accent); }
+    .cal-c.future { opacity: .4; }
+    .cal-dots { display: flex; gap: 3px; min-height: 7px; }
+    .cal-dots i { width: 7px; height: 7px; border-radius: 50%; }
+    .day-detail { margin-top: 12px; }
+    .day-h { display: flex; flex-direction: column; gap: 2px; padding-bottom: 6px; font-size: 14px; }
+    .day-h .muted { font-size: 12.5px; }
+    .mus-list { display: flex; flex-direction: column; }
+    .mus-row { padding: 10px 0; border-top: 1px solid var(--line); }
+    .mus-row:first-child { border-top: 0; }
+    .mus-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mus-h b { font-size: 14.5px; }
+    .mus-meta { font-size: 12.5px; color: var(--muted); flex: 1; }
+    .mus-heads { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; padding-left: 18px; }
+    .mh { font-size: 12.5px; padding: 4px 9px; border-radius: 999px; background: var(--gs); }
+    .mh b { font-family: var(--mono); margin-left: 3px; }
+    .mh small { color: var(--muted); margin-left: 3px; }
+    .mh.zero { background: var(--warn-soft); color: var(--warn); }
+    .report-ready { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; padding: 12px; border-radius: 14px; background: var(--surface-2); }
+    .report-ready img { width: 96px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); flex-shrink: 0; }
+    .report-ready small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .lib-link { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; }
+    .lib-link .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); flex-shrink: 0; }
+    .lib-link > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+    .lib-link small { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    @media (min-width: 900px) { .prog-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 420px) { .prog-stats { grid-template-columns: repeat(2, 1fr); } }
+
     /* ---------- Coverage ---------- */
     .cov-top { display: flex; align-items: center; gap: 14px; }
     .ring { width: 58px; height: 58px; flex-shrink: 0; position: relative; }
@@ -806,6 +924,8 @@
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -834,7 +954,7 @@
       <nav class="desk-nav" aria-label="Sections">
         <button data-view="today" class="active">Today</button>
         <button data-view="muscles">Muscles</button>
-        <button data-view="library">Library</button>
+        <button data-view="progress">Progress</button>
         <button data-view="more">More</button>
       </nav>
       <button class="setup-tog no-print" id="btnSetup" aria-pressed="true" aria-label="Show workout setup controls"><span class="toggle" id="setupSwitch"></span><span>Setup</span></button>
@@ -915,7 +1035,9 @@
             <span class="part sec"><span class="part-ico">◐</span>Assists</span>
             <span class="part miss"><span class="part-ico">○</span><s>Not hit</s></span>
           </div>
+          <div id="todayProgress" class="no-print"></div>
           <div id="workoutList" class="xlist"></div>
+          <div id="doneList" class="no-print"></div>
         </div>
       </div>
     </section>
@@ -923,6 +1045,11 @@
     <!-- ================= MUSCLES ================= -->
     <section id="view-muscles" class="view" aria-label="Muscle explorer">
       <div id="musclesRoot"></div>
+    </section>
+
+    <!-- ================= PROGRESS ================= -->
+    <section id="view-progress" class="view" aria-label="Progress">
+      <div id="progressRoot"></div>
     </section>
 
     <!-- ================= LIBRARY ================= -->
@@ -960,8 +1087,17 @@
     <!-- ================= MORE ================= -->
     <section id="view-more" class="view" aria-label="Settings and data">
       <div class="stack">
+        <button class="card lib-link" data-view="library">
+          <span class="ico"><svg class="i"><use href="#i-lib"/></svg></span>
+          <span><b>Browse all exercises</b><small>The full Library — search, filter by muscle, pin and add to today</small></span>
+          <svg class="i"><use href="#i-chev"/></svg>
+        </button>
         <div class="card">
           <div class="card-h"><h2>Display</h2></div>
+          <button class="set-tile wide" id="btnUrduSteps" aria-pressed="false" style="width:100%;margin-bottom:8px;">
+            <span class="k">Instructions in Roman Urdu<br><small style="font-weight:500;">Har exercise: jism ki position, har qadam ke seconds, aur ehtiyaat</small></span>
+            <span class="v"><span class="toggle"></span><span id="urduStepsState">Off</span></span>
+          </button>
           <button class="set-tile wide" id="btnSkipMusclePhotos" aria-pressed="false" style="width:100%;">
             <span class="k">Start / End photos only<br><small style="font-weight:500;">Skip the muscle-diagram slides when opening any exercise</small></span>
             <span class="v"><span class="toggle"></span><span id="skipMusclePhotosState">Off</span></span>
@@ -1066,7 +1202,7 @@
   <nav class="tabbar" aria-label="Sections">
     <button class="tab active" data-view="today"><svg class="i"><use href="#i-today"/></svg><span>Today</span><span class="pip" id="todayPip"></span></button>
     <button class="tab" data-view="muscles"><svg class="i"><use href="#i-body"/></svg><span>Muscles</span></button>
-    <button class="tab" data-view="library"><svg class="i"><use href="#i-lib"/></svg><span>Library</span></button>
+    <button class="tab" data-view="progress"><svg class="i"><use href="#i-chart"/></svg><span>Progress</span></button>
     <button class="tab" data-view="more"><svg class="i"><use href="#i-more"/></svg><span>More</span></button>
   </nav>
 
@@ -2490,7 +2626,7 @@
           rom: "Shoulders depressed to shoulders up by the ears",
           setsReps: "3 × 10–15",
           rest: "60s",
-          tempo: "1-2-1-0",
+          tempo: "1-0-1-2",
           cues: [
             "Lift the shoulders straight up toward the ears—don't roll them.",
             "Hold the top for 2 seconds.",
@@ -2514,7 +2650,7 @@
           rom: "Arms, chest and legs lifted off the floor",
           setsReps: "3 × 10–15 (2s hold)",
           rest: "45s",
-          tempo: "1-2-1-0",
+          tempo: "1-0-1-2",
           cues: [
             "Lie face-down with arms stretched overhead.",
             "Lift arms, chest and legs together a few inches off the floor.",
@@ -3378,7 +3514,7 @@
           rom: "Hips on floor to full lockout",
           setsReps: "3 × 10–15",
           rest: "75s",
-          tempo: "2-2-1-0",
+          tempo: "2-0-1-2",
           cues: [
             "Roll the bar over your hips (use a pad).",
             "Drive through the heels and squeeze the glutes to lift the hips.",
@@ -3402,7 +3538,7 @@
           rom: "Hips on floor to full lockout",
           setsReps: "3 × 12–15 each leg",
           rest: "60s",
-          tempo: "2-2-1-0",
+          tempo: "2-0-1-2",
           cues: [
             "Plant one foot and raise the other leg.",
             "Drive through the planted heel and lift the hips level.",
@@ -3967,7 +4103,10 @@
       exploreGroup: null,
       exploreHead: null,
       noMachines: false,
-      skipMusclePhotos: false // true = exercise sheet opens straight on Start/End photos (no muscle-diagram slides)
+      skipMusclePhotos: false, // true = exercise sheet opens straight on Start/End photos (no muscle-diagram slides)
+      urduSteps: false, // step-by-step instructions in Roman Urdu
+      active: null, // running exercise timer { exId, startedAt }
+      progRange: "week", progOffset: 0, progDay: null, reportEmail: ""
     };
     let mergeOpen = false;
     let pickMuscleMode = false;
@@ -3980,6 +4119,7 @@
     function checkNewDayReset() {
       const today = todayStr();
       if (state.workoutDate && state.workoutDate !== today) {
+        if (state.active) state.active = null;
         state.workoutIds = [];
         state.selectedGroups = [];
         state.workoutDate = today;
@@ -4885,8 +5025,527 @@
           </div>
           <div class="xc-parts">${partsHtml}${otherHtml}</div>
           ${altLine}
+          ${opts.mode === "today" ? trackRowHtml(ex) : ""}
           ${actions}
         </article>`;
+    }
+
+    const UR_STEPS = {"incline-db-curl":["s","Bench ko 45–60° par set karein aur kamar bench se laga kar baithein. Baazu seedhe neeche latkein, kohniyan kandhon se thora peeche rahein.","Baazu bilkul seedhe neeche latke hue — bicep ka lamba hissa (long head) poora khincha hua","Dumbbell kandhe ki taraf, hatheli upar ki taraf mudi hui","Sirf kohni mod kar dumbbell upar layein","Aahista aahista dumbbell neeche layein jab tak baazu poora seedha na ho jaye",["Kohni ko aage na laayein — upper arm hilna nahi chahiye.","Neeche har rep mein poora stretch mehsoos karein."],["Kandhe aage roll kar ke wazan na uthayein.","Jhatka de kar dumbbell upar na phenkein.","Neeche kohni ko lock kar ke jhatka na dein."]],"preacher-curl":["s","Preacher bench ki gaddi baghal (armpit) ke bilkul neeche rakhein. Baazu ka peechla hissa gaddi par chipka rahe.","Baazu taqreeban seedha — lekin kohni poori lock na ho","Bar kandhon ke saamne, bicep poori tarah sikra hua","Bar ko kandhon ki taraf curl karein","Bar ko aahista neeche layein, taqreeban seedha hone tak",["Upar 1 second zor se squeeze karein.","Kalai seedhi rakhein, peeche na mudein."],["Neeche kohni ko jhatke se poora lock na karein — joint par zor aata hai.","Kandhe utha kar bar na kheenchein.","Gaddi se baazu na uthayein."]],"hammer-curl":["s","Seedhe khare hon, ghutne halke se naram. Dumbbell ko hatheliyan andar ki taraf (angootha upar) pakrein, kohniyan pasliyon se lagi hon.","Baazu side par seedhe latke hue, angootha aage ki taraf","Dumbbell seene ke upar wale hisse tak, angootha upar","Angootha upar rakhte hue dumbbell upar layein","Dumbbell aahista side par wapas layein",["Kalai ko ghumayein nahi — angootha poore rep mein upar rahe.","Upar halka sa squeeze karein."],["Kamar hila kar ya jhool kar wazan na uthayein.","Kohniyan pasliyon se door na karein."]],"bayesian-cable-curl":["s","Cable ko neeche set karein aur machine ki taraf peeth kar ke ek qadam aage khare hon. Baazu kooliha (hip) ke peeche khincha hua ho.","Baazu hip ke peeche, bicep gehra khincha hua","Haath kandhe ke paas, bicep poora sikra hua","Kohni ko jagah par rakh kar handle kandhe ki taraf curl karein","Aahista wapas peeche le jayein jab tak gehra stretch na aaye",["Ek pair aage, ek peeche — balance ke liye.","Upar 1 second rukein."],["Kohni ko aage na laayein.","Kandhe ko aage roll na karein."]],"concentration-curl":["s","Bench ke kinare baithein, taangein khuli. Kohni ko andar wali ran (thigh) par tikayein, baazu seedha neeche latke.","Baazu seedha neeche latka hua","Dumbbell ulte kandhe ki taraf, chhoti ungli upar ki taraf ghoomi hui","Dumbbell ko curl karte hue chhoti ungli upar ghumayein","Aahista seedha neeche layein",["Upar 1 second poora squeeze karein — peak bicep ke liye best.","Doosra haath ghutne par rakh kar jism sambhalein."],["Kohni ran se na uthayein.","Kamar jhuka kar ya kandha utha kar wazan na kheenchein."]],"reverse-ez-curl":["s","Seedhe khare hon. EZ bar ko upar se (hatheliyan neeche ki taraf) kandhon ki chaurai par pakrein, kohniyan pasliyon se lagi.","Baazu seedhe neeche, bar ranon ke saamne","Bar seene ke saamne, kohni taqreeban 90–110° mudi","Kalai seedhi rakh kar bar upar curl karein","Bar aahista ranon tak wapas layein",["Halka wazan rakhein — forearm aur brachialis jaldi thakte hain.","Upar 1 second rukein."],["Kalai ko neeche na latkne dein.","Kamar se jhool na lein."]],"spider-curl":["s","Incline bench par pet ke bal (seena bench par) letein. Baazu bilkul seedhe zameen ki taraf latkein.","Baazu zameen ki taraf seedhe latke hue","Bar/dumbbell kandhon ke paas, bicep poora sikra hua","Sirf kohni mod kar wazan upar layein","Aahista seedha neeche layein",["Upar 1 second zor se squeeze karein.","Upper arm bilkul seedha zameen ki taraf rahe."],["Kohniyan aage peeche na hilayein.","Seena bench se na uthayein."]],"cable-overhead-curl":["s","Do upar wali pulleys ke beech khare hon. Baazu side par kandhon ki oonchai par seedhe phailayein (T jaisa).","Baazu kandhon ki seedh mein bilkul seedhe","Haath kaanon ke paas, double-bicep pose","Kohniyan wahin rakh kar haath kaanon ki taraf curl karein","Aahista baazu wapas seedhe karein",["Kohniyan kandhon ki oonchai par hi rahein.","Pump ke liye aakhri exercise rakhein."],["Thakan mein kohniyan neeche na girne dein.","Kamar peeche na jhukayein."]],"barbell-curl":["s","Seedhe khare hon, pair kandhon ki chaurai par. Bar ko neeche se (hatheliyan upar) kandhon ki chaurai par pakrein, kohniyan pasliyon se lagi.","Baazu seedhe, bar ranon ke saamne","Bar seene ke upar wale hisse ke saamne","Kohniyan wahin rakh kar bar upar curl karein","2 second mein bar aahista neeche layein",["Pet aur kooliha tight rakhein taake jism na jhoole.","Upar 1 second squeeze karein."],["Kamar peeche jhuka kar bar na uthayein — lower back zakhmi ho sakti hai.","Bar ko neeche girne na dein, control rakhein."]],"ez-bar-curl":["s","Seedhe khare hon. EZ bar ki andar wali tirchi grip pakrein, kohniyan jism ke saath.","Baazu seedhe, bar ranon ke saamne","Bar seene ke saamne, bicep sikra hua","Bar ko curl karte hue upar layein","Aahista bar wapas ranon tak layein",["Tirchi grip kalai par kam zor dalti hai.","Upar kohniyan thori si aage aa sakti hain, zyada nahi."],["Kohniyan bohot aage le ja kar kandhon se wazan na uthayein.","Bar ko neeche girne na dein."]],"db-alternating-curl":["s","Seedhe khare hon, dumbbell side par, hatheliyan andar ki taraf.","Baazu side par seedhe latke hue","Dumbbell kandhe ki oonchai par, chhoti ungli upar ghoomi hui","Curl karte hue hatheli upar ghumayein (pehle angootha aage, phir chhoti ungli upar)","Aahista neeche layein aur hatheli wapas andar ghumayein",["Ek baazu ka rep poora karein, phir doosra.","Upper arm bilkul na hile."],["Jism ko ghuma kar (twist) wazan na uthayein.","Tez tez reps na karein."]],"drag-curl":["s","Seedhe khare hon, bar ko kandhon ki chaurai par neeche se pakrein.","Bar ranon ke saamne, baazu seedhe","Bar seene ke neeche wale hisse tak, kohniyan peeche","Kohniyan peeche kheenchte hue bar ko jism se ragarte hue upar layein","Usi raaste se bar aahista neeche layein",["Bar jism se chipka rahe.","Upar long head ka squeeze mehsoos karein."],["Kandhe upar na uchkayein (shrug na karein).","Bar ko jism se door na jaane dein."]],"zottman-curl":["s","Seedhe khare hon, dumbbell side par, hatheliyan aage ki taraf (upar).","Baazu side par seedhe","Dumbbell kandhe ke paas — yahan hatheli neeche ki taraf ghuma dein","Hatheli upar rakh kar dumbbell curl karein, upar ja kar hatheli neeche ghumayein","Hatheli neeche rakhte hue 3 second mein aahista neeche layein, neeche ja kar wapas ghumayein",["Neeche aane wala slow hissa hi asal kaam hai — jaldi na karein.","Forearm bhi mazboot hote hain."],["Bhaari wazan na lein — neeche aate waqt control na rahe to kalai zakhmi ho sakti hai.","Jhool kar na uthayein."]],"close-grip-chin-up":["s","Pull-up bar ko neeche se (hatheliyan apni taraf) kandhon ki chaurai ya us se kam par pakrein.","Bar se latke hue, baazu bilkul seedhe","Thoddi (chin) bar ke upar","Haathon ko kandhon ki taraf laane ka soch kar jism upar kheenchein","Aahista neeche aayein jab tak baazu bilkul seedhe na ho jayein",["Upar biceps ko squeeze karein.","Har rep mein poora neeche aayein."],["Taangein jhula kar (kipping) upar na jayein.","Aadhe reps na karein."]],"barbell-21s":["s","Seedhe khare hon, bar kandhon ki chaurai par neeche se pakrein, kohniyan jism se lagi.","Bar ranon ke saamne, baazu seedhe","Bar seene ke saamne","Pehle 7 reps: neeche se aadhe tak. Phir 7: aadhe se upar tak. Phir 7: poore","Har hisse mein bar control se wapas layein",["Apne normal wazan ka taqreeban 60% lein.","21 reps bina ruke karein."],["Aakhri 7 reps mein jhool na lein.","Bhaari wazan na lein."]],"lying-db-curl":["s","Oonchi flat bench par kamar ke bal letein. Baazu bench se neeche zameen ki taraf latkne dein.","Baazu jism ke peeche latke hue — bicep ka gehra stretch","Dumbbell kandhon ke paas, poora curl","Upper arm zameen ki taraf rakh kar dumbbell curl karein","3 second mein aahista neeche layein",["Neeche gehra stretch mehsoos karein — long head ke liye best.","Halka wazan rakhein."],["Kohniyan aage na laayein.","Neeche jhatka na dein — kandhe par zor aata hai."]],"overhead-cable-tricep-ext":["q","Cable ki taraf peeth kar ke khare hon, rope sar ke peeche. Kohniyan sar ke paas aur upar ki taraf.","Rope sar ke peeche, kohni gehri mudi hui","Baazu upar seedhe lock","Kohniyan wahin rakh kar baazu seedhe karein","Aahista rope sar ke peeche le jayein",["Neeche long head ka gehra stretch mehsoos karein.","Pet tight rakhein."],["Kohniyan bahar ki taraf na phailayein.","Kamar mein kham (arch) na dalein."]],"cable-rope-pushdown":["q","Cable ke saamne seedhe khare hon, kohniyan pasliyon se chipki hon.","Forearm upar, kohni taqreeban 120° mudi","Baazu neeche bilkul seedhe lock","Rope ko neeche dabayein jab tak baazu seedha na ho","Aahista forearm wapas upar layein",["Neeche lock par 1 second rukein.","Rope ke sirey neeche bahar ki taraf kheenchein."],["Kohniyan aage peeche na hilayein.","Jism jhuka kar wazan na dabayein."]],"close-grip-bench":["q","Bench par letein, bar kandhon ki chaurai par pakrein. Kohniyan jism ke paas.","Bar seene ke neeche wale hisse par","Baazu upar seedhe lock","Bar ko seedha upar dhakelein","Bar aahista seene ke neeche wale hisse tak layein",["Kohniyan jism se 30–45° par rahein.","Kandhe bench par chipke rahein."],["Bar seene par uchhalein nahi.","Bohot tang grip na lein — kalai par zor aata hai."]],"ez-skull-crusher":["q","Incline bench par letein, EZ bar baazuon se upar seedha pakrein.","Bar sar ke upar wale hisse ke peeche, gehra stretch","Baazu upar seedhe","Sirf kohni seedhi kar ke bar wapas upar layein","Kohni mod kar bar aahista sar ke peeche layein",["Upper arm thora sar ki taraf jhuka rahe.","Har rep control se."],["Kohniyan bahar na phailayein.","Bhaari wazan se jaldi na karein — kohni ka dard ho sakta hai."]],"single-arm-reverse-pushdown":["q","Cable ke saamne khare hon, handle ko neeche se (hatheli upar) pakrein, kohni pasli se lagi.","Forearm upar, kohni mudi","Baazu neeche bilkul seedha","Handle neeche dabayein","Aahista upar layein",["Neeche 1 second rukein.","Halka wazan rakhein."],["Kohni ko jism se door na karein.","Kandha neeche na jhukayein."]],"db-overhead-tricep-ext":["q","Seedhe khare hon ya baithein. Ek dumbbell dono haathon se upar wali plate ke neeche pakrein, baazu sar ke upar.","Dumbbell sar ke peeche, kohni gehri mudi","Baazu sar ke upar seedhe lock","Kohniyan wahin rakh kar dumbbell upar dhakelein","3 second mein aahista sar ke peeche le jayein",["Kohniyan tang aur upar ki taraf rahein.","Neeche gehra stretch."],["Kohniyan bahar na phailayein.","Kamar mein kham na dalein — pet tight rakhein."]],"db-skull-crusher":["q","Flat bench par letein. Dumbbell hatheliyan andar ki taraf rakh kar upar seedhe pakrein.","Dumbbell sar ke dono taraf, kohni mudi","Baazu upar seedhe lock","Kohni seedhi kar ke upar layein","Kohni mod kar aahista sar ke paas layein",["Upper arm thora sar ki taraf jhuka rahe.","Upar 1 second lock karein."],["Kohniyan seene ke upar aage na aayein.","Dumbbell sar par na giraayein — halka wazan se shuru karein."]],"tricep-dips":["q","Dip bars pakar kar baazu seedhe kar ke upar jayein. Jism seedha khara, kohniyan peeche ki taraf.","Upper arm zameen ke barabar, kohni 90°","Baazu bilkul seedhe lock","Haathon se dhakel kar jism upar layein","Aahista neeche jayein jab tak upper arm zameen ke barabar na ho",["Jism jitna seedha, triceps par utna zyada kaam.","12 reps aasan hon to belt se wazan lagayein."],["90° se zyada neeche na jayein — kandhe par zor aata hai.","Kandhe aage roll na karein."]],"diamond-push-up":["q","Haath seene ke neeche paas paas rakhein (angoothe aur ungliyan diamond banayein). Jism ek seedhi line mein.","Seena haathon ke paas","Baazu seedhe lock","Haathon se dhakel kar jism upar layein","Kohniyan pasliyon se laga kar aahista neeche jayein",["Upar triceps squeeze karein.","Mushkil karni ho to pair bench par rakhein."],["Kooliha (hips) neeche na latkayein.","Kohniyan bahar na phailayein."]],"jm-press":["q","Bench par letein, bar kandhon se thori tang grip par pakrein.","Bar thoddi (chin) ke thora upar, kohniyan aage","Baazu upar seedhe lock","Bar ko dhakel kar seedha upar layein","Kohniyan aage le ja kar bar aahista thoddi ki taraf layein",["Close-grip bench aur skull crusher ka mix hai — teeno heads par bhaari kaam.","Wazan aahista aahista barhayein."],["Shuru mein bhaari wazan na lein — kohni zakhmi ho sakti hai.","Bar gardan par na giraayein — spotter rakhein."]],"tate-press":["q","Flat bench par letein, dumbbell seene ke upar, hatheliyan pairon ki taraf.","Dumbbell ke sirey seene ko chhoote hue, kohniyan bahar","Baazu upar seedhe lock","Sirf kohniyan seedhi kar ke dumbbell upar layein","Kohniyan bahar ki taraf mod kar dumbbell seene tak layein",["Medial head ke liye best.","Har rep control se."],["Bhaari wazan se dumbbell seene par na uchhalein.","Kalai mod kar na karein."]],"db-kickback":["s","Jism 45° aage jhukayein (ek haath aur ghutna bench par). Upper arm jism ke saath zameen ke barabar.","Forearm 90° par neeche latka hua","Baazu peeche bilkul seedha","Sirf kohni seedhi kar ke dumbbell peeche le jayein","Aahista forearm wapas 90° par layein",["Upar 1–2 second zor se squeeze karein.","Halka wazan kaafi hai."],["Dumbbell ko jhula kar na uthayein.","Upper arm ko neeche na girne dein."]],"bench-dips":["q","Bench ke kinare par haath peeche rakhein, kamar bench ke paas. Taangein aage.","Kohni taqreeban 90° mudi","Baazu seedhe lock","Haathon se dhakel kar jism upar layein","Kohniyan peeche ki taraf mod kar aahista neeche jayein",["Mushkil karne ke liye taangein seedhi karein ya goad mein plate rakhein.","Kamar bench ke kareeb rahe."],["90° se neeche na jayein — kandhe ka agla hissa zakhmi ho sakta hai.","Kohniyan bahar na phailayein."]],"incline-db-press":["q","Bench 30° par set karein. Kandhe ke peeche wali haddiyan (shoulder blades) ikattha kar ke bench se laga dein.","Dumbbell seene ke upar wale hisse ke paas, gehra stretch","Dumbbell upar ek doosre ke kareeb","Dumbbell ko upar aur thora andar dhakelein","3 second mein aahista neeche layein",["Kohniyan 45° par rahein.","Neeche gehra stretch mehsoos karein."],["Bench zyada ooncha na karein — kandhon par kaam chala jata hai.","Dumbbell seene par na uchhalein."]],"flat-bb-bench-press":["q","Bench par letein, aankhein bar ke neeche. Shoulder blades ikatthe, pair zameen par mazboot.","Bar seene ke beech/neeche wale hisse par","Baazu upar seedhe lock","Bar ko seedha upar dhakelein","Control se bar seene tak layein",["Kohniyan 45° par, 90° par nahi.","Pair zameen par dabaayein."],["Bar seene par uchhalein nahi.","Kooliha bench se na uthayein.","Bhaari wazan par spotter rakhein."]],"weighted-chest-dip":["q","Dip bars par upar jayein, jism thora aage jhukayein, kohniyan thori bahar.","Kandhe kohniyon se neeche, seene ka stretch","Baazu taqreeban seedhe","Jism aage jhuka rakh kar upar dhakelein","Aahista neeche jayein",["Aage jhukna seene par kaam dalta hai.","Upar poora lock na karein — seene par tension rahe."],["Bohot gehra na jayein agar kandhe mein dard ho.","Neeche jhatka na dein."]],"cable-chest-fly":["q","Do pulleys ke beech khare hon, ek pair aage. Kohniyan halki si mudi aur fixed.","Baazu side par phaile hue, seene ka stretch","Haath seene ke saamne milte hue","Seena squeeze kar ke haath saamne milayein","Aahista baazu wapas phailayein",["Kohni ka mod poore set mein same rahe.","Saamne 1 second squeeze."],["Kohniyan zyada mod kar press na banayein.","Kandhe aage roll na karein."]],"pec-deck-fly":["q","Machine par seedhe baithein, handles kandhon ki oonchai par.","Baazu peeche, seena khula","Handles saamne milte hue","Seena squeeze kar ke handles saamne layein","Aahista wapas peeche layein",["Saamne 1 second rukein.","Kamar seat se lagi rahe."],["Bohot peeche le ja kar kandhe par zor na dalein.","Jhatke se na karein."]],"low-to-high-cable-fly":["s","Pulleys neeche set karein, beech mein khare hon, kohniyan halki mudi.","Baazu neeche aur side par phaile hue","Haath thoddi ki oonchai par milte hue","Haathon ko neeche se upar aur andar layein","Aahista wapas neeche phailayein",["Upar seene ka upar wala hissa squeeze karein.","Halka wazan, saaf form."],["Kandhon se wazan na uthayein.","Kamar peeche na jhukayein."]],"flat-db-press":["q","Flat bench par letein, shoulder blades ikatthe kar ke bench se dabayein. Pair zameen par.","Dumbbell seene ki oonchai par, gehra stretch","Dumbbell upar seene ke saamne, taqreeban milte hue","Dumbbell ko upar aur thora andar dhakelein","3 second mein aahista seene tak layein",["Kohniyan 45° par.","Upar dumbbell takraayein nahi, bas kareeb layein."],["Kohniyan 90° par phaila kar kandhe zakhmi na karein.","Dumbbell jhatke se na giraayein."]],"incline-bb-press":["q","Bench 30° par, bar kandhon se thora chaura pakrein, shoulder blades ikatthe.","Bar seene ke upar wale hisse par (collarbone ke neeche)","Baazu upar seedhe lock","Bar ko upar aur thora peeche kandhon ke upar dhakelein","Aahista bar seene ke upar wale hisse tak layein",["30° kaafi hai — zyada ooncha kandhe ka press ban jata hai.","Pair zameen par mazboot."],["Bar seene par uchhalein nahi.","Kooliha bench se na uthayein."]],"push-up":["q","Haath kandhon se thora chaure. Pet aur kooliha tight — jism sar se aedi tak ek seedhi line.","Seena zameen se ek mutthi upar","Baazu seedhe lock","Zameen ko dhakel kar jism upar layein","Aahista seena zameen ki taraf layein",["25 reps aasan hon to peeth par plate rakhein.","Kohniyan 45° par."],["Kooliha neeche na latkayein ya upar na uthayein.","Aadhe reps na karein."]],"db-fly":["q","Flat bench par letein, dumbbell seene ke upar, kohniyan halki mudi aur fixed.","Baazu side par khule, seene ka gehra stretch","Dumbbell seene ke upar milte hue","Seena squeeze kar ke dumbbell upar milayein (jaise darakht ko gale lagana)","Aahista baazu side par kholein",["Kohni ka mod same rahe.","Upar 1 second squeeze."],["Neeche aate hue kohniyan zyada na modein — press ban jata hai.","Bohot gehra na le jayein agar kandhe mein dard ho."]],"incline-db-fly":["q","Bench 30° par, dumbbell seene ke upar, kohniyan halki mudi.","Baazu khule, seene ka upar wala hissa khincha hua","Dumbbell collarbone ke upar milte hue","Seena squeeze kar ke dumbbell upar milayein","Aahista baazu kholein",["Upper chest ke liye.","Halka wazan, saaf form."],["Bhaari wazan se kandhe par kaam na dalein.","Kamar mein kham na dalein."]],"decline-db-press":["q","Decline bench (15–30°) par pair achhi tarah phansa lein, phir dumbbell uthayein.","Dumbbell seene ke neeche wale hisse ke paas","Dumbbell upar lock","Dumbbell upar aur andar dhakelein","Aahista neeche layein",["15–30° kaafi hai.","Kohniyan 45° par."],["Pair phansaye baghair na karein — gir sakte hain.","Bohot ziada decline na karein."]],"decline-push-up":["q","Pair bench par, haath zameen par. Jism ek seedhi line mein.","Seena zameen ke paas","Baazu seedhe lock","Zameen dhakel kar upar aayein","Seene ka upar wala hissa haathon ke beech zameen ki taraf layein",["Pair jitne oonche, utna upper chest aur kandha.","Pet tight rakhein."],["Kooliha upar uthaa kar aasan na banayein.","Gardan neeche na latkayein."]],"wide-lat-pulldown":["s","Machine par baithein, ghutne gaddi ke neeche phansa lein. Bar ko kandhon se chaura pakrein, seena thora upar uthaa hua.","Baazu upar seedhe, lats poore khinche hue","Bar collarbone ke paas, kohniyan pasliyon ki taraf","Kohniyan neeche aur peeche kheench kar bar seene tak layein","Aahista bar upar le jayein jab tak lats poore na khinch jayein",["Haathon ko sirf hook samjhein — kohniyon se kheenchein.","Neeche 1 second squeeze."],["Jism peeche jhool kar wazan na kheenchein.","Bar gardan ke peeche na layein."]],"chest-supported-row":["s","Seena gaddi par tika kar baithein. Handles pakar kar baazu seedhe aage.","Baazu aage seedhe, shoulder blades khule","Kohniyan peeche, shoulder blades ikatthe","Kohniyan peeche kheench kar shoulder blades milayein","Aahista baazu aage seedhe karein",["Peeche 1 second squeeze karein.","Seena gaddi se na uthayein."],["Kandhe kaanon ki taraf na uchkayein.","Jhatke se na kheenchein."]],"single-arm-cable-lat-row":["s","Cable ke saamne baithein ya ghutnon ke bal, ek haath se handle pakrein.","Baazu aage aur thora andar ki taraf poora phaila hua","Kohni hip ke paas","Kohni ko hip ki taraf kheenchein","Aahista baazu aage phailayein",["Kohni hip par ruk jaye — us se peeche nahi.","Lat ka stretch mehsoos karein."],["Jism ghuma kar na kheenchein.","Bicep se na kheenchein."]],"pull-up":["s","Bar ko kandhon se thora chaura upar se (hatheliyan aage) pakrein.","Latke hue, baazu seedhe, kaan baazuon ke beech","Collarbone bar ke paas","Seena bar ki taraf kheenchein, kohniyan neeche","Aahista seedhe latakne tak neeche aayein",["Har rep poora neeche se.","Mushkil ho to band ya assisted machine use karein."],["Taangein jhula kar na uthein.","Aadhe reps na karein."]],"straight-arm-lat-pulldown":["s","Upar wali cable ke saamne khare hon, thora aage jhukein, baazu seedhe upar.","Baazu upar sar ki seedh mein","Haath ranon ke paas","Baazu seedhe rakh kar bar ranon tak layein","Aahista baazu wapas upar le jayein",["Kohniyan halki mudi aur fixed.","Neeche lats squeeze karein."],["Kohniyan mod kar pushdown na banayein.","Kamar se jhatka na dein."]],"db-shrug":["s","Incline bench par pet ke bal letein ya seedhe khare hon, dumbbell latke hue.","Kandhe poore neeche","Kandhe kaanon ki taraf poore upar","Kandhe seedhe upar kaanon ki taraf uthayein","Aahista kandhe poore neeche layein",["Upar 2 second rukein.","Kohniyan seedhi rahein."],["Kandhe gol gol ghumayein nahi.","Gardan aage na jhukayein."]],"back-extension":["q","45° bench par pair phansa kar letein, gaddi kooliha ki haddi ke neeche.","Jism neeche zameen ki taraf jhuka hua","Jism seedhi line mein","Kamar ke muscles se jism seedha upar layein","Aahista neeche jhukayein",["Upar 1 second rukein.","Haath seene par rakhein."],["Upar ja kar kamar peeche zyada na modein (hyperextension).","Jhatke se na uthein."]],"barbell-bent-over-row":["s","Ghutne halke mude, kamar seedhi, jism taqreeban 45° aage jhuka. Bar kandhon ki chaurai par.","Baazu neeche seedhe, bar pindliyon (shins) ke paas","Bar pet/neeche wali pasliyon tak","Kohniyan peeche kheench kar bar pet tak layein","Control se bar neeche layein",["Kamar ka shape poore set mein same rahe.","Upar 1 second squeeze."],["Kamar gol (round) na karein.","Jism utha kar wazan na kheenchein."]],"tbar-row-cable-seated":["s","Seated cable row par baithein, ghutne halke mude, kamar seedhi.","Baazu aage seedhe, kandhe aage khinche hue","Handle seene ke neeche wale hisse par","Kohniyan peeche kheench kar handle seene tak layein","Aahista baazu aage seedhe karein",["Peeche 1 second squeeze.","Seena upar rakhein."],["Bohot peeche jhool kar na kheenchein.","Kandhe na uchkayein."]],"one-arm-db-row":["s","Ek haath aur ek ghutna bench par, kamar seedhi. Doosre haath mein dumbbell latka hua.","Baazu neeche seedha latka hua — lat ka stretch","Dumbbell hip ke paas","Dumbbell ko hip ki taraf ek gol raaste mein kheenchein","Aahista seedha neeche layein",["Seene ki taraf nahi, hip ki taraf kheenchein.","Upar 1 second squeeze."],["Jism ghuma kar (twist) wazan na uthayein.","Bicep se jhatka na dein."]],"db-incline-row":["s","Incline bench (30–45°) par pet ke bal letein, dumbbell neeche latke hue.","Baazu neeche seedhe","Kohniyan jism se peeche, shoulder blades ikatthe","Kohniyan peeche kheenchein aur shoulder blades milayein","Aahista baazu neeche seedhe karein",["Upar 1 second rukein.","Lower back ko aaram milta hai."],["Seena bench se utha kar na kheenchein.","Kandhe na uchkayein."]],"inverted-row":["s","Squat rack mein bar kamar ki oonchai par lagayein, neeche let kar pakrein. Jism seedha jaise ulta plank.","Baazu seedhe, jism bar ke neeche latka","Seena bar ko chhoota hua","Seena bar tak kheenchein","Aahista baazu seedhe karein",["Shoulder blades upar squeeze karein.","Mushkil karne ke liye pair oonche rakhein."],["Kooliha neeche na latkayein.","Gardan aage na jhukayein."]],"barbell-deadlift":["s","Bar pair ke beech ke upar, pindliyan bar ko chhooti hon. Kamar seedhi, seena upar.","Bar zameen par, kooliha peeche, kamar seedhi","Seedhe khare, bar ranon ke saamne","Pet tight kar ke zameen ko pairon se dhakelein aur khare ho jayein","Kooliha peeche kar ke bar wapas zameen par rakhein",["Bar taangon se ragarta hua upar aaye.","Har rep se pehle saans le kar pet tight karein."],["Kamar gol (round) na karein — sab se khatarnak ghalti.","Bar ko jhatke se na uthayein.","Upar ja kar peeche na jhukein."]],"barbell-shrug":["s","Seedhe khare hon, bar kandhon ki chaurai par upar se pakrein.","Kandhe neeche","Kandhe kaanon ke paas upar","Kandhe seedhe upar uthayein","Aahista neeche layein",["Upar 2 second rukein.","Grip kamzor ho to straps use karein."],["Kohniyan na modein.","Kandhe gol na ghumayein."]],"superman":["s","Pet ke bal zameen par letein, baazu sar ke aage seedhe.","Jism zameen par seedha","Baazu, seena aur taangein zameen se upar","Baazu, seena aur taangein ek saath thora upar uthayein","Aahista neeche layein",["Upar 2 second rukein.","Glutes squeeze karein."],["Gardan peeche zor se na modein — nazar zameen par.","Jhatke se na uthein."]],"seated-db-shoulder-press":["q","Bench seedhi (taqreeban 90°) par baithein, kamar gaddi se lagi. Dumbbell kaanon ke paas.","Dumbbell kaan/thoddi ki oonchai par","Dumbbell sar ke upar lock","Dumbbell seedha upar dhakelein","Aahista kaanon tak neeche layein",["Kohniyan thori aage, bilkul side par nahi.","Pet tight rakhein."],["Kamar mein zyada kham na dalein.","Dumbbell upar takraayein nahi."]],"cable-lateral-raise":["s","Neeche wali cable ke side par khare hon, handle doosre haath se jism ke saamne se pakrein.","Haath ran ke saamne","Haath kandhe ki oonchai par","Baazu side se kandhe ki oonchai tak uthayein","Aahista neeche layein",["Upar 1 second rukein.","Kohni halki mudi."],["Kandha kaan ki taraf na uchkayein.","Kandhe se ooncha na le jayein."]],"db-lateral-raise":["s","Seedhe khare hon ya baithein, dumbbell side par, thora aage jhuke.","Dumbbell kooliha ke paas","Baazu kandhon ki oonchai par","Baazu side aur thora aage se kandhon tak uthayein","Aahista neeche layein",["Kohni se uthayein, haath se nahi.","Halka wazan, saaf form."],["Jhool kar wazan na uthayein.","Kandhe na uchkayein."]],"reverse-pec-deck":["s","Machine ki taraf munh kar ke baithein, seena gaddi par, handles pakrein.","Baazu saamne","Baazu side par jism ki seedh mein","Baazu side par kheench kar peeche le jayein","Aahista saamne layein",["Jism ki seedh tak hi le jayein.","Pinky (chhoti ungli) se lead karein."],["Shoulder blades bohot zor se na milayein — kaam mid back par chala jata hai.","Jhatke se na karein."]],"cable-face-pull":["s","Rope ko aankhon ki oonchai par set karein, dono haathon se pakar kar peeche qadam lein.","Baazu aage seedhe","Haath kaanon ke paas, double-bicep pose","Rope ko chehre ki taraf kheenchein aur haath bahar ghumayein","Aahista baazu aage seedhe karein",["Peeche 1 second rukein.","Kandhe ki sehat ke liye bohot achhi exercise."],["Jism peeche jhool kar na kheenchein.","Kandhe na uchkayein."]],"standing-ohp":["q","Seedhe khare hon, bar collarbone par, grip kandhon se thori chauri. Glutes aur pet tight.","Bar collarbone par","Bar sar ke upar lock","Bar seedha upar dhakelein — bar guzarte waqt sar aage le aayein","Aahista collarbone tak layein",["Upar bar pair ke beech ki seedh mein ho.","Pet tight rakhein."],["Peeche zyada jhuk kar incline press na banayein.","Ghutnon se jhatka na dein."]],"arnold-press":["q","Bench par seedhe baithein, dumbbell thoddi ke saamne, hatheliyan apni taraf.","Dumbbell thoddi ke saamne, hatheliyan andar","Dumbbell upar, hatheliyan aage","Upar dhakelte hue hatheliyan aage ghumayein","Neeche aate hue hatheliyan wapas apni taraf ghumayein",["Ghumana smooth ho.","Kamar gaddi se lagi rahe."],["Jaldi jaldi na ghumayein.","Kamar mein kham na dalein."]],"db-front-raise":["s","Seedhe khare hon, dumbbell ranon ke saamne.","Dumbbell ranon ke saamne","Dumbbell aankhon ki oonchai par","Kohni halki mod kar dumbbell saamne aankhon tak uthayein","Aahista neeche layein",["Ek ek baazu ya dono saath.","Upar 1 second."],["Kooliha se jhool kar na uthayein.","Bohot ooncha na le jayein."]],"upright-row":["s","Seedhe khare hon, bar kandhon se chaura upar se pakrein.","Bar ranon ke saamne","Bar seene ke neeche wale hisse tak, kohniyan kandhon ki oonchai par","Kohniyon se lead kar ke bar upar kheenchein","Aahista bar neeche layein",["Chauri grip kandhon ko aaram deti hai.","Kohniyan kandhon ki oonchai par ruk jayein."],["Tang grip se thoddi tak na kheenchein — kandha dab sakta hai.","Jhool kar na uthayein."]],"rear-delt-db-raise":["s","Aage jhuk kar maatha incline bench par tikayein, dumbbell neeche latke hue.","Baazu neeche latke hue","Baazu side par jism ki seedh mein","Chhoti ungli se lead kar ke baazu side par uthayein","Aahista neeche layein",["Maatha tika hone se jism nahi hilta.","Upar 1 second rukein."],["Shoulder blades zor se na milayein.","Bhaari wazan na lein."]],"lean-away-lateral-raise":["s","Ek haath se rack pakar kar jism doosri taraf jhukayein. Doosre haath mein dumbbell.","Dumbbell kooliha ke paas","Baazu kandhe ki oonchai par","Baazu side se kandhe tak uthayein","Aahista neeche layein",["Jhukne se neeche se hi kandhe par kaam shuru hota hai.","Upar 1 second."],["Kandha upar na uchkayein.","Jhool kar na uthayein."]],"cable-kneeling-crunch":["s","Upar wali cable ke saamne ghutnon ke bal baithein, rope sar ke dono taraf.","Jism seedha, pasliyan khuli","Kamar mud kar 'C' shape, kohniyan ranon ki taraf","Pasliyon ko kooliha ki taraf mod kar neeche aayein","Aahista seedhe ho jayein",["Pet se modein, haathon se nahi kheenchein.","Neeche saans bahar nikalein."],["Kooliha peeche baith kar wazan na kheenchein.","Gardan se na kheenchein."]],"hanging-leg-raise":["s","Bar se latkein ya captain's chair par kohniyan tika lein.","Taangein seedhi neeche","Taangein 90° se upar, kooliha seene ki taraf","Kooliha mod kar taangein upar layein","Aahista taangein neeche layein",["Kooliha ko seene ki taraf mod na zaroori hai.","Mushkil ho to ghutne mod kar karein."],["Jism jhula kar na karein.","Taangein jhatke se na giraayein."]],"cable-woodchopper":["s","Cable ke side par khare hon, handle dono haathon se pakrein, baazu seedhe.","Haath pulley wali taraf","Haath doosri taraf hip ke paas","Pet ke side muscles se jism ghuma kar handle doosri taraf layein","Aahista wapas layein",["Baazu seedhe — ghumna pet se ho.","Pet tight rakhein."],["Kamar ko zor se na marorein.","Baazuon se na kheenchein."]],"weighted-crunch":["s","Kamar ke bal letein, ghutne mude, plate ya dumbbell seene par.","Kandhe zameen par","Shoulder blades zameen se upar","Pasliyon ko kooliha ki taraf mod kar upar aayein","Aahista neeche jayein",["Upar saans zor se bahar nikalein.","Poora baithna zaroori nahi."],["Gardan haathon se na kheenchein.","Jhatke se na uthein."]],"reverse-crunch":["s","Kamar ke bal letein, ghutne 90° par mude, haath side par.","Kooliha zameen par","Kooliha zameen se upar, ghutne seene ki taraf","Pet ke neeche wale hisse se kooliha upar modein","Aahista kooliha neeche layein",["Taangein nahi, kooliha upar uthana hai.","Upar 1 second."],["Taangein jhula kar na karein.","Jaldi jaldi na karein."]],"lying-leg-raise":["s","Bench par letein, sar ke peeche bench ka kinara pakrein.","Taangein seedhi, bench se thora upar","Taangein seedhi upar (90°), kooliha thora uthaa hua","Taangein seedhi upar uthayein","Aahista neeche layein, bench se thora upar ruk jayein",["Kamar bench se lagi rahe.","Upar kooliha thora uthayein."],["Taangein neeche aate hue kamar mein kham na aaye.","Jhatke se na karein."]],"russian-twist":["s","Zameen par baithein, ghutne mude, jism 45° peeche jhuka. Plate haathon mein.","Jism ek taraf ghooma hua","Jism doosri taraf ghooma hua","Kandhon samet jism ek taraf se doosri taraf ghumayein","Control se wapas ghumayein",["Sirf baazu nahi, poora upper jism ghume.","Kamar seedhi rahe."],["Kamar gol na karein.","Bohot tez na karein."]],"db-side-bend":["q","Seedhe khare hon, ek haath mein dumbbell side par.","Jism dumbbell ki taraf jhuka","Jism seedha","Doosri taraf ke pet ke muscles se jism seedha kheenchein","Dumbbell ki taraf aahista jhukein",["Ek taraf poora set karein, phir doosri.","Sirf side mein jhukein."],["Dono haathon mein dumbbell na lein — kaam khatam ho jata hai.","Aage peeche na ghumein."]],"ab-wheel-rollout":["q","Ghutnon ke bal, wheel kandhon ke neeche. Pet tight, kamar seedhi.","Jism aage phaila hua","Wheel kandhon ke neeche","Pet se wheel wapas kandhon ke neeche kheenchein","Aahista wheel aage le jayein",["Jitna control ho utna hi aage jayein.","Saans roke rakhein."],["Kamar neeche latakne na dein — lower back par zor aata hai.","Kooliha se kheench kar na wapas aayein."]],"plank":["hold","Kohniyan kandhon ke neeche, pair saath. Jism sar se aedi tak ek seedhi line.","","","","",["Glutes squeeze karein aur pasliyan neeche kheenchein.","Aahista saans lein."],["Kooliha neeche latkayein ya upar uthayein nahi.","Saans na rokein."]],"leg-extension":["s","Machine par seedhe baithein, ghutne seat ke kinare par, pad ankle ke upar.","Ghutne poore mude","Taangein seedhi lock","Taangein seedhi kar ke wazan upar uthayein","Aahista ghutne modein",["Upar 1 second poora squeeze.","Handles pakar kar kooliha seat par rakhein."],["Jhatke se taangein na uchhalein.","Kooliha seat se na uthayein."]],"hack-squat-narrow":["q","Pair platform par neeche aur paas paas rakhein, kandhe pads ke neeche.","Gehra squat, ran pindliyon ko chhooti","Taqreeban seedhe khare (95% lock)","Pairon se dhakel kar upar aayein","Ghutne aage le ja kar aahista neeche jayein",["Neeche pair ka poora panja zameen par.","Upar poora lock na karein — tension rahe."],["Aediyan na uthayein.","Ghutne andar na girne dein."]],"pendulum-sissy-squat":["q","Aediyon ke neeche plate rakhein, dumbbell seene par. Jism seedha.","Poora gehra squat, ghutne aage","Seedhe khare","Pairon se dhakel kar khare ho jayein","Seedhe neeche baithein, ghutne aage jaane dein",["Jism seedha — aage na jhukein.","Quads par poora kaam."],["Seena neeche na girayein.","Ghutne andar na aayein."]],"barbell-back-squat":["q","Bar kandhon ke peeche (traps par), pair kandhon ki chaurai par, panjay thore bahar.","Kooliha ghutnon se neeche","Seedhe khare lock","Poore pair se zameen dhakel kar khare hon","Kooliha peeche aur neeche, aahista baithein",["Har rep se pehle saans le kar pet tight.","Ghutne panjon ki seedh mein."],["Kamar gol na karein.","Ghutne andar na girne dein.","Aediyan na uthayein."]],"bulgarian-split-squat":["q","Peechla pair bench par, agla pair ek bara qadam aage. Dumbbell side par.","Peechla ghutna zameen se 1 inch upar","Seedhe khare","Agle pair se dhakel kar upar aayein","Seedha neeche jayein",["Kaam agle pair par.","Jism thora aage jhuka to glutes, seedha to quads."],["Peechle pair se dhakka na dein.","Agla ghutna andar na aaye."]],"goblet-squat":["q","Ek dumbbell seene se laga kar khara pakrein, pair kandhon ki chaurai par.","Gehra squat, kooliha ghutnon se neeche","Seedhe khare","Poore pair se dhakel kar khare hon","Aediyon ke beech seedha neeche baithein",["Aediyon ke neeche plate rakhne se quads par zyada kaam.","Kohniyan ghutnon ke andar."],["Seena neeche na girayein.","Aediyan zameen se na uthayein."]],"front-squat":["q","Bar kandhon ke aage (front) rakhein, kohniyan oonchi aur aage.","Poora gehra squat","Seedhe khare","Seedha upar dhakel kar khare hon","Jism seedha rakh kar aahista neeche baithein",["Kohniyan oonchi rahein.","Jism seedha — quads par kaam."],["Kohniyan neeche na girne dein — bar aage lurh jayega.","Kamar gol na karein."]],"sissy-squat":["q","Rack pakar kar panjon par khare hon. Ghutne aage, jism peeche.","Ghutne aage, ran aur jism ek seedh mein","Seedhe khare","Ghutnon se wapas seedhe khare ho jayein","Ghutne aage le jate hue jism peeche jhukayein",["Kooliha aur jism ek line mein rahein.","Wazan ke liye seene par plate."],["Kooliha par na jhukein — normal squat ban jata hai.","Ghutne mein dard ho to na karein."]],"db-walking-lunge":["q","Dumbbell side par, jism seedha. Darmiyana qadam lein.","Peechla ghutna zameen ke paas","Seedhe khare","Agle pair se dhakel kar khare ho kar agla qadam lein","Peechla ghutna seedha neeche girayein",["Chhota qadam = quads, bara qadam = glutes.","Agla ghutna panjon ki seedh mein."],["Peechle pair se dhakka na dein.","Ghutna zameen par na marein."]],"db-step-up":["q","Ghutne ki oonchai wali bench ke saamne, dumbbell side par.","Agla pair bench par, peechla zameen par","Bench ke upar seedhe khare","Agle pair se dhakel kar bench par khare ho jayein","Aahista wapas neeche aayein",["Poora pair bench par rakhein.","Kaam agli taang se."],["Zameen wale pair se uchhal kar na charhein.","Jism aage zyada na jhukayein."]],"seated-leg-curl":["s","Machine par baithein, pad ghutnon ke upar dabaa ho, ankle ke neeche roller.","Taangein seedhi","Aediyan seat ke neeche","Aediyan neeche aur peeche kheenchein","Aahista taangein seedhi karein",["Neeche 1 second squeeze.","Jism thora aage jhukayein — stretch zyada."],["Kooliha seat se na uthayein.","Jhatke se na karein."]],"lying-leg-curl":["s","Pet ke bal letein, roller aediyon ke upar, ghutne bench ke kinare se bahar.","Taangein taqreeban seedhi","Pad hamstrings ko chhoota hua","Aediyan kooliha ki taraf curl karein","Aahista taangein seedhi karein",["Upar 1 second squeeze.","Kooliha bench par dabaa rahe."],["Kooliha upar na uthayein.","Wazan ko girne na dein."]],"romanian-deadlift":["q","Seedhe khare hon, ghutne halke mude, bar ranon ke saamne.","Bar pindliyon ke beech tak, hamstrings khinchi hui","Seedhe khare","Kooliha aage la kar seedhe khare hon","Kooliha peeche dhakel kar bar aahista neeche le jayein",["Bar taangon ke paas rahe.","Kamar seedhi — sirf kooliha se jhukein."],["Kamar gol kar ke neeche na pahunchein.","Ghutne zyada na modein — squat ban jata hai."]],"db-rdl":["q","Seedhe khare hon, dumbbell ranon ke saamne, ghutne halke mude.","Dumbbell pindliyon ke beech tak, hamstrings ka stretch","Seedhe khare","Kooliha aage la kar seedhe khare hon","Kooliha peeche dhakel kar (jaise darwaza band karna) aahista jhukein",["Dumbbell taangon ke paas.","Jahan stretch poora ho wahan ruk jayein."],["Kamar gol na karein.","Gardan upar na uthayein — seedhi rakhein."]],"nordic-curl":["q","Ghutnon ke bal baithein, aediyan barbell ya partner ke neeche phansi hon. Jism seedha.","Jism aage zameen ki taraf jhuka","Ghutnon par seedhe","Haathon se halka dhakka de kar wapas upar aayein","Kooliha seedhe rakh kar jitna aahista ho sake aage girein",["Neeche aane mein 4 second lagayein — yahi asal kaam hai.","Haathon se zameen par sambhalein."],["Kooliha par jhuk kar na karein.","Pehli baar kam reps karein — hamstrings bohot dukhti hain."]],"good-morning":["q","Bar kandhon ke peeche (squat ki tarah), ghutne halke mude.","Jism taqreeban zameen ke barabar jhuka","Seedhe khare","Kooliha aage la kar seedhe khare hon","Kooliha peeche kar ke kamar seedhi rakh kar aage jhukein",["Halke wazan se shuru karein.","Hamstrings ka stretch mehsoos karein."],["Kamar gol na karein.","Bhaari wazan na lein."]],"ball-leg-curl":["s","Kamar ke bal letein, aediyan exercise ball par, kooliha upar uthaa hua.","Taangein seedhi","Aediyan kooliha ke neeche","Ghutne mod kar ball apni taraf kheenchein","Aahista taangein seedhi karein",["Kooliha oonche rahein.","Aasan ho jaye to ek taang se karein."],["Curl karte hue kooliha neeche na girayein.","Jhatke se na karein."]],"single-leg-rdl":["q","Ek taang par khare hon, doosre haath mein dumbbell.","Jism aage jhuka, peechli taang seedhi","Seedhe khare","Kooliha aage la kar seedhe khare hon","Peechli taang peeche seedhi le jate hue aage jhukein",["Kooliha zameen ki taraf seedhe (square) rahein.","Balance ke liye aahista karein."],["Kooliha side mein na kholein.","Kamar gol na karein."]],"glute-hip-thrust":["s","Kandhe bench ke kinare par, bar kooliha par (pad ke saath), pair zameen par.","Kooliha neeche","Kooliha upar, jism mez (table) jaisa seedha","Aediyon se dhakel kar kooliha upar uthayein","Aahista kooliha neeche layein",["Upar 1 second glutes squeeze.","Thoddi seene ki taraf."],["Kamar mein kham daal kar upar na jayein.","Pairon ke panjon se na dhakelein."]],"cable-hip-abduction":["s","Machine par baithein ya cable ankle par baandh kar khare hon.","Ghutne/taangein saath","Taang poori bahar","Taang bahar ki taraf dhakelein","Aahista wapas layein",["Bahar 1 second rukein.","Jism seedha."],["Jism jhuka kar na karein.","Jhatke se na karein."]],"barbell-glute-bridge":["s","Zameen par kamar ke bal letein, bar kooliha par (pad ke saath), pair zameen par.","Kooliha zameen par","Kooliha poore upar lock","Aediyon se dhakel kar glutes squeeze kar ke kooliha uthayein","Aahista neeche layein",["Upar 2 second rukein.","Pasliyan neeche rakhein."],["Kamar mein kham daal kar upar na jayein.","Bar ko pad ke baghair na rakhein."]],"single-leg-glute-bridge":["s","Kamar ke bal letein, ek pair zameen par, doosri taang upar.","Kooliha zameen par","Kooliha upar seedhe","Zameen wali aedi se dhakel kar kooliha uthayein","Aahista neeche layein",["Upar 2 second rukein.","Dono kooliha barabar oonche."],["Uthi taang wali taraf kooliha na girne dein.","Kamar se na uthayein."]],"sumo-db-squat":["q","Pair chaure, panjay bahar. Ek dumbbell taangon ke beech latka hua.","Gehra squat","Seedhe khare","Ghutne bahar dhakel kar glutes se khare hon","Seedha neeche baithein",["Upar glutes squeeze.","Ghutne panjon ki seedh mein."],["Ghutne andar na girne dein.","Kamar gol na karein."]],"standing-side-leg-raise":["s","Seedhe khare hon, ek haath se kursi ya rack pakrein.","Taang neeche","Taang side par taqreeban 45° upar","Bahar wali taang side par uthayein, panja aage","Aahista neeche layein",["Upar 1 second.","Aasan ho to ankle weight ya band lagayein."],["Jism side mein jhuka kar taang ooncha na karein.","Jhula kar na karein."]],"glute-kickback":["s","Haath aur ghutnon ke bal, kamar seedhi.","Ghutna kooliha ke neeche","Ran jism ki seedh mein, aedi upar","Glute squeeze kar ke aedi chhat ki taraf dhakelein","Aahista ghutna wapas layein",["Upar 1 second.","Ghutne ke peeche halka dumbbell rakh sakte hain."],["Kamar mein kham daal kar taang ooncha na karein.","Jhatke se na karein."]],"standing-calf-raise":["s","Machine ke pads kandhon par, panjay platform ke kinare par, ghutne seedhe.","Aediyan poori neeche — gehra stretch","Panjon par poore upar","Panjon par upar uthein","Aahista aediyan neeche layein",["Neeche 2 second rukein.","Bare angoothe par zor."],["Neeche uchhal kar na karein.","Ghutne na modein."]],"seated-calf-raise":["s","Seat par baithein, pad ghutnon par, panjay platform par.","Aediyan poori neeche","Aediyan poori upar","Panjon par zor de kar aediyan uthayein","Aahista aediyan neeche layein",["Neeche 2 second rukein.","Mude ghutne soleus par kaam dalte hain."],["Chhota range na karein.","Jhatke se na karein."]],"db-standing-calf-raise":["s","Step par ek pair rakhein, usi taraf ke haath mein dumbbell, doosre se sahara.","Aedi step se neeche — poora stretch","Panjon par poore upar","Jitna ho sake upar uthein","Aahista aedi neeche layein",["Neeche 2 second, upar 2 second.","Ghutna seedha."],["Neeche uchhal kar na karein.","Aadhe reps na karein."]],"barbell-calf-raise":["s","Squat rack mein bar kandhon par, panjay plate par.","Aediyan neeche","Panjon par upar","Panjon par upar uthein","Aahista aediyan neeche layein",["Neeche 2 second rukein.","Ghutne seedhe magar lock nahi."],["Ghutne mod kar uchhal na lein.","Balance kharab ho to rack ke andar karein."]],"db-seated-calf-raise":["s","Bench par baithein, panjay plate par, dumbbell ghutne par.","Aedi neeche","Aedi upar","Panjon par zor de kar aedi uthayein","Aahista neeche layein",["Neeche poora stretch.","Soleus ke liye."],["Chhota range na karein.","Jhatke se na karein."]],"calf-raise-on-dumbbell":["s","Step par panjay rakhein, kisi cheez ko pakar kar balance rakhein.","Aediyan neeche","Panjon par upar","Poore upar uthein","Poore neeche jayein",["Zyada reps — finisher.","Aasan ho jaye to ek pair se karein."],["Bina stretch ke jaldi reps na karein.","Ghutne na modein."]]};
+
+    // ================= Step-by-step guide (English / Roman Urdu) =================
+    // UR_STEPS[id] = [start ("s" stretch | "q" squeeze | "hold"), setup, stretchPos, squeezePos, up, down, tips[], avoid[]]
+    function tempoParts(ex) {
+      const m = String(ex.tempo || "").match(/^(\d+)-(\d+)-(\d+)-(\d+)$/);
+      return m ? m.slice(1).map(Number) : null;
+    }
+    function repSteps(ex, ur) {
+      const t = tempoParts(ex);
+      const u = UR_STEPS[ex.id];
+      const start = u ? u[0] : "s";
+      if (!t || start === "hold") return null;
+      const [ecc, pS, con, pQ] = t;
+      let P;
+      if (ur) {
+        P = u ? { stretch: u[2], squeeze: u[3], up: u[4], down: u[5] }
+          : { stretch: "Muscle khinchi hui (stretch) position", squeeze: "Muscle sikri hui (squeeze) position", up: "Wazan uthayein — muscle ko sikoorein", down: "Wazan aahista wapas layein" };
+        P.hold = (n) => n ? `${n} second rukein` : "Rukein nahi — foran agla qadam";
+        P.move = (n) => `${n} second mein`;
+        P.lbl = { stretch: "Stretch position", squeeze: "Squeeze position", up: "Uthana", down: "Wapas lana" };
+      } else {
+        const parts = String(ex.rom || "").split(/\s+to\s+/i);
+        const ok = parts.length === 2 && parts[0].length > 6 && parts[1].length > 6;
+        const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+        P = { stretch: ok ? cap(parts[0]) : "Stretched position — muscle fully lengthened", squeeze: ok ? cap(parts[1]) : "Squeezed position — muscle fully shortened",
+          up: "Lift — squeeze the target muscle", down: "Lower under control" };
+        P.hold = (n) => n ? `Hold ${n}s` : "No pause — go straight into the next part";
+        P.move = (n) => `Take ${n}s`;
+        P.lbl = { stretch: "Stretched", squeeze: "Squeezed", up: "Lift", down: "Lower" };
+      }
+      const S = { k: "pos", lbl: P.lbl.stretch, t: P.stretch, s: P.hold(pS), n: pS };
+      const Q = { k: "pos", lbl: P.lbl.squeeze, t: P.squeeze, s: P.hold(pQ), n: pQ };
+      const UP = { k: "move", lbl: P.lbl.up, t: P.up, s: P.move(con), n: con };
+      const DN = { k: "move", lbl: P.lbl.down, t: P.down, s: P.move(ecc), n: ecc };
+      return { steps: start === "q" ? [Q, DN, S, UP] : [S, UP, Q, DN], total: ecc + pS + con + pQ };
+    }
+    function stepsHtml(ex) {
+      const ur = !!state.urduSteps;
+      const u = UR_STEPS[ex.id];
+      const r = repSteps(ex, ur);
+      const tog = `<button class="lang-tog" data-act="toggle-urdu-steps" aria-pressed="${ur}"><span class="${ur ? "" : "on"}">EN</span><span class="${ur ? "on" : ""}">Roman Urdu</span></button>`;
+      const timeline = r
+        ? `<ol class="rep-steps">${r.steps.map((s, i) => `<li class="${s.k}">
+              <span class="rs-n">${i + 1}</span>
+              <div class="rs-body"><div class="rs-top"><b>${escapeHtml(s.lbl)}</b><span class="rs-sec ${s.n ? "" : "zero"}">${s.k === "pos" ? (s.n ? `⏸ ${s.n}s` : "0s") : `⏱ ${s.n}s`}</span></div>
+              <div class="rs-t">${escapeHtml(s.t)}</div><div class="rs-s">${escapeHtml(s.s)}</div></div>
+            </li>`).join("")}</ol>
+            <div class="rep-total">${ur ? `1 rep ≈ ${r.total} second · phir dobara step 1 se` : `1 rep ≈ ${r.total}s · then repeat from step 1`} <span class="muted">· Tempo ${escapeHtml(ex.tempo)}</span></div>`
+        : `<div class="rep-total">${ur ? `Is position mein ruke rahein: <b>${escapeHtml(ex.setsReps)}</b>` : `Hold the position: <b>${escapeHtml(ex.setsReps)}</b>`}</div>`;
+      if (ur && u) {
+        return `<div class="howto">
+            <div class="howto-h"><h4>Kaise karein</h4>${tog}</div>
+            <div class="setup-item"><div class="ico">${icon("angle")}</div><div><div class="k">Jism ki position</div><div class="v">${escapeHtml(u[1])}</div></div></div>
+            <div class="eyebrow" style="margin:14px 2px 8px;">Har rep — qadam ba qadam</div>
+            ${timeline}
+            ${u[6].length ? `<div class="eyebrow" style="margin:14px 2px 8px;">Mashwaray</div><ol class="cues">${u[6].map((c) => `<li><span>${escapeHtml(c)}</span></li>`).join("")}</ol>` : ""}
+            <div class="avoid-list">${icon("alert")}<div><strong>Ehtiyaat — ye na karein</strong><ul>${u[7].map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul></div></div>
+          </div>`;
+      }
+      return `<div class="howto">
+          <div class="howto-h"><h4>${ur ? "Kaise karein" : "How to do one rep"}</h4>${tog}</div>
+          ${ur && !u ? `<p class="muted" style="font-size:13px;margin:0 0 8px;">Is custom exercise ke liye Roman Urdu hidayat nahi likhi gayi — timing tempo se banayi gayi hai.</p>` : ""}
+          ${timeline}
+        </div>
+        <div class="setup">
+          <div class="setup-item"><div class="ico">${icon("angle")}</div><div><div class="k">Setup &amp; angle</div><div class="v">${escapeHtml(ex.angle)}</div></div></div>
+          <div class="setup-item"><div class="ico">${icon("rom")}</div><div><div class="k">Range of motion</div><div class="v">${escapeHtml(ex.rom)}</div></div></div>
+        </div>
+        ${(ex.cues || []).length ? `<ol class="cues" style="margin-top:8px;">${ex.cues.map((c) => `<li><span>${escapeHtml(c)}</span></li>`).join("")}</ol>` : ""}
+        <div class="avoid">${icon("alert")}<div><strong>Avoid:</strong> ${escapeHtml(ex.avoid || "Using momentum instead of a strict joint path.")}</div></div>`;
+    }
+
+    // ================= Workout log, timer & progress =================
+    const STORAGE_LOG = "ironsync_log_v1";
+    let workoutLog = (() => { try { const v = JSON.parse(localStorage.getItem(STORAGE_LOG) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } })();
+    function saveLog() { try { localStorage.setItem(STORAGE_LOG, JSON.stringify(workoutLog)); } catch {} }
+    const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parseDay = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+    const fmtClock = (sec) => { sec = Math.max(0, sec | 0); const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60, s = sec % 60; return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`; };
+    const fmtMin = (sec) => { if (sec > 0 && sec < 60) return "<1 min"; const m = Math.round((sec || 0) / 60); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`; };
+    const todayLog = () => { const t = todayStr(); return workoutLog.filter((e) => e.date === t); };
+    function doneTodayIds() { return new Set(todayLog().map((e) => e.exId)); }
+
+    function logExercise(exId, startedAt, endedAt) {
+      const ex = getExerciseById(exId);
+      if (!ex) return null;
+      const dur = startedAt ? Math.max(1, Math.round((endedAt - startedAt) / 1000)) : null;
+      const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), date: todayStr(), exId, name: ex.name, group: ex.group,
+        pri: [...(ex.primaryHeads || [])], sec: [...(ex.secondaryHeads || [])], setsReps: ex.setsReps, start: startedAt || null, end: endedAt, dur };
+      workoutLog.push(entry);
+      saveLog();
+      return entry;
+    }
+    function startExercise(id) {
+      if (state.active && state.active.exId === id) return;
+      if (state.active) { const prev = finishActive(true); if (prev) showToast(`Logged ${prev.name} · ${fmtClock(prev.dur)}`); }
+      state.active = { exId: id, startedAt: Date.now() };
+      saveState(); renderBuilder(); ensureTicker();
+    }
+    function finishActive(silent) {
+      if (!state.active) return null;
+      const { exId, startedAt } = state.active;
+      state.active = null; saveState();
+      const e = logExercise(exId, startedAt, Date.now());
+      if (!silent) { renderBuilder(); if (e) showToast(`✓ ${e.name} done in ${fmtClock(e.dur)}`); }
+      return e;
+    }
+    function markDone(id) {
+      if (state.active && state.active.exId === id) { finishActive(); return; }
+      const e = logExercise(id, null, Date.now());
+      renderBuilder();
+      if (e) showToast(`✓ ${e.name} marked done`);
+    }
+    function cancelActive() { state.active = null; saveState(); renderBuilder(); }
+    function undoLog(entryId) {
+      workoutLog = workoutLog.filter((e) => e.id !== entryId); saveLog();
+      renderBuilder(); if (state.view === "progress") renderProgress();
+      showToast("Moved back to today's list");
+    }
+    let tickTimer = null;
+    function ensureTicker() {
+      if (tickTimer || !state.active) return;
+      tickTimer = setInterval(() => {
+        if (!state.active) { clearInterval(tickTimer); tickTimer = null; return; }
+        const s = (Date.now() - state.active.startedAt) / 1000;
+        document.querySelectorAll("[data-timer]").forEach((el) => { el.textContent = fmtClock(s); });
+      }, 1000);
+    }
+    function trackRowHtml(ex) {
+      const act = state.active && state.active.exId === ex.id;
+      return act
+        ? `<div class="xc-track running"><span class="tm"><span class="rec"></span><b data-timer>${fmtClock((Date.now() - state.active.startedAt) / 1000)}</b></span>
+            <button class="tk-ghost" data-act="cancel-ex" data-id="${ex.id}">Cancel</button>
+            <button class="tk-main" data-act="finish-ex" data-id="${ex.id}">${icon("check", "sm")}Finish</button></div>`
+        : `<div class="xc-track"><button class="tk-ghost" data-act="done-ex" data-id="${ex.id}">${icon("check", "sm")}Mark done</button>
+            <button class="tk-main" data-act="start-ex" data-id="${ex.id}">${icon("play", "sm")}Start</button></div>`;
+    }
+    // Today: progress strip above the list + completed list below it
+    function renderTodayProgress(workoutExs) {
+      const strip = document.getElementById("todayProgress");
+      const doneEl = document.getElementById("doneList");
+      const tl = todayLog();
+      const planned = workoutExs.length;
+      const doneIds = new Set(tl.map((e) => e.exId));
+      const donePlanned = workoutExs.filter((e) => doneIds.has(e.id)).length;
+      const secs = tl.reduce((s, e) => s + (e.dur || 0), 0);
+      const heads = new Map();
+      workoutExs.forEach((ex) => (ex.primaryHeads || []).forEach((h) => { const i = HEAD_INDEX.get(h); if (i) { if (!heads.has(i.groupName)) heads.set(i.groupName, new Set()); heads.get(i.groupName).add(i.name); } }));
+      const pct = planned ? Math.round((donePlanned / planned) * 100) : 0;
+      const act = state.active ? getExerciseById(state.active.exId) : null;
+      strip.innerHTML = planned || tl.length ? `
+        <div class="tp-card">
+          <div class="tp-top"><b>${donePlanned} of ${planned} done</b><span>${icon("clock", "sm")}${fmtMin(secs)} today</span></div>
+          <div class="tp-bar"><i style="width:${pct}%"></i></div>
+          ${heads.size ? `<div class="tp-heads">${[...heads].map(([g, hs]) => `<span><b>${escapeHtml(g)}:</b> ${escapeHtml([...hs].join(", "))}</span>`).join("")}</div>` : ""}
+          ${act && !workoutExs.some((e) => e.id === act.id) ? `<div class="tp-active"><span class="rec"></span>${escapeHtml(act.name)} <b data-timer>${fmtClock((Date.now() - state.active.startedAt) / 1000)}</b><button class="btn sm primary" data-act="finish-ex" data-id="${act.id}">Finish</button></div>` : ""}
+        </div>` : "";
+      doneEl.innerHTML = tl.length ? `
+        <details class="done-card" ${planned && donePlanned === planned ? "open" : ""}>
+          <summary><span>${icon("check", "sm")}Completed today · ${tl.length}</span><span class="muted">${fmtMin(secs)}</span></summary>
+          ${tl.map((e) => `<div class="done-row" style="${gStyle(e.group)}">
+              <span class="gdot"></span>
+              <div class="dr-txt"><b>${escapeHtml(e.name)}</b><small>${escapeHtml(e.pri.map(headName).join(", "))}</small></div>
+              <span class="dr-t">${e.dur ? fmtClock(e.dur) : "—"}</span>
+              <button class="btn sm" data-act="undo-log" data-id="${e.id}" aria-label="Undo">Undo</button>
+            </div>`).join("")}
+        </details>` : "";
+    }
+
+    // ---------- Progress page ----------
+    function periodRange(range, offset) {
+      const now = new Date(); now.setHours(0, 0, 0, 0);
+      if (range === "month") {
+        const s = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        const e = new Date(s.getFullYear(), s.getMonth() + 1, 0);
+        return { s, e, label: s.toLocaleDateString(undefined, { month: "long", year: "numeric" }) };
+      }
+      const s = new Date(now); s.setDate(now.getDate() - ((now.getDay() + 6) % 7) + offset * 7);
+      const e = new Date(s); e.setDate(s.getDate() + 6);
+      const f = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+      return { s, e, label: offset === 0 ? `This week · ${f(s)} – ${f(e)}` : offset === -1 ? `Last week · ${f(s)} – ${f(e)}` : `${f(s)} – ${f(e)}` };
+    }
+    function progressData(range, offset) {
+      const P = periodRange(range, offset);
+      const sk = dayKey(P.s), ek = dayKey(P.e);
+      const entries = workoutLog.filter((e) => e.date >= sk && e.date <= ek).sort((a, b) => (a.end || 0) - (b.end || 0));
+      const scores = new Map(), direct = new Map(), assist = new Map();
+      entries.forEach((e) => {
+        e.pri.forEach((h) => { direct.set(h, (direct.get(h) || 0) + 1); scores.set(h, (scores.get(h) || 0) + 1); });
+        e.sec.forEach((h) => { assist.set(h, (assist.get(h) || 0) + 1); scores.set(h, (scores.get(h) || 0) + 0.5); });
+      });
+      const max = Math.max(1, ...scores.values());
+      const target = range === "month" ? 4 : 1;
+      const groups = db.muscleGroups.map((g) => {
+        const ids = new Set(g.heads.map((h) => h.id));
+        const hitEntries = entries.filter((e) => e.pri.some((h) => ids.has(h)));
+        const sessions = new Set(hitEntries.map((e) => e.date)).size;
+        const lastAll = workoutLog.filter((e) => e.pri.some((h) => ids.has(h))).map((e) => e.date).sort().pop() || null;
+        const heads = g.heads.map((h) => ({ id: h.id, name: h.name, direct: direct.get(h.id) || 0, assist: assist.get(h.id) || 0 }));
+        const status = sessions === 0 ? "none" : sessions < target || heads.some((h) => !h.direct) ? "behind" : "ok";
+        return { g, sessions, exCount: hitEntries.length, heads, status, lastAll, partsHit: heads.filter((h) => h.direct).length };
+      });
+      const days = [...new Set(entries.map((e) => e.date))].sort();
+      const secs = entries.reduce((s, e) => s + (e.dur || 0), 0);
+      const timed = entries.filter((e) => e.dur).length;
+      return { P, sk, ek, entries, scores, max, groups, days, secs, timed, target };
+    }
+    function currentStreak() {
+      const set = new Set(workoutLog.map((e) => e.date));
+      const d = new Date(); d.setHours(0, 0, 0, 0);
+      if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
+      let n = 0;
+      while (set.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+    const daysAgo = (k) => { if (!k) return null; const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((t - parseDay(k)) / 86400000); };
+    function heatSideSvg(side, scores, max, o = {}) {
+      const light = !!o.light;
+      const sil = light ? "#E7EAEF" : "#222A36", idle = light ? "#D3D8DF" : "#323C4B", edge = light ? "#FFFFFF" : "#151B24", warn = light ? "#E0533D" : "#F0B429";
+      const parts = BODY_PARTS[side].map(([h, d]) => {
+        const info = HEAD_INDEX.get(h);
+        const s = scores.get(h) || 0;
+        if (!s) return `<path d="${d}" fill="${idle}" stroke="${warn}" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+        const lvl = Math.min(4, Math.max(1, Math.ceil((s / max) * 4)));
+        return `<path d="${d}" fill="${gColor(info ? info.groupId : "")}" fill-opacity="${[0, 0.32, 0.55, 0.78, 1][lvl]}" stroke="${edge}" stroke-width=".8"/>`;
+      }).join("");
+      const size = o.size ? ` width="${o.size[0]}" height="${o.size[1]}"` : ` class="bm-svg"`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 380"${size} preserveAspectRatio="xMidYMid meet"><style>.sil{fill:${sil}}</style>${SILHOUETTE}${parts}</svg>`;
+    }
+    let reportBlob = null, reportUrl = null, reportName = "";
+    function renderProgress() {
+      const root = document.getElementById("progressRoot");
+      if (!root) return;
+      const range = state.progRange === "month" ? "month" : "week";
+      const off = Math.min(0, state.progOffset | 0);
+      const D = progressData(range, off);
+      setBar("Progress", `${D.P.label} · ${D.entries.length} exercise${D.entries.length === 1 ? "" : "s"} logged`);
+      const streak = currentStreak();
+      const lag = D.groups.filter((x) => x.status !== "ok").sort((a, b) => (a.status === "none" ? 0 : 1) - (b.status === "none" ? 0 : 1) || (daysAgo(b.lastAll) ?? 999) - (daysAgo(a.lastAll) ?? 999));
+      // calendar
+      const byDay = new Map();
+      D.entries.forEach((e) => { if (!byDay.has(e.date)) byDay.set(e.date, []); byDay.get(e.date).push(e); });
+      const cells = [];
+      const first = new Date(D.P.s);
+      if (range === "month") for (let i = 0; i < (first.getDay() + 6) % 7; i++) cells.push(null);
+      for (let d = new Date(D.P.s); d <= D.P.e; d.setDate(d.getDate() + 1)) cells.push(dayKey(d));
+      const tk = todayStr();
+      const selDay = state.progDay && state.progDay >= D.sk && state.progDay <= D.ek ? state.progDay : (D.days.length ? D.days[D.days.length - 1] : (tk >= D.sk && tk <= D.ek ? tk : null));
+      const calHtml = cells.map((k) => {
+        if (!k) return `<span class="cal-c empty"></span>`;
+        const es = byDay.get(k) || [];
+        const gs = [...new Set(es.map((e) => e.group))];
+        return `<button class="cal-c ${es.length ? "has" : ""} ${k === selDay ? "sel" : ""} ${k === tk ? "today" : ""} ${k > tk ? "future" : ""}" data-act="prog-day" data-id="${k}">
+            ${range === "week" ? `<small>${parseDay(k).toLocaleDateString(undefined, { weekday: "short" })}</small>` : ""}
+            <b>${parseDay(k).getDate()}</b>
+            <span class="cal-dots">${gs.slice(0, 4).map((g) => `<i style="background:${gColor(g)}"></i>`).join("")}</span>
+          </button>`;
+      }).join("");
+      const dayEs = selDay ? byDay.get(selDay) || [] : [];
+      const dayGroups = [...new Set(dayEs.map((e) => e.group))].map((g) => (getGroupObj(g) || {}).name || g);
+      const dayHtml = selDay ? `
+        <div class="day-h"><b>${parseDay(selDay).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</b>
+          <span class="muted">${dayEs.length ? `${dayEs.length} exercise${dayEs.length === 1 ? "" : "s"} · ${fmtMin(dayEs.reduce((s, e) => s + (e.dur || 0), 0))}${dayGroups.length ? " · " + escapeHtml(dayGroups.join(", ")) : ""}` : "Rest day — nothing logged"}</span></div>
+        ${dayEs.map((e) => `<div class="done-row" style="${gStyle(e.group)}"><span class="gdot"></span>
+            <div class="dr-txt"><b>${escapeHtml(e.name)}</b><small>${escapeHtml(e.pri.map(headName).join(", "))}${e.sec.length ? ` <span class="muted">+ ${escapeHtml(e.sec.map(headName).join(", "))}</span>` : ""}</small></div>
+            <span class="dr-t">${e.dur ? fmtClock(e.dur) : "—"}</span>
+            ${e.date === tk ? `<button class="btn sm" data-act="undo-log" data-id="${e.id}">Undo</button>` : ""}
+          </div>`).join("")}` : "";
+      const tgtTxt = range === "month" ? "4+ sessions a month" : "at least once a week";
+      root.innerHTML = `
+        <div class="prog-top">
+          <div class="seg" role="group" aria-label="Report period">
+            <button class="${range === "week" ? "on" : ""}" data-act="prog-range" data-id="week">Weekly</button>
+            <button class="${range === "month" ? "on" : ""}" data-act="prog-range" data-id="month">Monthly</button>
+          </div>
+          <div class="prog-nav">
+            <button class="icon-btn" data-act="prog-prev" aria-label="Previous">${icon("back", "sm")}</button>
+            <b>${escapeHtml(D.P.label)}</b>
+            <button class="icon-btn" data-act="prog-next" aria-label="Next" ${off >= 0 ? "disabled" : ""}>${icon("chev", "sm")}</button>
+          </div>
+        </div>
+        <div class="prog-stats">
+          <div class="pstat"><b>${D.days.length}</b><span>Days trained</span></div>
+          <div class="pstat"><b>${D.entries.length}</b><span>Exercises</span></div>
+          <div class="pstat"><b>${fmtMin(D.secs)}</b><span>Time${D.timed < D.entries.length ? " (timed)" : ""}</span></div>
+          <div class="pstat"><b>${streak}</b><span>Day streak</span></div>
+        </div>
+        <div class="prog-grid">
+          <div class="card">
+            <div class="card-h"><h2>Muscles hit</h2><span class="muted" style="font-size:12.5px;">brighter = more work</span></div>
+            <div class="bodymap">${["front", "back"].map((s) => `<div class="bm-side"><span>${s === "front" ? "Front" : "Back"}</span>${heatSideSvg(s, D.scores, D.max)}</div>`).join("")}</div>
+            <div class="legend heat-legend"><span><i class="hl hl1"></i>Light</span><span><i class="hl hl4"></i>A lot</span><span><i class="l-miss"></i>Not hit</span></div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h2>Needs attention</h2><span class="tstat ${lag.length ? "miss" : "pri"}">${lag.length ? `${lag.length} muscle${lag.length === 1 ? "" : "s"}` : "All on track"}</span></div>
+            ${D.entries.length === 0 ? `<p class="muted" style="margin:4px 0 0;font-size:13.5px;">Nothing logged in this ${range}. On Today, tap <b>Start</b> on an exercise, then <b>Finish</b>. Each one you finish shows up here.</p>` : ""}
+            <div class="lag-list">${lag.map((x) => {
+              const missing = x.heads.filter((h) => !h.direct);
+              const ago = daysAgo(x.lastAll);
+              const sug = missing.length ? bestFor(missing[0].id)[0] : null;
+              return `<div class="lag-row" style="${gStyle(x.g.id)}">
+                  <span class="gdot"></span>
+                  <div class="lr-txt"><b>${escapeHtml(x.g.name)}</b>
+                    <small>${x.status === "none" ? `Not trained this ${range}${ago != null ? ` · last ${ago === 0 ? "today" : ago === 1 ? "yesterday" : ago + " days ago"}` : " · never logged"}` : `${x.sessions} session${x.sessions === 1 ? "" : "s"} (aim ${tgtTxt})${missing.length ? ` · missing: ${escapeHtml(missing.map((h) => h.name).join(", "))}` : ""}`}
+                    ${sug && x.status !== "none" ? `<br>Try: ${escapeHtml(sug.name)}` : ""}</small></div>
+                  <button class="btn sm" data-act="train-group" data-id="${x.g.id}">Train</button>
+                </div>`;
+            }).join("")}</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="card-h"><h2>Calendar</h2><span class="muted" style="font-size:12.5px;">tap a day</span></div>
+          ${range === "month" ? `<div class="cal-wd">${["M", "T", "W", "T", "F", "S", "S"].map((d) => `<span>${d}</span>`).join("")}</div>` : ""}
+          <div class="cal ${range}">${calHtml}</div>
+          <div class="day-detail">${dayHtml}</div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="card-h"><h2>Every muscle</h2><span class="muted" style="font-size:12.5px;">direct hits · assists</span></div>
+          <div class="mus-list">${D.groups.map((x) => `
+            <div class="mus-row ${x.status}" style="${gStyle(x.g.id)}">
+              <div class="mus-h"><span class="gdot"></span><b>${escapeHtml(x.g.name)}</b>
+                <span class="mus-meta">${x.sessions} session${x.sessions === 1 ? "" : "s"} · ${x.partsHit}/${x.heads.length} parts</span>
+                <span class="tstat ${x.status === "ok" ? "pri" : x.status === "behind" ? "sec" : "miss"}">${x.status === "ok" ? "On track" : x.status === "behind" ? "Behind" : "Not hit"}</span></div>
+              <div class="mus-heads">${x.heads.map((h) => `<span class="mh ${h.direct ? "" : "zero"}">${escapeHtml(h.name)} <b>${h.direct}</b>${h.assist ? `<small>+${h.assist}</small>` : ""}</span>`).join("")}</div>
+            </div>`).join("")}</div>
+        </div>
+        <div class="card report-card" style="margin-top:14px;">
+          <div class="card-h"><h2>${range === "month" ? "Monthly" : "Weekly"} report (PDF)</h2></div>
+          <p class="muted" style="font-size:13px;margin:0 0 10px;">Builds a PDF with the body map, what's lagging, every muscle and your daily log. On your phone, <b>Share</b> opens the share sheet — pick Gmail and the PDF is already attached.</p>
+          <div class="field"><label for="reportEmail">Your Gmail (shown on the report, and filled in on a computer)</label>
+            <input id="reportEmail" class="input" type="email" inputmode="email" placeholder="you@gmail.com" value="${escapeHtml(state.reportEmail || "")}"></div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn primary" data-act="make-report">${icon("download", "sm")}Create ${range === "month" ? "monthly" : "weekly"} PDF</button>
+          </div>
+          <div id="reportOut"></div>
+        </div>`;
+      const em = document.getElementById("reportEmail");
+      em.addEventListener("change", () => { state.reportEmail = em.value.trim(); saveState(); });
+    }
+
+    // ---------- PDF report (drawn on canvas, packed as JPEG pages — works offline, no libraries) ----------
+    function jpegPdf(pages) {
+      const PW = 595.28, PH = 841.89, enc = new TextEncoder();
+      const chunks = []; let len = 0; const offs = [];
+      const push = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; chunks.push(b); len += b.length; };
+      const obj = (num, body) => { offs[num] = len; push(`${num} 0 obj\n`); body(); push("\nendobj\n"); };
+      push("%PDF-1.4\n%âãÏÓ\n");
+      const n = pages.length;
+      obj(1, () => push("<< /Type /Catalog /Pages 2 0 R >>"));
+      obj(2, () => push(`<< /Type /Pages /Count ${n} /Kids [${pages.map((_, i) => `${3 + 3 * i} 0 R`).join(" ")}] >>`));
+      pages.forEach((p, i) => {
+        const pg = 3 + 3 * i, ct = 4 + 3 * i, im = 5 + 3 * i;
+        obj(pg, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`));
+        const cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im${i} Do Q`;
+        obj(ct, () => { push(`<< /Length ${cs.length} >>\nstream\n`); push(cs); push("\nendstream"); });
+        obj(im, () => { push(`<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.data.length} >>\nstream\n`); push(p.data); push("\nendstream"); });
+      });
+      const xref = len, total = 3 + 3 * n;
+      let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
+      for (let k = 1; k < total; k++) x += `${String(offs[k]).padStart(10, "0")} 00000 n \n`;
+      push(x);
+      push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+    const svgImage = (svg) => new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+    async function buildReportPdf(range, offset) {
+      const D = progressData(range, offset);
+      const W = 1240, H = 1754, M = 80;
+      const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+      const pages = [];
+      let cv, c, y;
+      const newPage = () => {
+        cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H);
+        c.fillStyle = "#FF6B35"; c.fillRect(0, 0, W, 10);
+        y = M; pages.push(cv);
+        c.font = `500 20px ${FONT}`; c.fillStyle = "#98A1AE"; c.textAlign = "right";
+        c.fillText(`IronSync · ${range === "month" ? "Monthly" : "Weekly"} report · page ${pages.length}`, W - M, H - 40); c.textAlign = "left";
+      };
+      const text = (t, x, yy, size = 24, weight = 400, color = "#141A22") => { c.font = `${weight} ${size}px ${FONT}`; c.fillStyle = color; c.fillText(t, x, yy); };
+      const wrap = (t, x, maxW, size = 22, weight = 400, color = "#2A3240", lh = 1.35) => {
+        c.font = `${weight} ${size}px ${FONT}`; c.fillStyle = color;
+        const words = String(t).split(/\s+/); let line = "";
+        words.forEach((w) => { const test = line ? line + " " + w : w; if (c.measureText(test).width > maxW && line) { c.fillText(line, x, y); y += size * lh; line = w; } else line = test; });
+        if (line) { c.fillText(line, x, y); y += size * lh; }
+      };
+      const need = (h) => { if (y + h > H - 90) newPage(); };
+      const rr = (x, yy, w, h, r, fill, stroke) => { c.beginPath(); c.roundRect ? c.roundRect(x, yy, w, h, r) : c.rect(x, yy, w, h); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = 2; c.stroke(); } };
+
+      newPage();
+      text(`${range === "month" ? "Monthly" : "Weekly"} training report`, M, y + 30, 46, 800); y += 70;
+      text(D.P.label, M, y + 6, 26, 600, "#4A5566"); y += 36;
+      text(`Generated ${new Date().toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}${state.reportEmail ? " · " + state.reportEmail : ""}`, M, y + 6, 20, 400, "#7A8494"); y += 44;
+      const stats = [[D.days.length, "Days trained"], [D.entries.length, "Exercises done"], [fmtMin(D.secs), "Time trained"], [currentStreak(), "Day streak"]];
+      const sw = (W - 2 * M - 3 * 20) / 4;
+      stats.forEach(([v, k], i) => { const x = M + i * (sw + 20); rr(x, y, sw, 120, 18, "#F4F6F9"); text(String(v), x + 24, y + 62, 44, 800); text(k, x + 24, y + 98, 20, 500, "#6B7585"); });
+      y += 160;
+      text("Muscles hit", M, y, 30, 750); text("Brighter colour = more work · dashed outline = not trained", M + 230, y, 19, 400, "#7A8494"); y += 20;
+      const mw = 380, mh = 722;
+      const [fi, bi] = await Promise.all(["front", "back"].map((s) => svgImage(heatSideSvg(s, D.scores, D.max, { light: true, size: [mw, mh] }))));
+      rr(M, y, W - 2 * M, mh + 70, 22, "#FAFBFC", "#E6E9EE");
+      const gap = (W - 2 * M - 2 * mw) / 3;
+      c.drawImage(fi, M + gap, y + 50, mw, mh); c.drawImage(bi, M + 2 * gap + mw, y + 50, mw, mh);
+      text("FRONT", M + gap, y + 38, 18, 700, "#98A1AE"); text("BACK", M + 2 * gap + mw, y + 38, 18, 700, "#98A1AE");
+      y += mh + 110;
+
+      const lag = D.groups.filter((x) => x.status !== "ok");
+      need(80);
+      text(lag.length ? "Needs attention" : "All muscles on track", M, y, 30, 750, lag.length ? "#C2410C" : "#15803D"); y += 44;
+      if (!D.entries.length) { wrap(`No exercises were logged in this ${range}. Finish exercises on the Today page to fill this report.`, M, W - 2 * M); y += 10; }
+      lag.forEach((x) => {
+        need(70);
+        const missing = x.heads.filter((h) => !h.direct);
+        const ago = daysAgo(x.lastAll);
+        c.fillStyle = gColor(x.g.id); c.beginPath(); c.arc(M + 9, y - 8, 9, 0, Math.PI * 2); c.fill();
+        text(x.g.name, M + 30, y, 25, 700);
+        const why = x.status === "none" ? `Not trained this ${range}${ago != null ? ` (last: ${ago === 0 ? "today" : ago + " days ago"})` : " (never logged)"}`
+          : `${x.sessions} session${x.sessions === 1 ? "" : "s"}${missing.length ? " · missing: " + missing.map((h) => h.name).join(", ") : " · below target"}`;
+        y += 32; wrap(why, M + 30, W - 2 * M - 30, 21, 400, "#4A5566");
+        const sug = (missing.length ? bestFor(missing[0].id)[0] : null) || bestFor(x.heads[0].id)[0];
+        if (sug) wrap(`Suggestion: ${sug.name}`, M + 30, W - 2 * M - 30, 20, 500, "#2563EB");
+        y += 12;
+      });
+
+      // Page: every muscle
+      newPage();
+      text("Every muscle", M, y + 30, 36, 800); y += 70;
+      text(`Target: ${range === "month" ? "4+ sessions per muscle per month" : "every muscle at least once a week"}, every part hit directly.`, M, y, 20, 400, "#6B7585"); y += 40;
+      D.groups.forEach((x) => {
+        need(120);
+        const col = gColor(x.g.id);
+        rr(M, y, W - 2 * M, 104, 16, "#F7F8FA");
+        c.fillStyle = col; c.fillRect(M, y, 8, 104);
+        text(x.g.name, M + 28, y + 40, 26, 750);
+        text(`${x.sessions} session${x.sessions === 1 ? "" : "s"} · ${x.exCount} exercise${x.exCount === 1 ? "" : "s"} · ${x.partsHit}/${x.heads.length} parts`, M + 250, y + 40, 21, 500, "#4A5566");
+        const st = x.status === "ok" ? ["On track", "#15803D"] : x.status === "behind" ? ["Behind", "#B45309"] : ["Not hit", "#C2410C"];
+        c.textAlign = "right"; text(st[0], W - M - 24, y + 40, 22, 750, st[1]); c.textAlign = "left";
+        let hx = M + 28;
+        x.heads.forEach((h) => {
+          const label = `${h.name}: ${h.direct}${h.assist ? ` (+${h.assist} assist)` : ""}`;
+          c.font = `500 19px ${FONT}`; const w = c.measureText(label).width + 28;
+          rr(hx, y + 58, w, 32, 16, h.direct ? "#FFFFFF" : "#FDECEA", h.direct ? "#E1E5EA" : "#F3B4A8");
+          text(label, hx + 14, y + 80, 19, 500, h.direct ? "#2A3240" : "#B42318");
+          hx += w + 10;
+        });
+        y += 120;
+      });
+
+      // Daily log
+      need(160);
+      y += 20; text("Daily log", M, y, 36, 800); y += 50;
+      if (!D.days.length) { wrap("No exercises logged in this period.", M, W - 2 * M); }
+      D.days.forEach((k) => {
+        const es = D.entries.filter((e) => e.date === k);
+        need(90);
+        const sec = es.reduce((s, e) => s + (e.dur || 0), 0);
+        const gs = [...new Set(es.map((e) => (getGroupObj(e.group) || {}).name || e.group))].join(", ");
+        rr(M, y - 30, W - 2 * M, 46, 10, "#EEF1F5");
+        text(parseDay(k).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }), M + 16, y + 2, 23, 750);
+        c.textAlign = "right"; text(`${es.length} exercise${es.length === 1 ? "" : "s"} · ${fmtMin(sec)} · ${gs}`, W - M - 16, y + 2, 19, 500, "#4A5566"); c.textAlign = "left";
+        y += 46;
+        es.forEach((e) => {
+          need(56);
+          c.fillStyle = gColor(e.group); c.beginPath(); c.arc(M + 22, y - 7, 7, 0, Math.PI * 2); c.fill();
+          text(e.name, M + 40, y, 22, 600);
+          c.textAlign = "right"; text(e.dur ? fmtClock(e.dur) : "not timed", W - M - 16, y, 21, 600, e.dur ? "#141A22" : "#98A1AE"); c.textAlign = "left";
+          y += 26; text(`Main: ${e.pri.map(headName).join(", ")}${e.sec.length ? "   ·   Assists: " + e.sec.map(headName).join(", ") : ""}`, M + 40, y, 18, 400, "#6B7585");
+          y += 32;
+        });
+        y += 14;
+      });
+
+      const jpegs = await Promise.all(pages.map((p) => new Promise((res) => p.toBlob(async (b) => res({ data: new Uint8Array(await b.arrayBuffer()), w: W, h: H }), "image/jpeg", 0.9))));
+      return { blob: jpegPdf(jpegs), preview: pages[0].toDataURL("image/jpeg", 0.6), label: D.P.label };
+    }
+    async function makeReport() {
+      const out = document.getElementById("reportOut");
+      const range = state.progRange === "month" ? "month" : "week";
+      const em = document.getElementById("reportEmail");
+      if (em) { state.reportEmail = em.value.trim(); saveState(); }
+      out.innerHTML = `<p class="muted" style="margin-top:10px;">Building PDF…</p>`;
+      try {
+        const r = await buildReportPdf(range, Math.min(0, state.progOffset | 0));
+        if (reportUrl) URL.revokeObjectURL(reportUrl);
+        reportBlob = r.blob; reportUrl = URL.createObjectURL(r.blob);
+        reportName = `IronSync-${range === "month" ? "monthly" : "weekly"}-report-${r.label.replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")}.pdf`;
+        out.innerHTML = `<div class="report-ready">
+            <img src="${r.preview}" alt="Report preview">
+            <div><b>Report ready</b><small>${escapeHtml(r.label)} · ${Math.max(1, Math.round(reportBlob.size / 1024))} KB</small>
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn primary" data-act="share-report">${icon("share", "sm")}Share / send to Gmail</button>
+                <button class="btn" data-act="download-report">${icon("download", "sm")}Download</button>
+              </div></div></div>`;
+      } catch (err) {
+        out.innerHTML = `<p class="muted" style="margin-top:10px;color:var(--warn);">Couldn't build the PDF: ${escapeHtml(err.message || String(err))}</p>`;
+      }
+    }
+    function downloadReport() {
+      if (!reportUrl) return;
+      const a = document.createElement("a"); a.href = reportUrl; a.download = reportName; document.body.appendChild(a); a.click(); a.remove();
+    }
+    async function shareReport() {
+      if (!reportBlob) return;
+      const file = new File([reportBlob], reportName, { type: "application/pdf" });
+      const subject = reportName.replace(/\.pdf$/, "").replace(/-/g, " ");
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: subject, text: `${subject}${state.reportEmail ? " — for " + state.reportEmail : ""}` }); }
+        catch (err) { if (err && err.name !== "AbortError") showToast("Share failed — use Download instead"); }
+        return;
+      }
+      downloadReport();
+      if (state.reportEmail) {
+        location.href = `mailto:${encodeURIComponent(state.reportEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("The PDF report was downloaded — attach it from your Downloads folder.")}`;
+        showToast("PDF downloaded — attach it to the email that just opened");
+      } else showToast("PDF downloaded");
     }
 
     // ---------- Today ----------
@@ -4939,8 +5598,9 @@
       nm.setAttribute("aria-pressed", String(!state.noMachines));
       document.getElementById("noMachState").textContent = state.noMachines ? "Free only" : "Yes";
       syncSkipPhotosTile();
+      syncUrduTile();
 
-      const workoutExs = state.workoutIds.map(getExerciseById).filter(Boolean);
+      let workoutExs = state.workoutIds.map(getExerciseById).filter(Boolean);
       planSwaps(workoutExs);
       const primarySet = new Set();
       const secondarySet = new Set();
@@ -5068,7 +5728,17 @@
       }
 
       const listEl = document.getElementById("workoutList");
-      if (!workoutExs.length) {
+      renderTodayProgress(workoutExs);
+      const allExs = workoutExs;
+      const doneSet = doneTodayIds();
+      workoutExs = workoutExs.filter((ex) => !doneSet.has(ex.id));
+      if (allExs.length && !workoutExs.length) {
+        listEl.innerHTML = `<div class="empty all-done">
+          <strong style="display:block;font-size:18px;color:var(--text);margin-bottom:6px;">All done for today 💪</strong>
+          You finished all ${allExs.length} exercises. See how this week is going on the Progress page.
+          <div style="margin-top:14px;"><button class="btn primary" data-view-go="progress">${icon("chart", "sm")}Open Progress</button></div>
+        </div>`;
+      } else if (!workoutExs.length) {
         listEl.innerHTML = `<div class="empty">
           <strong style="display:block;font-size:16px;color:var(--text);margin-bottom:6px;">Fresh day — ready to train</strong>
           Yesterday's exercises cleared automatically. Pick today's muscle to build your plan.
@@ -5453,6 +6123,18 @@
       pinBtn.setAttribute("aria-label", pinned ? "Unpin" : "Pin to today");
     }
 
+    function syncUrduTile() {
+      const t = document.getElementById("btnUrduSteps");
+      if (!t) return;
+      t.classList.toggle("on", !!state.urduSteps);
+      t.setAttribute("aria-pressed", String(!!state.urduSteps));
+      document.getElementById("urduStepsState").textContent = state.urduSteps ? "On" : "Off";
+    }
+    function toggleUrduSteps() {
+      state.urduSteps = !state.urduSteps; saveState(); syncUrduTile();
+      if (currentModalExId) { const ex = getExerciseById(currentModalExId); if (ex) document.getElementById("dForm").innerHTML = stepsHtml(ex); }
+      showToast(state.urduSteps ? "Hidayat ab Roman Urdu mein" : "Instructions back in English");
+    }
     function syncSkipPhotosTile() {
       const t = document.getElementById("btnSkipMusclePhotos");
       if (!t) return;
@@ -5553,13 +6235,7 @@
         : "";
       document.getElementById("dTargets").innerHTML = `<div id="dMapSlot"></div><div class="hit-rows">${rows}</div>${otherHtml}`;
 
-      document.getElementById("dForm").innerHTML = `
-        <div class="setup">
-          <div class="setup-item"><div class="ico">${icon("angle")}</div><div><div class="k">Setup &amp; angle</div><div class="v">${escapeHtml(ex.angle)}</div></div></div>
-          <div class="setup-item"><div class="ico">${icon("rom")}</div><div><div class="k">Range of motion</div><div class="v">${escapeHtml(ex.rom)}</div></div></div>
-        </div>
-        ${(ex.cues || []).length ? `<ol class="cues" style="margin-top:8px;">${ex.cues.map((c) => `<li><span>${escapeHtml(c)}</span></li>`).join("")}</ol>` : ""}
-        <div class="avoid">${icon("alert")}<div><strong>Avoid:</strong> ${escapeHtml(ex.avoid || "Using momentum instead of a strict joint path.")}</div></div>`;
+      document.getElementById("dForm").innerHTML = stepsHtml(ex);
 
       renderSheetAlts(ex);
       renderSheetChannels(ex);
@@ -5999,7 +6675,8 @@
       if (viewName !== "muscles") pickMuscleMode = false;
       state.view = viewName;
       document.body.classList.toggle("on-today", viewName === "today");
-      const tab = PAGE_VIEWS.has(viewName) ? (pageStack[0] ? pageStack[0].view : "today") : viewName;
+      let tab = PAGE_VIEWS.has(viewName) ? (pageStack[0] ? pageStack[0].view : "today") : viewName;
+      if (tab === "library") tab = "more";
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
       document.querySelectorAll("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === tab));
       if (viewName === "glossary") renderGlossaryPage();
@@ -6007,6 +6684,7 @@
       saveState();
       if (viewName === "today") renderBuilder();
       if (viewName === "library") renderLibrary();
+      if (viewName === "progress") renderProgress();
       if (viewName === "muscles") renderMuscles();
       if (viewName === "more") { setBar("More", "Add exercises, share & back up"); updateStorageInfo(); }
       if (changed) window.scrollTo(0, 0);
@@ -6018,6 +6696,7 @@
       renderBuilder();
       renderLibrary();
       renderMuscles();
+      if (state.view === "progress") renderProgress();
       if (state.view === "part") renderPart();
     }
 
@@ -6046,6 +6725,19 @@
       const id = t.dataset.id;
       switch (t.dataset.act) {
         case "toggle-group": toggleMuscleGroup(id); break;
+        case "start-ex": startExercise(id); break;
+        case "finish-ex": finishActive(); break;
+        case "done-ex": markDone(id); break;
+        case "cancel-ex": cancelActive(); break;
+        case "undo-log": undoLog(id); break;
+        case "toggle-urdu-steps": toggleUrduSteps(); break;
+        case "prog-range": state.progRange = id; state.progOffset = 0; state.progDay = null; saveState(); renderProgress(); break;
+        case "prog-prev": state.progOffset = (state.progOffset | 0) - 1; state.progDay = null; saveState(); renderProgress(); break;
+        case "prog-next": state.progOffset = Math.min(0, (state.progOffset | 0) + 1); state.progDay = null; saveState(); renderProgress(); break;
+        case "prog-day": state.progDay = id; renderProgress(); break;
+        case "make-report": makeReport(); break;
+        case "share-report": shareReport(); break;
+        case "download-report": downloadReport(); break;
         case "toggle-low-mode": lowPrioMode = !lowPrioMode; renderMuscles(); break;
         case "mark-low": setLowPriority(id, true); break;
         case "mark-high": setLowPriority(id, false); break;
@@ -6644,6 +7336,9 @@
       document.getElementById("btnLowGlute").addEventListener("click", () => {
         state.lowGluteGuard = !state.lowGluteGuard; setCountToAll(); computeSyncedWorkout(); renderBuilder();
       });
+      document.getElementById("btnUrduSteps").addEventListener("click", toggleUrduSteps);
+      ensureTicker();
+      document.addEventListener("click", (e) => { const b = e.target.closest("[data-view-go]"); if (b) switchView(b.dataset.viewGo); });
       document.getElementById("btnSkipMusclePhotos").addEventListener("click", () => {
         state.skipMusclePhotos = !state.skipMusclePhotos; saveState(); syncSkipPhotosTile();
         if (currentModalExId) { const ex = getExerciseById(currentModalExId); ImageStore.get(ex.id).then((l) => { if (currentModalExId === ex.id) renderSheetPhotos(ex, l || []); }); }
