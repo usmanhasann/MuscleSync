@@ -546,6 +546,24 @@
     .ftog { height: 38px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
     .ftog.on { border-color: var(--ok); background: rgba(47,203,113,.12); }
     .group-h { display: flex; align-items: center; gap: 10px; margin: 22px 2px 10px; }
+    .fprog { position: fixed; z-index: 45; left: 0; top: 0; min-width: 132px; padding: 10px 14px; border-radius: 16px;
+      background: rgba(22,27,36,.92); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--text);
+      touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+      transition: transform .28s var(--ease), opacity .2s ease; }
+    .fprog.dragging { transition: opacity .2s ease; cursor: grabbing; }
+    .fprog .fp-n { font-size: 20px; font-weight: 800; line-height: 1; }
+    .fprog .fp-n small { font-size: 13px; color: var(--dim); font-weight: 600; }
+    .fprog .fp-l { font-size: 11px; color: var(--dim); margin-top: 2px; }
+    .fprog .fp-bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; overflow: hidden; }
+    .fprog .fp-bar i { display: block; height: 100%; background: var(--ok); }
+    .fprog .fp-t { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 6px; font-weight: 700; }
+    .fprog .fp-t .rec { width: 8px; height: 8px; }
+    .ftab { position: fixed; z-index: 45; width: 22px; height: 56px; border: 1px solid var(--line); background: rgba(22,27,36,.92);
+      color: var(--text); font-size: 11px; font-weight: 800; writing-mode: vertical-rl; padding: 0; touch-action: none; }
+    .ftab.left { left: 0; border-radius: 0 12px 12px 0; border-left: 0; }
+    .ftab.right { right: 0; border-radius: 12px 0 0 12px; border-right: 0; }
+    @media (prefers-color-scheme: light) { .fprog, .ftab { background: rgba(255,255,255,.95); box-shadow: 0 10px 30px rgba(0,0,0,.15); } }
     .group-h.now-h .rec { margin-left: auto; }
     .xc.is-active { border-color: var(--gc); box-shadow: 0 0 0 1px var(--gc), 0 8px 24px rgba(0,0,0,.25); }
     .group-h .bar { width: 6px; height: 22px; border-radius: 3px; background: var(--gc); }
@@ -1087,6 +1105,8 @@
     </section>
 
     <!-- ================= MORE ================= -->
+    <div id="floatProg" class="fprog no-print" hidden></div>
+    <button id="floatTab" class="ftab no-print" hidden aria-label="Show progress pop-up"></button>
     <section id="view-more" class="view" aria-label="Settings and data">
       <div class="stack">
         <button class="card lib-link" data-view="library">
@@ -1099,6 +1119,10 @@
           <button class="set-tile wide" id="btnUrduSteps" aria-pressed="false" style="width:100%;margin-bottom:8px;">
             <span class="k">Instructions in Roman Urdu<br><small style="font-weight:500;">Har exercise: jism ki position, har qadam ke seconds, aur ehtiyaat</small></span>
             <span class="v"><span class="toggle"></span><span id="urduStepsState">Off</span></span>
+          </button>
+          <button class="set-tile wide" id="btnFloatProg" aria-pressed="true" style="width:100%;margin-bottom:8px;">
+            <span class="k">Floating progress pop-up<br><small style="font-weight:500;">Shows exercises done when you scroll down Today. Drag anywhere, flick left/right to tuck it away</small></span>
+            <span class="v"><span class="toggle"></span><span id="floatProgState">On</span></span>
           </button>
           <button class="set-tile wide" id="btnSkipMusclePhotos" aria-pressed="false" style="width:100%;">
             <span class="k">Start / End photos only<br><small style="font-weight:500;">Skip the muscle-diagram slides when opening any exercise</small></span>
@@ -4107,6 +4131,8 @@
       noMachines: false,
       skipMusclePhotos: false, // true = exercise sheet opens straight on Start/End photos (no muscle-diagram slides)
       urduSteps: false, // step-by-step instructions in Roman Urdu
+      floatProgress: true, // floating "x of y done" pill on Today
+      floatPos: null, floatHidden: null, // pill position {x,y} and edge it's tucked into ("left"/"right")
       active: null, // running exercise timer { exId, startedAt }
       progRange: "week", progOffset: 0, progDay: null, reportEmail: ""
     };
@@ -5195,6 +5221,8 @@
       const heads = new Map();
       workoutExs.forEach((ex) => (ex.primaryHeads || []).forEach((h) => { const i = HEAD_INDEX.get(h); if (i) { if (!heads.has(i.groupName)) heads.set(i.groupName, new Set()); heads.get(i.groupName).add(i.name); } }));
       const pct = planned ? Math.round((donePlanned / planned) * 100) : 0;
+      fpStats = { done: donePlanned, planned };
+      requestAnimationFrame(updateFloatProg);
       const act = state.active ? getExerciseById(state.active.exId) : null;
       strip.innerHTML = planned || tl.length ? `
         <div class="tp-card">
@@ -5213,6 +5241,103 @@
               <button class="btn sm" data-act="undo-log" data-id="${e.id}" aria-label="Undo">Undo</button>
             </div>`).join("")}
         </details>` : "";
+    }
+
+    // ---------- Floating progress pop-up ----------
+    let fpStats = { done: 0, planned: 0 };
+    function updateFloatProg() {
+      const el = document.getElementById("floatProg"), tab = document.getElementById("floatTab");
+      if (!el) return;
+      const strip = document.getElementById("todayProgress");
+      const bar = document.getElementById("appbar");
+      const pastHead = strip && strip.firstElementChild ? strip.getBoundingClientRect().bottom < (bar ? bar.offsetHeight : 0) : false;
+      const show = state.floatProgress && state.view === "today" && fpStats.planned > 0 && pastHead && !overlayStack.length;
+      const hiddenSide = state.floatHidden;
+      el.hidden = !show || !!hiddenSide;
+      tab.hidden = !show || !hiddenSide;
+      if (!show) return;
+      const act = state.active ? getExerciseById(state.active.exId) : null;
+      if (!hiddenSide) {
+        const pct = Math.round((fpStats.done / fpStats.planned) * 100);
+        el.innerHTML = `<div class="fp-n">${fpStats.done}<small> / ${fpStats.planned}</small></div><div class="fp-l">exercises done</div>
+          <div class="fp-bar"><i style="width:${pct}%"></i></div>
+          ${act ? `<div class="fp-t"><span class="rec"></span><b data-timer>${fmtClock((Date.now() - state.active.startedAt) / 1000)}</b></div>` : ""}`;
+        placeFloat();
+      } else {
+        tab.className = "ftab no-print " + hiddenSide;
+        tab.textContent = `${fpStats.done}/${fpStats.planned}`;
+        const y = clampY((state.floatPos && state.floatPos.y) || window.innerHeight * 0.4, 56);
+        tab.style.top = y + "px";
+      }
+    }
+    const clampY = (y, h) => Math.min(Math.max(y, 70), window.innerHeight - h - 90);
+    function placeFloat(x, y) {
+      const el = document.getElementById("floatProg");
+      const w = el.offsetWidth, h = el.offsetHeight;
+      if (x == null) { const p = state.floatPos || { x: window.innerWidth - w - 14, y: window.innerHeight * 0.4 }; x = p.x; y = p.y; }
+      x = Math.min(Math.max(x, 6), window.innerWidth - w - 6);
+      y = clampY(y, h);
+      el.style.transform = `translate(${x}px, ${y}px)`;
+      return { x, y };
+    }
+    function initFloatProg() {
+      const el = document.getElementById("floatProg"), tab = document.getElementById("floatTab");
+      let drag = null;
+      el.addEventListener("pointerdown", (e) => {
+        const r = el.getBoundingClientRect();
+        drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false, lx: e.clientX, lt: performance.now(), vx: 0, x: r.left, y: r.top };
+        el.setPointerCapture(e.pointerId); el.classList.add("dragging");
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        if (Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) > 6) drag.moved = true;
+        const now = performance.now(), dt = now - drag.lt;
+        if (dt > 0) { drag.vx = 0.7 * drag.vx + 0.3 * ((e.clientX - drag.lx) / dt); drag.lx = e.clientX; drag.lt = now; }
+        // free movement while dragging (can go past edges so a flick feels natural)
+        drag.x = e.clientX - drag.dx; drag.y = e.clientY - drag.dy;
+        el.style.transform = `translate(${drag.x}px, ${drag.y}px)`;
+      });
+      const end = () => {
+        if (!drag) return;
+        const d = drag; drag = null; el.classList.remove("dragging");
+        if (!d.moved) { const strip = document.getElementById("todayProgress"); window.scrollTo({ top: Math.max(0, strip.offsetTop - 80), behavior: "smooth" }); return; }
+        const w = el.offsetWidth, W = window.innerWidth;
+        const side = d.vx < -0.8 || d.x < -w * 0.35 ? "left" : d.vx > 0.8 || d.x > W - w * 0.65 ? "right" : null;
+        if (side) {
+          // slide off that edge, then tuck into a small tab
+          el.style.transform = `translate(${side === "left" ? -w - 20 : W + 20}px, ${d.y}px)`;
+          state.floatPos = { x: side === "left" ? 6 : W - w - 6, y: clampY(d.y, el.offsetHeight) };
+          state.floatHidden = side; saveState();
+          setTimeout(updateFloatProg, 260);
+        } else {
+          state.floatPos = placeFloat(d.x, d.y); saveState();
+        }
+      };
+      el.addEventListener("pointerup", end);
+      el.addEventListener("pointercancel", end);
+      tab.addEventListener("click", () => {
+        const side = state.floatHidden; state.floatHidden = null; saveState();
+        updateFloatProg();
+        // slide back in from the edge it was tucked into
+        const w = el.offsetWidth, p = state.floatPos;
+        el.classList.add("dragging");
+        el.style.transform = `translate(${side === "left" ? -w - 20 : window.innerWidth + 20}px, ${p.y}px)`;
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.remove("dragging"); placeFloat(); }));
+      });
+      window.addEventListener("scroll", updateFloatProg, { passive: true });
+      window.addEventListener("resize", updateFloatProg);
+    }
+    function syncFloatTile() {
+      const t = document.getElementById("btnFloatProg");
+      t.classList.toggle("on", !!state.floatProgress);
+      t.setAttribute("aria-pressed", String(!!state.floatProgress));
+      document.getElementById("floatProgState").textContent = state.floatProgress ? "On" : "Off";
+    }
+    function toggleFloatProg() {
+      state.floatProgress = !state.floatProgress;
+      if (state.floatProgress) state.floatHidden = null;
+      saveState(); syncFloatTile(); updateFloatProg();
+      showToast(state.floatProgress ? "Floating progress on" : "Floating progress off");
     }
 
     // ---------- Progress page ----------
@@ -6088,7 +6213,7 @@
     // ---------- Detail sheet ----------
     const overlayStack = [];
     function pushOverlay(name) {
-      overlayStack.push(name);
+      overlayStack.push(name); updateFloatProg();
       try { history.pushState({ ov: name, depth: overlayStack.length }, ""); } catch {}
     }
     function closeOverlay(name) {
@@ -6104,6 +6229,7 @@
       if (name === "sheet") closeModal();
       else if (name === "lightbox") closeLightbox();
       else if (name === "page") restorePage();
+      requestAnimationFrame(updateFloatProg);
     }
     window.addEventListener("popstate", () => {
       const top = overlayStack.pop();
@@ -6698,6 +6824,7 @@
       if (viewName !== "muscles") pickMuscleMode = false;
       state.view = viewName;
       document.body.classList.toggle("on-today", viewName === "today");
+      requestAnimationFrame(updateFloatProg);
       let tab = PAGE_VIEWS.has(viewName) ? (pageStack[0] ? pageStack[0].view : "today") : viewName;
       if (tab === "library") tab = "more";
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${viewName}`));
@@ -7360,6 +7487,8 @@
         state.lowGluteGuard = !state.lowGluteGuard; setCountToAll(); computeSyncedWorkout(); renderBuilder();
       });
       document.getElementById("btnUrduSteps").addEventListener("click", toggleUrduSteps);
+      document.getElementById("btnFloatProg").addEventListener("click", toggleFloatProg);
+      syncFloatTile(); initFloatProg();
       ensureTicker();
       document.addEventListener("click", (e) => { const b = e.target.closest("[data-view-go]"); if (b) switchView(b.dataset.viewGo); });
       document.getElementById("btnSkipMusclePhotos").addEventListener("click", () => {
