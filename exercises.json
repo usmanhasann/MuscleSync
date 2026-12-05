@@ -595,6 +595,14 @@
         "lateral head",
         "compound",
         "barbell"
+      ],
+      "video": "./videos/close-grip-bench.mp4",
+      "videos": [
+        "./videos/close-grip-bench.mp4",
+        "./videos/close-grip-bench--2.mp4",
+        "./videos/close-grip-bench--3.mp4",
+        "./videos/close-grip-bench--4.mp4",
+        "./videos/close-grip-bench--5.mp4"
       ]
     },
     {
@@ -636,6 +644,14 @@
         "long head",
         "skull crusher",
         "barbell"
+      ],
+      "video": "./videos/ez-skull-crusher.mp4",
+      "videos": [
+        "./videos/ez-skull-crusher.mp4",
+        "./videos/ez-skull-crusher--2.mp4",
+        "./videos/ez-skull-crusher--3.mp4",
+        "./videos/ez-skull-crusher--4.mp4",
+        "./videos/ez-skull-crusher--5.mp4"
       ]
     },
     {
@@ -759,6 +775,11 @@
         "long head",
         "skull crusher",
         "dumbbell"
+      ],
+      "video": "./videos/db-skull-crusher.mp4",
+      "videos": [
+        "./videos/db-skull-crusher.mp4",
+        "./videos/db-skull-crusher--2.mp4"
       ]
     },
     {
@@ -930,6 +951,12 @@
         "medial head",
         "dumbbell",
         "isolation"
+      ],
+      "video": "./videos/tate-press.mp4",
+      "videos": [
+        "./videos/tate-press.mp4",
+        "./videos/tate-press--2.mp4",
+        "./videos/tate-press--3.mp4"
       ]
     },
     {
