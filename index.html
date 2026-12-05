@@ -546,6 +546,8 @@
     .ftog { height: 38px; padding: 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
     .ftog.on { border-color: var(--ok); background: rgba(47,203,113,.12); }
     .group-h { display: flex; align-items: center; gap: 10px; margin: 22px 2px 10px; }
+    .group-h.now-h .rec { margin-left: auto; }
+    .xc.is-active { border-color: var(--gc); box-shadow: 0 0 0 1px var(--gc), 0 8px 24px rgba(0,0,0,.25); }
     .group-h .bar { width: 6px; height: 22px; border-radius: 3px; background: var(--gc); }
     .group-h h2 { font-size: 18px; font-weight: 800; }
     .group-h > span:last-child { font-size: 12.5px; color: var(--muted); margin-left: auto; }
@@ -5007,7 +5009,7 @@
           </div>`;
       }
 
-      return `<article class="xc ${opts.pinned ? "is-pinned" : ""} ${opts.dim ? "dimmed" : ""}" style="${gStyle(ex.group)}">
+      return `<article class="xc ${opts.pinned ? "is-pinned" : ""} ${opts.dim ? "dimmed" : ""} ${opts.active ? "is-active" : ""}" data-ex="${ex.id}" style="${gStyle(ex.group)}">
           <div class="xc-main" data-open="${ex.id}" role="button" tabindex="0" aria-label="Open ${escapeHtml(ex.name)}">
             <div class="xc-thumb ${twoUp ? "two" : ""}">${thumbHtml}</div>
             <div class="xc-body">
@@ -5129,6 +5131,19 @@
       if (state.active) { const prev = finishActive(true); if (prev) showToast(`Logged ${prev.name} · ${fmtClock(prev.dur)}`); }
       state.active = { exId: id, startedAt: Date.now() };
       saveState(); renderBuilder(); ensureTicker();
+      scrollToActiveCard();
+    }
+    // Bring the running exercise's card (now first in the list) to the top of the screen
+    function scrollToActiveCard() {
+      if (state.view !== "today" || !state.active) return;
+      requestAnimationFrame(() => {
+        const card = document.querySelector(`#workoutList .xc[data-ex="${CSS.escape(state.active.exId)}"]`);
+        if (!card) return;
+        const anchor = card.previousElementSibling && card.previousElementSibling.classList.contains("now-h") ? card.previousElementSibling : card;
+        const bar = document.querySelector(".appbar");
+        const top = anchor.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 10;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      });
     }
     function finishActive(silent) {
       if (!state.active) return null;
@@ -5732,13 +5747,20 @@
       const allExs = workoutExs;
       const doneSet = doneTodayIds();
       workoutExs = workoutExs.filter((ex) => !doneSet.has(ex.id));
-      if (allExs.length && !workoutExs.length) {
+      // The exercise whose timer is running always slides to the top as the first card
+      const activeEx = state.active ? workoutExs.find((ex) => ex.id === state.active.exId) : null;
+      const activeHtml = activeEx
+        ? `<div class="group-h now-h" style="${gStyle(activeEx.group)};margin-top:4px"><span class="bar"></span><h2>Now training</h2><span class="rec"></span></div>` +
+          exerciseCard(activeEx, { index: 0, mode: "today", active: true, pinned: state.pinnedIds.includes(activeEx.id) })
+        : "";
+      if (activeEx) workoutExs = workoutExs.filter((ex) => ex !== activeEx);
+      if (allExs.length && !workoutExs.length && !activeEx) {
         listEl.innerHTML = `<div class="empty all-done">
           <strong style="display:block;font-size:18px;color:var(--text);margin-bottom:6px;">All done for today 💪</strong>
           You finished all ${allExs.length} exercises. See how this week is going on the Progress page.
           <div style="margin-top:14px;"><button class="btn primary" data-view-go="progress">${icon("chart", "sm")}Open Progress</button></div>
         </div>`;
-      } else if (!workoutExs.length) {
+      } else if (!workoutExs.length && !activeEx) {
         listEl.innerHTML = `<div class="empty">
           <strong style="display:block;font-size:16px;color:var(--text);margin-bottom:6px;">Fresh day — ready to train</strong>
           Yesterday's exercises cleared automatically. Pick today's muscle to build your plan.
@@ -5746,7 +5768,7 @@
         </div>`;
       } else if (groups.length > 1 || state.orderMode === "grouped") {
         // Grouped top-and-bottom sections with each muscle's title
-        let idx = 0;
+        let idx = activeEx ? 1 : 0;
         const groupedHtml = groups.map((g) => {
           const items = workoutExs.filter((ex) => ex.group === g.id);
           if (!items.length) return "";
@@ -5754,9 +5776,10 @@
             items.map((ex) => exerciseCard(ex, { index: idx++, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
         }).join("");
         const leftover = workoutExs.filter((ex) => !groups.some((g) => g.id === ex.group));
-        listEl.innerHTML = groupedHtml + leftover.map((ex) => exerciseCard(ex, { index: idx++, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
+        listEl.innerHTML = activeHtml + groupedHtml + leftover.map((ex) => exerciseCard(ex, { index: idx++, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
       } else {
-        listEl.innerHTML = workoutExs.map((ex, i) => exerciseCard(ex, { index: i, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
+        const off = activeEx ? 1 : 0;
+        listEl.innerHTML = activeHtml + workoutExs.map((ex, i) => exerciseCard(ex, { index: i + off, mode: "today", pinned: state.pinnedIds.includes(ex.id) })).join("");
       }
     }
 
